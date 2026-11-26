@@ -3061,3 +3061,10 @@ html:not(.no-motion) .rs-grid:not(.live) .rs-mark path, html:not(.no-motion) .rs
 .gr-live .step .num { font-size: clamp(44px, 10vh, 96px); }
 .gr-live .step .ph { margin: clamp(10px, 2vh, 24px) 0; min-height: clamp(56px, 13vh, 120px); }
 .gr-live .st-art svg { max-height: clamp(56px, 16vh, 130px); width: auto; }
+
+/* ---------- v5.86: Tecnologias. A formulação vira fluxo de exemplo: sem botões, os três passos acendem em sequência ---------- */
+ol.fm-ctl { list-style: none; margin: 0; }
+.fm-g { opacity: .45; transition: opacity .6s var(--ease); } .fm-g.on { opacity: 1; }
+.fm-chips span { font: 500 14px/1 var(--f-sans); padding: 10px 14px; border: 1px solid var(--line-d); border-radius: 99px; color: var(--steel); transition: background .5s var(--ease), color .5s var(--ease), border-color .5s var(--ease); }
+.fm-g.on .fm-chips span.on { background: var(--white); border-color: var(--white); color: var(--ink); }
+.fm .fm-hint { opacity: 1; }
