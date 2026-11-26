@@ -502,13 +502,13 @@
     // Dois anéis de seis carbonos ligados por uma cadeia curta com ligação dupla (a estrutura do estilbeno)
     const gold = new Set();
     const mkRing = (cx, join, odd) => {
-      const r = [];
+      const r = []; r.ring = []; r.extra = [];
       for (let k = 0; k < 6; k++) { const a = k * TAU / 6; r.push(add([cx + Math.cos(a) * .58, Math.sin(a) * .58, 0], 1)); }
       for (let k = 0; k < 6; k++) {
-        E.push([r[k], r[(k + 1) % 6], 1]);
-        if (k !== join) { const a = k * TAU / 6; E.push([r[k], add([cx + Math.cos(a) * .95, Math.sin(a) * .95, 0], 0), 0]); }
+        r.ring[k] = E.push([r[k], r[(k + 1) % 6], 1]) - 1;
+        if (k !== join) { const a = k * TAU / 6; r.extra.push(E.push([r[k], add([cx + Math.cos(a) * .95, Math.sin(a) * .95, 0], 0), 0]) - 1); }
         // ligação dupla por dentro do anel, em lados alternados (pontos invisíveis: c = -1)
-        if (k % 2 === odd) { const a1 = k * TAU / 6 + .2, a2 = (k + 1) * TAU / 6 - .2; E.push([add([cx + Math.cos(a1) * .42, Math.sin(a1) * .42, 0], -1), add([cx + Math.cos(a2) * .42, Math.sin(a2) * .42, 0], -1), 3]); }
+        if (k % 2 === odd) { const a1 = k * TAU / 6 + .2, a2 = (k + 1) * TAU / 6 - .2; r.extra.push(E.push([add([cx + Math.cos(a1) * .42, Math.sin(a1) * .42, 0], -1), add([cx + Math.cos(a2) * .42, Math.sin(a2) * .42, 0], -1), 3]) - 1); }
       }
       return r;
     };
@@ -517,7 +517,18 @@
     E.push([rL[0], c1, 1], [c1, c2, 2], [c2, rR[3], 1]);
     E.push([c1, add([-.22, .66, .24], 0), 0], [c2, add([.22, -.66, -.24], 0), 0]);
     [rL[3], rR[0], c1].forEach(i => gold.add(i));
+    // Montagem (data-build de 0 a 1, como na fita de DNA): cada ligação tem o seu trecho e cresce do átomo de origem
+    // ao seguinte. Ordem: anel da esquerda, cadeia do meio com a ligação dupla, anel da direita e, por último,
+    // os átomos das pontas e as ligações duplas de dentro dos anéis. Sem data-build a molécula aparece inteira.
+    const NE = E.length, TB = [], TP = P.map(() => 9), SK = .7 / 15, ORD = [3, 4, 5, 0, 1, 2];
+    let nb = 0;
+    const put = i => { TB[i] = [nb * SK, SK * 1.2]; nb++; };
+    ORD.forEach(k => put(rL.ring[k])); [NE - 5, NE - 4, NE - 3].forEach(put); ORD.forEach(k => put(rR.ring[k]));
+    const extra = rL.extra.concat([NE - 2, NE - 1], rR.extra);
+    extra.forEach((i, q) => { TB[i] = [.68 + .24 * q / (extra.length - 1), .08]; });
+    E.forEach((e, i) => { TP[e[0]] = Math.min(TP[e[0]], TB[i][0]); TP[e[1]] = Math.min(TP[e[1]], TB[i][0] + TB[i][1] * .85); });
     const drawRing = () => {
+      const build = reduced || cv.dataset.build == null ? 1 : Math.max(0, Math.min(1, +cv.dataset.build));
       const S = Math.min(W, H), k = S * .215, u = Math.max(.55, S / 420);
       // Em diagonal (o anel da direita fica acima do da esquerda) e girando na horizontal, em torno do eixo vertical
       const roll = Math.max(-.5, Math.min(.5, vel * .008)), yaw = t * .9, pit = .1 + Math.sin(t * .4) * .08, spin = -1.08;
@@ -529,8 +540,10 @@
         return [W / 2 + x2 * k * f, H / 2 + y3 * k * f, Math.max(0, Math.min(1, (z3 + .9) / 1.8))];
       });
       ctx.lineCap = "round";
-      E.forEach(e => {
-        const a = pr[e[0]], b = pr[e[1]], d = (a[2] + b[2]) / 2;
+      E.forEach((e, i) => {
+        const g = Math.min(1, (build - TB[i][0]) / TB[i][1]);
+        if (g <= 0) return;
+        const a = pr[e[0]], b = g < 1 ? [a[0] + (pr[e[1]][0] - a[0]) * g, a[1] + (pr[e[1]][1] - a[1]) * g, a[2] + (pr[e[1]][2] - a[2]) * g] : pr[e[1]], d = (a[2] + b[2]) / 2;
         if (e[2] === 2) {
           const dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy) || 1, o = 3.2 * u;
           [1, -1].forEach(sg => seg([a[0] - dy / L * o * sg, a[1] + dx / L * o * sg], [b[0] - dy / L * o * sg, b[1] + dx / L * o * sg], "255,209,0", (.4 + d * .4) * GA, 1.3 * u));
@@ -538,10 +551,11 @@
         else if (e[2] === 1) seg(a, b, BASE, (.26 + d * .3) * BA, 1.3 * u);
         else seg(a, b, BASE, (.1 + d * .14) * BA, 1);
       });
-      P.map((o, i) => i).filter(i => P[i].c >= 0).sort((a, b) => pr[a][2] - pr[b][2]).forEach(i => {
-        const p = pr[i], c = P[i].c, g = c && gold.has(i);
-        ctx.fillStyle = g ? `rgba(255,209,0,${Math.min(1, (.55 + p[2] * .4) * GA)})` : `rgba(${BASE},${Math.min(1, (c ? .4 + p[2] * .4 : .2 + p[2] * .2) * BA)})`;
-        hex(p[0], p[1], (c ? 3.6 + p[2] * 1.8 : 2 + p[2] * .8) * u);
+      P.map((o, i) => i).filter(i => P[i].c >= 0 && build > TP[i]).sort((a, b) => pr[a][2] - pr[b][2]).forEach(i => {
+        // o átomo surge quando a ligação chega nele: cresce e ganha cor em um trecho curto da montagem
+        const p = pr[i], c = P[i].c, g = c && gold.has(i), q = Math.min(1, (build - TP[i]) / .03);
+        ctx.fillStyle = g ? `rgba(255,209,0,${Math.min(1, (.55 + p[2] * .4) * GA) * q})` : `rgba(${BASE},${Math.min(1, (c ? .4 + p[2] * .4 : .2 + p[2] * .2) * BA) * q})`;
+        hex(p[0], p[1], (c ? 3.6 + p[2] * 1.8 : 2 + p[2] * .8) * u * (.45 + .55 * q));
       });
     };
 
@@ -1203,7 +1217,11 @@
     const words = $$(".w", mf2);
     if (!motion) { mf2.classList.add("lit"); }
     else {
-      const tl = gsap.timeline({ scrollTrigger: { trigger: "#mf2", start: "top top", end: () => "+=" + innerHeight * 1.4, pin: true, scrub: 0.6, invalidateOnRefresh: true, refreshPriority: 2 } });
+      // a molécula ao fundo se monta no ritmo da leitura (começa com um pedaço pronto e fecha um pouco antes da última palavra)
+      const molCv = $("#mf2 canvas[data-molfix]");
+      if (molCv) molCv.dataset.build = ".2";
+      const tl = gsap.timeline({ scrollTrigger: { trigger: "#mf2", start: "top top", end: () => "+=" + innerHeight * 1.4, pin: true, scrub: 0.6, invalidateOnRefresh: true, refreshPriority: 2,
+        onUpdate: sT => { if (molCv) molCv.dataset.build = (.2 + .8 * Math.min(1, sT.progress / .92)).toFixed(3); } } });
       words.forEach((w, n) => {
         tl.to(w, { opacity: 1, duration: 0.1, ease: "none" }, n * 0.1);
       });
@@ -1632,7 +1650,7 @@
   if (pp) {
     const id = new URLSearchParams(location.search).get("linha") || "abs";
     const m = M.find(x => x.id === id) || M[0];
-    document.title = `${m.name} · Remo Polímeros · Wireframe v5.79`;
+    document.title = `${m.name} · Remo Polímeros · Wireframe v5.80`;
     // Nome sempre em uma linha: a fonte diminui até caber e a altura do título não muda entre as linhas
     const nameEl = $(".p-hero .big");
     const fitName = () => {
