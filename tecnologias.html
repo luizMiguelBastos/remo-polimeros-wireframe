@@ -3,15 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Tecnologias · Remo Polímeros · Wireframe v5.86</title>
+  <title>Tecnologias · Remo Polímeros · Wireframe v5.87</title>
   <meta name="description" content="Laboratório de cores, tecnologia sob medida e as etapas de desenvolvimento da Remo Polímeros.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..700&family=IBM+Plex+Mono:wght@400;500&display=swap">
   <script>try{if(sessionStorage.getItem("remo-nav")==="1")document.documentElement.classList.add("tx-in")}catch(e){}</script>
   <link rel="preload" as="image" href="assets/img/sec-laboratorio.jpg">
-  <link rel="icon" type="image/svg+xml" href="assets/logo/remo-simbolo.svg?v=5.86">
-  <link rel="stylesheet" href="assets/wireframe.css?v=5.86">
+  <link rel="icon" type="image/svg+xml" href="assets/logo/remo-simbolo.svg?v=5.87">
+  <link rel="stylesheet" href="assets/wireframe.css?v=5.87">
 </head>
 <body>
 
@@ -20,18 +20,18 @@
 <div class="sheet" id="sheet" aria-hidden="true">
   <canvas class="sheet-mol" id="sheet-mol"></canvas>
   <div class="sheet-inner sheet-lockup">
-    <img src="assets/logo/remo-simbolo.svg?v=5.86" alt="" class="sheet-mark">
+    <img src="assets/logo/remo-simbolo.svg?v=5.87" alt="" class="sheet-mark">
     <div class="word sheet-big"><span class="wm"></span></div>
     <div class="sheet-meta"><span class="sheet-dest mono" id="sheet-dest"></span></div>
   </div>
 </div>
 <div class="cursor" id="cursor" aria-hidden="true"><span id="cursor-label"></span></div>
 
-<!-- WIREFRAME v5.86 -->
+<!-- WIREFRAME v5.87 -->
 
 <header class="site-header" id="header">
   <div class="wrap">
-    <a href="index.html" class="logo" aria-label="Remo Polímeros, início"><img src="assets/logo/remo-simbolo-branco.svg?v=5.86" alt="" class="logo-mark" width="40" height="36"><span class="wm" aria-hidden="true"></span>
+    <a href="index.html" class="logo" aria-label="Remo Polímeros, início"><img src="assets/logo/remo-simbolo-branco.svg?v=5.87" alt="" class="logo-mark" width="40" height="36"><span class="wm" aria-hidden="true"></span>
     </a>
     <span class="hdr-sec" id="hdr-sec" aria-hidden="true"></span>
     <nav class="nav" id="nav" aria-label="Principal">
@@ -76,109 +76,66 @@
       </h2>
       <p class="lead" data-reveal>Uma nova cor desenvolvida a cada dia, a partir de peças, padrões Pantone ou RAL e leituras colorimétricas.</p>
     </div>
-    <div class="lab-deadline" data-reveal>
-      <a href="contato.html?tipo=amostra" class="btn">Solicitar amostra de cor <span class="arr">→</span></a>
-    </div>
-
-    <div class="eyebrow" style="margin-top:96px">Efeitos especiais</div>
-    <ol class="mat-index fx-index" id="fx-index" aria-label="Efeitos especiais de cor">
-      <li class="mat-row">
-        <div class="mat-top">
-          <button class="mat-head" type="button" aria-expanded="false">
-            <span class="no"><i class="no-mol" aria-hidden="true"><b></b></i>01</span><span class="nm">Sólido</span><span class="fl">cor plena e uniforme</span><span class="pl">+</span>
-          </button>
-        </div>
-        <div class="mat-body"><div class="mat-inner">
-          <div>
+    <!-- EFEITOS ESPECIAIS: vitrine que passa sozinha (foto grande, texto ao lado e miniaturas); nada precisa ser aberto no clique -->
+    <div class="eyebrow fxs-eye">Efeitos especiais</div>
+    <div class="fxs" id="fxs">
+      <div class="fxs-stage">
+        <div class="fxs-media" aria-hidden="true"><i class="on" style="background-image:url(assets/img/fx-solido.jpg)"></i><i style="background-image:url(assets/img/fx-metalico.jpg)"></i><i style="background-image:url(assets/img/fx-fluorescente.jpg)"></i><i style="background-image:url(assets/img/fx-fosforescente.jpg)"></i><i style="background-image:url(assets/img/fx-madeira.jpg)"></i><i style="background-image:url(assets/img/fx-granito.jpg)"></i></div>
+        <div class="fxs-info">
+          <article class="fxs-p on">
+            <span class="mono fxs-no"><b>01 / 06</b>cor plena e uniforme</span>
+            <h3>Sólido</h3>
             <p>Cor homogênea em toda a peça, ajustada ao padrão Pantone, RAL ou à peça enviada pelo cliente.</p>
-            <b class="mi-lbl">Aplicações típicas</b>
+            <span class="mono fxs-lbl">Aplicações típicas</span>
             <ul><li>Carcaças de eletroeletrônicos</li><li>Peças internas automotivas</li><li>Utilidades domésticas</li></ul>
-            <a class="btn" href="contato.html?tipo=amostra">Solicitar amostra deste efeito <span class="arr">→</span></a>
-          </div>
-          <div class="mi-media" style="background-image:url(assets/img/fx-solido.jpg)"><span class="mono">[foto · sólido]</span></div>
-        </div></div>
-      </li>
-      <li class="mat-row">
-        <div class="mat-top">
-          <button class="mat-head" type="button" aria-expanded="false">
-            <span class="no"><i class="no-mol" aria-hidden="true"><b></b></i>02</span><span class="nm">Metálico</span><span class="fl">partículas que refletem a luz</span><span class="pl">+</span>
-          </button>
-        </div>
-        <div class="mat-body"><div class="mat-inner">
-          <div>
+          </article>
+          <article class="fxs-p">
+            <span class="mono fxs-no"><b>02 / 06</b>partículas que refletem a luz</span>
+            <h3>Metálico</h3>
             <p>Pigmentos metálicos dispersos na resina dão aparência de metal sem pintura, eliminando uma etapa do processo.</p>
-            <b class="mi-lbl">Aplicações típicas</b>
+            <span class="mono fxs-lbl">Aplicações típicas</span>
             <ul><li>Acabamentos automotivos</li><li>Eletroportáteis</li><li>Embalagens de cosméticos</li></ul>
-            <a class="btn" href="contato.html?tipo=amostra">Solicitar amostra deste efeito <span class="arr">→</span></a>
-          </div>
-          <div class="mi-media" style="background-image:url(assets/img/fx-metalico.jpg)"><span class="mono">[foto · metálico]</span></div>
-        </div></div>
-      </li>
-      <li class="mat-row">
-        <div class="mat-top">
-          <button class="mat-head" type="button" aria-expanded="false">
-            <span class="no"><i class="no-mol" aria-hidden="true"><b></b></i>03</span><span class="nm">Fluorescente</span><span class="fl">cores vivas de alta visibilidade</span><span class="pl">+</span>
-          </button>
-        </div>
-        <div class="mat-body"><div class="mat-inner">
-          <div>
+          </article>
+          <article class="fxs-p">
+            <span class="mono fxs-no"><b>03 / 06</b>cores vivas de alta visibilidade</span>
+            <h3>Fluorescente</h3>
             <p>Pigmentos fluorescentes intensificam a cor sob luz natural e UV, para peças que precisam ser vistas de longe.</p>
-            <b class="mi-lbl">Aplicações típicas</b>
+            <span class="mono fxs-lbl">Aplicações típicas</span>
             <ul><li>EPIs e sinalização</li><li>Artigos esportivos</li><li>Brinquedos</li></ul>
-            <a class="btn" href="contato.html?tipo=amostra">Solicitar amostra deste efeito <span class="arr">→</span></a>
-          </div>
-          <div class="mi-media" style="background-image:url(assets/img/fx-fluorescente.jpg)"><span class="mono">[foto · fluorescente]</span></div>
-        </div></div>
-      </li>
-      <li class="mat-row">
-        <div class="mat-top">
-          <button class="mat-head" type="button" aria-expanded="false">
-            <span class="no"><i class="no-mol" aria-hidden="true"><b></b></i>04</span><span class="nm">Fosforescente</span><span class="fl">brilho no escuro</span><span class="pl">+</span>
-          </button>
-        </div>
-        <div class="mat-body"><div class="mat-inner">
-          <div>
+          </article>
+          <article class="fxs-p">
+            <span class="mono fxs-no"><b>04 / 06</b>brilho no escuro</span>
+            <h3>Fosforescente</h3>
             <p>A peça absorve luz e a devolve no escuro por um período, sem energia elétrica.</p>
-            <b class="mi-lbl">Aplicações típicas</b>
+            <span class="mono fxs-lbl">Aplicações típicas</span>
             <ul><li>Sinalização de emergência</li><li>Interruptores e comandos</li><li>Itens de segurança</li></ul>
-            <a class="btn" href="contato.html?tipo=amostra">Solicitar amostra deste efeito <span class="arr">→</span></a>
-          </div>
-          <div class="mi-media" style="background-image:url(assets/img/fx-fosforescente.jpg)"><span class="mono">[foto · fosforescente]</span></div>
-        </div></div>
-      </li>
-      <li class="mat-row">
-        <div class="mat-top">
-          <button class="mat-head" type="button" aria-expanded="false">
-            <span class="no"><i class="no-mol" aria-hidden="true"><b></b></i>05</span><span class="nm">Madeira</span><span class="fl">veios formados na injeção</span><span class="pl">+</span>
-          </button>
-        </div>
-        <div class="mat-body"><div class="mat-inner">
-          <div>
+          </article>
+          <article class="fxs-p">
+            <span class="mono fxs-no"><b>05 / 06</b>veios formados na injeção</span>
+            <h3>Madeira</h3>
             <p>Veios e tonalidades de madeira formados na própria injeção, com a durabilidade e a manutenção do plástico.</p>
-            <b class="mi-lbl">Aplicações típicas</b>
+            <span class="mono fxs-lbl">Aplicações típicas</span>
             <ul><li>Móveis e acabamentos</li><li>Utilidades domésticas</li><li>Decoração</li></ul>
-            <a class="btn" href="contato.html?tipo=amostra">Solicitar amostra deste efeito <span class="arr">→</span></a>
-          </div>
-          <div class="mi-media" style="background-image:url(assets/img/fx-madeira.jpg)"><span class="mono">[foto · madeira]</span></div>
-        </div></div>
-      </li>
-      <li class="mat-row">
-        <div class="mat-top">
-          <button class="mat-head" type="button" aria-expanded="false">
-            <span class="no"><i class="no-mol" aria-hidden="true"><b></b></i>06</span><span class="nm">Granito</span><span class="fl">textura mesclada de pedra</span><span class="pl">+</span>
-          </button>
-        </div>
-        <div class="mat-body"><div class="mat-inner">
-          <div>
+          </article>
+          <article class="fxs-p">
+            <span class="mono fxs-no"><b>06 / 06</b>textura mesclada de pedra</span>
+            <h3>Granito</h3>
             <p>Partículas de contraste criam o aspecto de pedra natural em peças leves e fáceis de limpar.</p>
-            <b class="mi-lbl">Aplicações típicas</b>
+            <span class="mono fxs-lbl">Aplicações típicas</span>
             <ul><li>Linha branca</li><li>Construção civil</li><li>Bancadas e louças</li></ul>
-            <a class="btn" href="contato.html?tipo=amostra">Solicitar amostra deste efeito <span class="arr">→</span></a>
-          </div>
-          <div class="mi-media" style="background-image:url(assets/img/fx-granito.jpg)"><span class="mono">[foto · granito]</span></div>
-        </div></div>
-      </li>
-    </ol>
+          </article>
+          <a class="btn" href="contato.html?tipo=amostra">Solicitar amostra de cor <span class="arr">→</span></a>
+        </div>
+      </div>
+      <div class="fxs-thumbs" role="group" aria-label="Efeitos especiais de cor">
+        <button class="fxs-t on" type="button" aria-pressed="true" data-cursor="Ver"><i style="background-image:url(assets/img/fx-solido.jpg)" aria-hidden="true"></i><span class="mono">01</span><b>Sólido</b><em aria-hidden="true"></em></button>
+        <button class="fxs-t" type="button" aria-pressed="false" data-cursor="Ver"><i style="background-image:url(assets/img/fx-metalico.jpg)" aria-hidden="true"></i><span class="mono">02</span><b>Metálico</b><em aria-hidden="true"></em></button>
+        <button class="fxs-t" type="button" aria-pressed="false" data-cursor="Ver"><i style="background-image:url(assets/img/fx-fluorescente.jpg)" aria-hidden="true"></i><span class="mono">03</span><b>Fluorescente</b><em aria-hidden="true"></em></button>
+        <button class="fxs-t" type="button" aria-pressed="false" data-cursor="Ver"><i style="background-image:url(assets/img/fx-fosforescente.jpg)" aria-hidden="true"></i><span class="mono">04</span><b>Fosforescente</b><em aria-hidden="true"></em></button>
+        <button class="fxs-t" type="button" aria-pressed="false" data-cursor="Ver"><i style="background-image:url(assets/img/fx-madeira.jpg)" aria-hidden="true"></i><span class="mono">05</span><b>Madeira</b><em aria-hidden="true"></em></button>
+        <button class="fxs-t" type="button" aria-pressed="false" data-cursor="Ver"><i style="background-image:url(assets/img/fx-granito.jpg)" aria-hidden="true"></i><span class="mono">06</span><b>Granito</b><em aria-hidden="true"></em></button>
+      </div>
+    </div>
 
     <div class="lab-info">
       <div data-reveal>
@@ -213,45 +170,66 @@
   </div>
 </section>
 
-<section class="hard" data-mol id="sob-medida">
-  <div class="wrap">
-    <div class="hard-head">
-      <div>
-        <div class="eyebrow">02 · Tecnologia sob medida</div>
-        <h2 data-lines>
-          <span class="line"><span>Da especificação</span></span>
-          <span class="line"><span>ao <span class="hl">atendimento.</span></span></span>
-        </h2>
+<section class="env3 tec-sm" id="sob-medida">
+  <div class="env3-stage">
+    <div class="env3-bg" id="env-bg" aria-hidden="true"><i class="on" style="background-image:url(assets/img/sec-materiais.jpg)"></i><i style="background-image:url(assets/img/tec-qualidade.webp)"></i><i style="background-image:url(assets/img/sec-laboratorio.jpg)"></i><span class="env3-veil"></span></div>
+    <div class="wrap env3-in">
+      <div class="env3-head">
+        <div>
+          <div class="eyebrow">02 · Tecnologia sob medida</div>
+          <h2 data-reveal>Da especificação ao <span class="hl">atendimento.</span></h2>
+          <span class="h-sep env3-sep" id="env-sep" aria-hidden="true"></span>
+        </div>
         <p class="lead" data-reveal>Ajustamos a formulação para atender aos requisitos técnicos e de processo da sua aplicação. Cada grade é testado em nosso laboratório de qualidade antes de chegar à sua linha.</p>
       </div>
-      <div class="hard-img" data-reveal><i style="background-image:url(assets/img/tec-qualidade.webp)" role="img" aria-label="Técnico do laboratório de qualidade inspecionando corpos de prova"></i></div>
+      <div class="env3-grid" id="env3">
+        <div class="env3-tabs" role="tablist" aria-label="O que ajustamos na formulação">
+        <button class="env3-tab on" type="button" role="tab" aria-selected="true" data-cursor="Ver"><span class="mono">01</span><b>Blendas</b><i aria-hidden="true"></i></button>
+        <button class="env3-tab" type="button" role="tab" aria-selected="false" data-cursor="Ver"><span class="mono">02</span><b>Cargas e fibra de vidro</b><i aria-hidden="true"></i></button>
+        <button class="env3-tab" type="button" role="tab" aria-selected="false" data-cursor="Ver"><span class="mono">03</span><b>Aditivos</b><i aria-hidden="true"></i></button>
+        </div>
+        <div class="env3-card">
+          <span class="env3-wipe" aria-hidden="true"></span>
+        <article class="env3-p on" role="tabpanel" aria-label="Blendas">
+          <div class="env2-body">
+            <span class="env2-no">01 / 03</span>
+            <h3>Blendas</h3>
+            <p class="env2-tag">Resinas combinadas para a sua aplicação.</p>
+            <span class="h-sep env2-sep" aria-hidden="true" style="width:44px"></span>
+            <ul><li>PC/ABS</li><li>PC/PBT</li><li>ABS/PMMA</li><li>ASA/PMMA</li><li>E outras combinações</li></ul>
+            <div class="env2-proof"><span class="mono">Como definimos</span><p>A formulação de cada material é definida com a nossa equipe, conforme a sua aplicação.</p><a class="env2-req" href="contato.html?tipo=sob-medida" data-cursor="Ir">Falar com um especialista <span aria-hidden="true">→</span></a></div>
+          </div>
+        </article>
+        <article class="env3-p" role="tabpanel" aria-label="Cargas e fibra de vidro">
+          <div class="env2-body">
+            <span class="env2-no">02 / 03</span>
+            <h3>Cargas e fibra de vidro</h3>
+            <p class="env2-tag">Mais rigidez e estabilidade dimensional, com menos peso que o metal.</p>
+            <span class="h-sep env2-sep" aria-hidden="true" style="width:74px"></span>
+            <ul><li>Fibra de vidro</li><li>Cargas</li></ul>
+            <div class="env2-proof"><span class="mono">Como definimos</span><p>A formulação de cada material é definida com a nossa equipe, conforme a sua aplicação.</p><a class="env2-req" href="contato.html?tipo=sob-medida" data-cursor="Ir">Falar com um especialista <span aria-hidden="true">→</span></a></div>
+          </div>
+        </article>
+        <article class="env3-p" role="tabpanel" aria-label="Aditivos">
+          <div class="env2-body">
+            <span class="env2-no">03 / 03</span>
+            <h3>Aditivos</h3>
+            <p class="env2-tag">Para o atendimento da sua aplicação.</p>
+            <span class="h-sep env2-sep" aria-hidden="true" style="width:104px"></span>
+            <ul><li>UV</li><li>Anti-chama</li><li>Antiestático</li><li>E outros</li></ul>
+            <div class="env2-proof"><span class="mono">Como definimos</span><p>A formulação de cada material é definida com a nossa equipe, conforme a sua aplicação.</p><a class="env2-req" href="contato.html?tipo=sob-medida" data-cursor="Ir">Falar com um especialista <span aria-hidden="true">→</span></a></div>
+          </div>
+        </article>
+        </div>
+      </div>
     </div>
-    <!-- FORMULAÇÃO, FLUXO DE EXEMPLO: um caso pronto se monta sozinho em três passos; nada é escolhido pelo site, porque a formulação é negociada -->
-    <div class="fm" id="fm">
-      <ol class="fm-ctl">
-        <li class="fm-g on"><span class="mono"><b>01</b>Blendas</span>
-          <div class="fm-chips"><span class="on">PC/ABS</span><span>PC/PBT</span><span>ABS/PMMA</span><span>ASA/PMMA</span></div>
-          <p>E outras combinações.</p></li>
-        <li class="fm-g"><span class="mono"><b>02</b>Cargas e fibra de vidro</span>
-          <div class="fm-chips"><span class="on">Fibra de vidro</span><span>Cargas</span></div>
-          <p>Mais rigidez e estabilidade dimensional, com menos peso que o metal.</p></li>
-        <li class="fm-g"><span class="mono"><b>03</b>Aditivos</span>
-          <div class="fm-chips"><span class="on">UV</span><span class="on">Anti-chama</span><span>Antiestático</span></div>
-          <p>E outros, para o atendimento da sua aplicação.</p></li>
-      </ol>
-      <div class="fm-stage" aria-hidden="true"><svg viewBox="0 0 520 300"><path class="fm-rod" pathLength="1" d="M30 250L250 40"/><path class="fm-rod" pathLength="1" d="M170 270L370 30"/><path class="fm-rod" pathLength="1" d="M300 262L500 52"/><circle class="fm-dot" cx="60" cy="70" r="4.0"/><circle class="fm-dot" cx="150" cy="232" r="5.0"/><circle class="fm-dot" cx="262" cy="84" r="3.5"/><circle class="fm-dot" cx="258" cy="226" r="4.5"/><circle class="fm-dot" cx="372" cy="96" r="4.0"/><circle class="fm-dot" cx="366" cy="236" r="3.5"/><circle class="fm-dot" cx="470" cy="78" r="5.0"/><circle class="fm-dot" cx="480" cy="226" r="4.0"/><circle class="fm-dot" cx="40" cy="196" r="3.5"/><circle class="fm-dot" cx="150" cy="60" r="3.5"/><path class="fm-bond" pathLength="1" d="M131 150 H169"/><path class="fm-bond" pathLength="1" d="M241 150 H279"/><path class="fm-bond" pathLength="1" d="M351 150 H389"/><path class="fm-ring a" pathLength="1" d="M131.0 150.0L113.0 181.2L77.0 181.2L59.0 150.0L77.0 118.8L113.0 118.8Z"/><path class="fm-in a" d="M122.0 150.0L108.5 173.4L81.5 173.4L68.0 150.0L81.5 126.6L108.5 126.6Z"/><path class="fm-ring b" pathLength="1" d="M241.0 150.0L223.0 181.2L187.0 181.2L169.0 150.0L187.0 118.8L223.0 118.8Z"/><path class="fm-in b" d="M232.0 150.0L218.5 173.4L191.5 173.4L178.0 150.0L191.5 126.6L218.5 126.6Z"/><path class="fm-ring a" pathLength="1" d="M351.0 150.0L333.0 181.2L297.0 181.2L279.0 150.0L297.0 118.8L333.0 118.8Z"/><path class="fm-in a" d="M342.0 150.0L328.5 173.4L301.5 173.4L288.0 150.0L301.5 126.6L328.5 126.6Z"/><path class="fm-ring b" pathLength="1" d="M461.0 150.0L443.0 181.2L407.0 181.2L389.0 150.0L407.0 118.8L443.0 118.8Z"/><path class="fm-in b" d="M452.0 150.0L438.5 173.4L411.5 173.4L398.0 150.0L411.5 126.6L438.5 126.6Z"/><text class="fm-lab a" x="95" y="155">PC</text><text class="fm-lab b" x="205" y="155">ABS</text><text class="fm-lab a" x="315" y="155">PC</text><text class="fm-lab b" x="425" y="155">ABS</text><g class="fm-ad fm-uv"><path class="fm-adl" pathLength="1" d="M113.0 118.8 L135.0 78.8"/><path class="fm-adh" d="M144.0 78.8L139.5 86.6L130.5 86.6L126.0 78.8L130.5 71.0L139.5 71.0Z"/><text class="fm-adt" x="151.0" y="82.8">UV</text></g><g class="fm-ad fm-fr"><path class="fm-adl" pathLength="1" d="M223.0 181.2 L245.0 221.2"/><path class="fm-adh" d="M254.0 221.2L249.5 229.0L240.5 229.0L236.0 221.2L240.5 213.4L249.5 213.4Z"/><text class="fm-adt" x="261.0" y="225.2">anti-chama</text></g><g class="fm-ad fm-as"><path class="fm-adl" pathLength="1" d="M333.0 118.8 L355.0 78.8"/><path class="fm-adh" d="M364.0 78.8L359.5 86.6L350.5 86.6L346.0 78.8L350.5 71.0L359.5 71.0Z"/><text class="fm-adt" x="371.0" y="82.8">antiestático</text></g></svg><span class="mono fm-hint">Exemplo ilustrativo de uma formulação</span></div>
-      <aside class="fm-card">
-        <span class="mono fm-card-l">Exemplo de formulação</span>
-        <dl>
-          <div><dt>Blenda</dt><dd id="fm-base">PC/ABS</dd></div>
-          <div><dt>Reforço</dt><dd id="fm-carga">Fibra de vidro</dd></div>
-          <div><dt>Aditivos</dt><dd id="fm-adit">UV, Anti-chama</dd></div>
-        </dl>
-        <p>A formulação de cada material é definida com a nossa equipe, conforme a sua aplicação.</p>
-        <a class="btn" href="contato.html?tipo=sob-medida">Falar com um especialista <span class="arr">→</span></a>
-      </aside>
-    </div>
-    <div class="lab-tests" id="ensaios">
+  </div>
+  <div class="wrap"><p class="note"><b>Formato:</b> o mesmo da seção ambiental de Valores (imagem de fundo, temas e ficha que troca sozinha). As três imagens de fundo são provisórias, reaproveitadas de outras seções.</p></div>
+</section>
+
+<section class="hard" data-mol id="ensaios-sec">
+  <div class="wrap">
+    <div class="lab-tests" id="ensaios" style="margin-top:0">
       <div class="eyebrow">Ensaios do laboratório de qualidade</div>
       <p class="lead" data-reveal>A Remo atende às demandas técnicas e às especificações de cada cliente e de cada norma, de acordo com os critérios de cada segmento, e fornece soluções especializadas para cada aplicação.</p>
       <ol class="tb-grid" id="tb-grid" aria-label="Ensaios do laboratório de qualidade">
@@ -454,7 +432,7 @@
 <footer class="footer" data-mol="ink">
   <div class="wrap">
     <div class="f-top">
-      <a href="index.html" class="f-logo" aria-label="Remo Polímeros, início"><img src="assets/logo/remo-simbolo.svg?v=5.86" alt="" class="f-mark"><span class="wm" aria-hidden="true"></span></a>
+      <a href="index.html" class="f-logo" aria-label="Remo Polímeros, início"><img src="assets/logo/remo-simbolo.svg?v=5.87" alt="" class="f-mark"><span class="wm" aria-hidden="true"></span></a>
       <p class="f-tag">Polímeros de engenharia,<br>feitos sob medida.</p>
       <a href="contato.html" class="btn f-cta">Fale com um especialista <span class="arr">→</span></a>
     </div>
@@ -483,7 +461,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
-<script src="assets/data.js?v=5.86"></script>
-<script src="assets/wireframe.js?v=5.86"></script>
+<script src="assets/data.js?v=5.87"></script>
+<script src="assets/wireframe.js?v=5.87"></script>
 </body>
 </html>

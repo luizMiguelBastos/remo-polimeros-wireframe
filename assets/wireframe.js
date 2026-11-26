@@ -1593,18 +1593,20 @@
   }
 
   // ---------- História: resumo da Remo em mosaico vivo (prévias que se mexem só quando o bloco está na tela) ----------
-  // Tecnologias: formulação como fluxo de exemplo. Nada é escolhido pelo site (a formulação é negociada com a equipe):
-  // um caso pronto se monta sozinho em três passos quando o bloco entra na tela, uma vez só.
-  const fm = $("#fm");
-  if (fm) {
-    const gs = $$(".fm-g", fm), step = (i, cls) => { gs.forEach((g, n) => g.classList.toggle("on", n <= i)); cls.forEach(c => fm.classList.add(c)); };
-    const all = () => { fm.classList.add("in"); step(2, ["has-fibra", "has-uv", "has-fr"]); };
-    if (reduced || !("IntersectionObserver" in window)) all();
-    else new IntersectionObserver(([en], ob) => {
-      if (!en.isIntersecting) return;
-      ob.disconnect(); fm.classList.add("in");
-      setTimeout(() => step(1, ["has-fibra"]), 1700); setTimeout(() => step(2, ["has-uv"]), 3000); setTimeout(() => step(2, ["has-fr"]), 3500);
-    }, { threshold: .35 }).observe(fm);
+  // Tecnologias: vitrine dos efeitos especiais. Passa sozinha (a barra da miniatura ativa marca o tempo);
+  // para com o mouse em cima ou fora da tela; o clique ou o mouse numa miniatura pula para o efeito.
+  const fxs = $("#fxs");
+  if (fxs) {
+    const th = $$(".fxs-t", fxs), ps = $$(".fxs-p", fxs), ms = $$(".fxs-media i", fxs), box = $(".fxs-thumbs", fxs);
+    let cur = 0;
+    const go = i => {
+      cur = (i + th.length) % th.length;
+      th.forEach((b, k) => { b.classList.toggle("on", k === cur); b.setAttribute("aria-pressed", k === cur); });
+      ps.forEach((p, k) => p.classList.toggle("on", k === cur)); ms.forEach((m, k) => m.classList.toggle("on", k === cur));
+      if (box.scrollWidth > box.clientWidth) box.scrollTo({ left: th[cur].offsetLeft - box.offsetLeft - 16, behavior: reduced ? "auto" : "smooth" });
+    };
+    th.forEach((b, k) => { b.addEventListener("click", () => go(k)); if (finePointer) b.addEventListener("mouseenter", () => { if (k !== cur) go(k); }); $("em", b).addEventListener("animationend", () => go(k + 1)); });
+    if (!reduced && "IntersectionObserver" in window) new IntersectionObserver(([en]) => fxs.classList.toggle("live", en.isIntersecting), { threshold: .25 }).observe(fxs);
   }
 
   // Tecnologias: os desenhos da bancada de ensaios só se mexem com a bancada na tela
@@ -1672,7 +1674,7 @@
   if (pp) {
     const id = new URLSearchParams(location.search).get("linha") || "abs";
     const m = M.find(x => x.id === id) || M[0];
-    document.title = `${m.name} · Remo Polímeros · Wireframe v5.86`;
+    document.title = `${m.name} · Remo Polímeros · Wireframe v5.87`;
     // Nome sempre em uma linha: a fonte diminui até caber e a altura do título não muda entre as linhas
     const nameEl = $(".p-hero .big");
     const fitName = () => {
