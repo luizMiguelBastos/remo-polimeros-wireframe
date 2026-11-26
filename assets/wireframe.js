@@ -545,9 +545,35 @@
       });
     };
 
-    // --- Fita de DNA: duas fitas de pontos em hélice e os degraus (pares de bases) entre elas ---
-    const N = 20;
+    // --- Fita de DNA arredondada: duas fitas em curva contínua, nós redondos e degraus de ponta arredondada.
+    // A fita da frente é mais grossa e a de trás mais fina. data-build (0 a 1) diz quanto da fita já está montada.
+    const NS = 72, NR = 15;
     const drawDna = () => {
+      const build = reduced ? 1 : Math.max(0, Math.min(1, +(cv.dataset.build || 1)));
+      const R = W * .34, len = H * .84, u = Math.max(.6, W / 300), tilt = .2;
+      const pt = (f, ph) => {
+        const an = f * 8.74 + t * .75 + ph, y = (f - .5) * len, x = Math.cos(an) * R, z = Math.sin(an);
+        return [W / 2 + x * Math.cos(tilt) - y * Math.sin(tilt) * .3, H / 2 + y + x * Math.sin(tilt), (z + 1) / 2];
+      };
+      const fade = f => Math.max(0, Math.min(1, (build - f) * 9));
+      const prim = [];
+      [0, Math.PI * .92].forEach(ph => {
+        for (let i = 0; i < NS; i++) { const f = i / NS, a = pt(f, ph), b = pt((i + 1) / NS, ph), k = fade(f); if (k > 0) prim.push([(a[2] + b[2]) / 2, 0, a, b, k]); }
+      });
+      for (let i = 0; i < NR; i++) {
+        const f = (i + .5) / NR, k = fade(f + .02); if (k <= 0) continue;
+        const a = pt(f, 0), b = pt(f, Math.PI * .92);
+        prim.push([Math.min(a[2], b[2]) - .01, 1, a, b, k], [a[2] + .01, 2, a, null, k], [b[2] + .01, 2, b, null, k]);
+      }
+      ctx.lineCap = "round"; ctx.lineJoin = "round";
+      prim.sort((p, q) => p[0] - q[0]).forEach(([d, kind, a, b, k]) => {
+        if (kind === 0) seg(a, b, BASE, (.24 + d * .5) * BA * k, (1.6 + d * 3) * u);
+        else if (kind === 1) seg(a, b, BASE, (.12 + (a[2] + b[2]) / 2 * .26) * BA * k, 1.7 * u);
+        else { ctx.fillStyle = `rgba(${BASE},${Math.min(1, (.42 + a[2] * .5) * BA * k)})`; ctx.beginPath(); ctx.arc(a[0], a[1], (2.6 + a[2] * 2.6) * u, 0, TAU); ctx.fill(); }
+      });
+    };
+    const N = 20;
+    const drawDnaOld = () => {
       const R = W * .34, len = H * .84, u = Math.max(.6, W / 300), tilt = .2;
       const pt = (i, ph) => {
         const an = i * .46 + t * .75 + ph, y = (i / (N - 1) - .5) * len, x = Math.cos(an) * R, z = Math.sin(an);
@@ -853,14 +879,20 @@
     if ($("#progress")) gsap.to("#progress", { scaleX: 1, ease: "none", scrollTrigger: { start: 0, end: "max", scrub: 0.3 } });
 
 
-    // Manifesto: travado até a última palavra acender
+    // Manifesto: o texto acende por trechos (até cada vírgula ou ponto), não palavra a palavra, e a fita de DNA
+    // ao lado se monta no mesmo ritmo (data-build no canvas, lido pelo desenho da fita)
     const mf = $("#manifesto");
     if (mf) {
       mf.innerHTML = mf.textContent.trim().split(/\s+/).map(w => `<span class="w">${w}</span>`).join(" ");
-      const words = $$(".w", mf);
-      gsap.timeline({ scrollTrigger: { trigger: "#sobre", start: "top top", end: () => "+=" + innerHeight * 1.4, pin: true, scrub: 0.6, invalidateOnRefresh: true } })
-        .to(words, { opacity: 1, stagger: 0.1, ease: "none" })
-        .to("#m-bar", { scaleX: 1, ease: "none", duration: words.length * 0.1 }, 0);
+      const words = $$(".w", mf), groups = [[]];
+      words.forEach(w => { groups[groups.length - 1].push(w); if (/[.,;:]$/.test(w.textContent)) groups.push([]); });
+      if (!groups[groups.length - 1].length) groups.pop();
+      const dnaCv = $("#sobre canvas[data-molfix]");
+      if (dnaCv) dnaCv.dataset.build = ".22";
+      const mt = gsap.timeline({ scrollTrigger: { trigger: "#sobre", start: "top top", end: () => "+=" + innerHeight * .95, pin: true, scrub: 1, invalidateOnRefresh: true,
+        onUpdate: sT => { if (dnaCv) dnaCv.dataset.build = (.22 + .78 * sT.progress).toFixed(3); } } });
+      groups.forEach(g => mt.to(g, { opacity: 1, duration: 1, stagger: .06, ease: "power1.out" }, ">-0.35"));
+      mt.to("#m-bar", { scaleX: 1, ease: "none", duration: mt.duration() }, 0);
     }
 
     // Títulos em linhas e revelação genérica (fora do hero)
@@ -886,8 +918,18 @@
       if (tlEl) {
         const dist = () => Math.max(0, tlEl.scrollWidth - innerWidth);
         const st = { trigger: "#tl-pin", start: "top top", end: () => "+=" + dist(), pin: true, scrub: 1, invalidateOnRefresh: true };
-        gsap.to(tlEl, { x: () => -dist(), ease: "none", scrollTrigger: st });
+        // Foco: o marco da vez fica em tamanho cheio e nítido, os vizinhos encolhem e perdem contraste;
+        // o ano do marco ativo aparece grande e discreto ao fundo
+        const tls = $$(".tl", tlEl), ghost = $("#tl-ghost");
+        const focus = p => {
+          const c = p * (tls.length - 1), on = Math.round(c);
+          tls.forEach((el, i) => { el.style.setProperty("--f", Math.max(0, 1 - Math.abs(i - c) / 1.7).toFixed(3)); el.classList.toggle("on", i === on); });
+          if (ghost) { const y = $(".y", tls[on]).textContent; if (ghost.textContent !== y) ghost.textContent = y; }
+        };
+        tlEl.classList.add("tl-focus");
+        gsap.to(tlEl, { x: () => -dist(), ease: "none", scrollTrigger: { ...st, onUpdate: sT => focus(sT.progress) } });
         gsap.to("#tl-fill", { scaleX: 1, ease: "none", scrollTrigger: { ...st, pin: false } });
+        focus(0);
       }
       const steps = $("#steps");
       if (steps) {
@@ -1485,6 +1527,30 @@
     }
   }
 
+  // ---------- História: resumo da Remo em mosaico vivo (prévias que se mexem só quando o bloco está na tela) ----------
+  const rsGrid = $("#rs-grid");
+  if (rsGrid) {
+    const SY = [["In", "Integridade"], ["Ib", "Indústria brasileira"], ["Ét", "Ética"], ["Co", "Compromisso"], ["Ag", "Agilidade"], ["Ef", "Eficiência"], ["Cf", "Confiança"], ["Fl", "Flexibilidade"], ["Qu", "Qualidade"], ["Pe", "Persistência"]];
+    const sym = $("#rs-sym"), symn = $("#rs-symn"), tests = $$(".rs-tests i", rsGrid), v = $("video", rsGrid), box = sym.parentElement;
+    const lite = reduced || !!(navigator.connection && navigator.connection.saveData);
+    let k = 0, timer = null;
+    const tick = () => {
+      k++;
+      box.classList.add("out");
+      setTimeout(() => { const s2 = SY[k % SY.length]; sym.textContent = s2[0]; symn.textContent = s2[1]; box.classList.remove("out"); }, 320);
+      tests.forEach((el, i) => el.classList.toggle("on", i === k % tests.length));
+    };
+    new IntersectionObserver(([en]) => {
+      rsGrid.classList.toggle("live", en.isIntersecting && !reduced);
+      clearInterval(timer); timer = null;
+      if (en.isIntersecting && !reduced) timer = setInterval(tick, 2400);
+      if (v && !lite) {
+        if (en.isIntersecting) { if (!v.getAttribute("src")) { v.addEventListener("playing", () => v.classList.add("ready"), { once: true }); v.src = v.dataset.src; } const p = v.play(); if (p) p.catch(() => {}); }
+        else v.pause();
+      }
+    }, { threshold: .15 }).observe(rsGrid);
+  }
+
   // ---------- Formulário ----------
   const form = $("#contact-form");
   if (form) {
@@ -1523,7 +1589,7 @@
   if (pp) {
     const id = new URLSearchParams(location.search).get("linha") || "abs";
     const m = M.find(x => x.id === id) || M[0];
-    document.title = `${m.name} · Remo Polímeros · Wireframe v5.75`;
+    document.title = `${m.name} · Remo Polímeros · Wireframe v5.76`;
     // Nome sempre em uma linha: a fonte diminui até caber e a altura do título não muda entre as linhas
     const nameEl = $(".p-hero .big");
     const fitName = () => {
@@ -1605,7 +1671,7 @@
   // Usa as propriedades CSS `translate` e `opacity` por classe, que não brigam com o `transform` do GSAP; quem já é
   // animado pelo GSAP (estilo em linha), está em bloco travado ou dentro de um elemento já revelado fica de fora.
   if (motion && window.IntersectionObserver) {
-    const SKIP = "[data-reveal],[data-lines],.mat-body,.manifesto,#mf2,.hscroll,.rail,.vr-card,.vr-sw,.env3-card,.env3-bg,.day2,.lgc-mosaic,.hub-grid,.seg-grid,.env-grid,.seal,.site-header,canvas,.rv";
+    const SKIP = "[data-reveal],[data-lines],.mat-body,.manifesto,#mf2,.hscroll,.rail,.vr-card,.vr-sw,.env3-card,.env3-bg,.day2,.rs-grid,.lgc-mosaic,.hub-grid,.seg-grid,.env-grid,.seal,.site-header,canvas,.rv";
     const io = new IntersectionObserver(es => es.forEach(e => {
       if (!e.isIntersecting) return;
       io.unobserve(e.target);
