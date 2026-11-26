@@ -2934,3 +2934,51 @@ html:not(.no-motion) .rs-grid:not(.live) .rs-mark path, html:not(.no-motion) .rs
 .lgc-node.b { background: var(--remo-blue); box-shadow: inset 0 0 0 2px var(--remo-blue), 0 0 0 6px rgba(19, 24, 90, .12); }
 .lgc-end.r b { color: var(--remo-blue); }
 @media (max-width: 700px) { .lgc-node.b { box-shadow: inset 0 0 0 2px var(--remo-blue), 0 0 0 4px rgba(19, 24, 90, .12); } }
+
+/* ---------- v5.83: Tecnologias. Bancada de ensaios: um desenho em traço por ensaio, que mostra o que o ensaio faz ---------- */
+.tb-grid { list-style: none; margin: 44px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.tb-card { position: relative; display: flex; flex-direction: column; padding: 0 22px 24px; border: 1px solid var(--line-d); border-radius: 8px; background: rgba(244, 245, 247, .04); overflow: hidden; transition: border-color .5s var(--ease), translate .6s var(--ease); }
+.tb-card:hover { border-color: rgba(244, 245, 247, .4); translate: 0 -4px; }
+.tb-fig { margin: 0 -22px 20px; padding: 18px 22px 12px; border-bottom: 1px solid var(--line-d); background: radial-gradient(rgba(244, 245, 247, .1) 1px, transparent 1.3px) 0 0 / 14px 14px; }
+.tb-fig svg { display: block; width: 100%; max-width: 300px; height: auto; margin: 0 auto; overflow: visible; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.tb-fig .l { stroke: rgba(244, 245, 247, .78); stroke-width: 2; }
+.tb-fig .bar { stroke-width: 5; }
+.tb-fig .d { stroke: rgba(244, 245, 247, .3); stroke-width: 1.2; stroke-dasharray: 2 6; }
+.tb-fig .y { stroke: var(--yellow); stroke-width: 2.2; }
+.tb-fig .yf { fill: var(--yellow); stroke: none; }
+.tb-fig .soft { fill-opacity: .5; }
+.tb-meta { display: flex; align-items: baseline; gap: 10px; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--steel); }
+.tb-meta b { font-weight: 500; color: var(--white); }
+.tb-meta b::after { content: ""; display: inline-block; width: 18px; height: 2px; margin-left: 10px; vertical-align: middle; background: var(--yellow); }
+.tb-name { margin: 12px 0 10px; font-size: clamp(20px, 1.7vw, 25px); color: var(--white); }
+.tb-desc { margin: 0; font-size: 15px; line-height: 1.5; color: var(--steel); }
+.tb-how { margin: auto 0 0; padding-top: 18px; font-size: 15px; line-height: 1.5; color: var(--white); }
+.tb-how .mono { display: block; margin-bottom: 6px; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--steel); }
+/* estado parado (sem animação e com movimento reduzido): cada desenho mostra o ensaio no meio do caminho */
+.tb-flow { transform-origin: 40px 65px; transform: scaleX(.62); }
+.tb-flame { transform-origin: 120px 120px; } .tb-hand { transform-origin: 190px 50px; transform: rotate(120deg); }
+.tb-pend { transform-origin: 120px 14px; transform: rotate(34deg); } .tb-chip { transform-origin: 120px 104px; }
+.tb-piston { transform: translateY(22px); } .tb-strand { transform-origin: 120px 98px; transform: scaleY(.6); }
+.tb-bar0 { opacity: 0; } .tb-load { transform: translateY(8px); } .tb-merc { transform-origin: 211px 96px; transform: scaleY(.8); }
+.tb-scan { opacity: 0; } .tb-spec { stroke-dasharray: 1; stroke-dashoffset: 0; }
+.tb-grid.live .tb-flow { animation: tb-flow 5s var(--ease) infinite; }
+.tb-grid.live .tb-flame { animation: tb-flame 5s linear infinite; } .tb-grid.live .tb-hand { animation: tb-hand 5s linear infinite; }
+.tb-grid.live .tb-pend { animation: tb-pend 5s infinite; } .tb-grid.live .tb-chip { animation: tb-chip 5s infinite; }
+.tb-grid.live .tb-piston { animation: tb-piston 5s ease-in-out infinite; } .tb-grid.live .tb-strand { animation: tb-strand 5s ease-in-out infinite; }
+.tb-grid.live .tb-bar0 { animation: tb-bar0 5s ease-in-out infinite; } .tb-grid.live .tb-bar1 { animation: tb-bar1 5s ease-in-out infinite; } .tb-grid.live .tb-load { animation: tb-load 5s ease-in-out infinite; } .tb-grid.live .tb-merc { animation: tb-merc 5s ease-in-out infinite; }
+.tb-grid.live .tb-scan { animation: tb-scan 5s linear infinite; } .tb-grid.live .tb-spec { animation: tb-spec 5s linear infinite; }
+@keyframes tb-flow { 0% { transform: scaleX(0); opacity: 1; } 70% { transform: scaleX(1); opacity: 1; } 90% { transform: scaleX(1); opacity: 1; } 100% { transform: scaleX(1); opacity: 0; } }
+@keyframes tb-flame { 0%, 12%, 24%, 36%, 48% { transform: scale(1, 1); opacity: 1; } 6%, 30% { transform: scale(.9, 1.1); opacity: 1; } 18%, 42% { transform: scale(1.08, .92); opacity: 1; } 58% { transform: scale(.3, .2); opacity: 0; } 92% { transform: scale(.3, .2); opacity: 0; } 100% { transform: scale(1, 1); opacity: 1; } }
+@keyframes tb-hand { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+@keyframes tb-pend { 0% { transform: rotate(64deg); animation-timing-function: cubic-bezier(.5, 0, .9, .6); } 34% { transform: rotate(0deg); animation-timing-function: cubic-bezier(.1, .5, .4, 1); } 58% { transform: rotate(-38deg); animation-timing-function: ease-in-out; } 100% { transform: rotate(64deg); } }
+@keyframes tb-chip { 0%, 33% { transform: none; opacity: 1; } 50% { transform: translate(-34px, -10px) rotate(-80deg); opacity: 1; } 62% { transform: translate(-46px, 8px) rotate(-130deg); opacity: 0; } 90% { transform: none; opacity: 0; } 100% { transform: none; opacity: 1; } }
+@keyframes tb-piston { 0%, 8% { transform: translateY(0); } 80%, 92% { transform: translateY(42px); } 100% { transform: translateY(0); } }
+@keyframes tb-strand { 0%, 8% { transform: scaleY(0); opacity: 1; } 80% { transform: scaleY(1); opacity: 1; } 92% { transform: scaleY(1); opacity: 0; } 100% { transform: scaleY(0); opacity: 0; } }
+@keyframes tb-bar0 { 0%, 42% { opacity: 1; } 60%, 90% { opacity: 0; } 100% { opacity: 1; } }
+@keyframes tb-bar1 { 0%, 42% { opacity: 0; } 60%, 90% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes tb-load { 0%, 42% { transform: translateY(0); } 60%, 90% { transform: translateY(9px); } 100% { transform: translateY(0); } }
+@keyframes tb-merc { 0% { transform: scaleY(.12); } 60%, 90% { transform: scaleY(1); } 100% { transform: scaleY(.12); } }
+@keyframes tb-scan { 0% { transform: translateX(0); opacity: 1; } 80% { transform: translateX(186px); opacity: 1; } 86%, 100% { transform: translateX(186px); opacity: 0; } }
+@keyframes tb-spec { 0% { stroke-dashoffset: 1; } 80%, 94% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 0; } }
+@media (max-width: 1000px) { .tb-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 620px) { .tb-grid { grid-template-columns: 1fr; gap: 10px; } .tb-fig svg { max-width: 260px; } }

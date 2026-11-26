@@ -1589,6 +1589,10 @@
   }
 
   // ---------- História: resumo da Remo em mosaico vivo (prévias que se mexem só quando o bloco está na tela) ----------
+  // Tecnologias: os desenhos da bancada de ensaios só se mexem com a bancada na tela
+  const tbGrid = $("#tb-grid");
+  if (tbGrid && !reduced) new IntersectionObserver(([en]) => tbGrid.classList.toggle("live", en.isIntersecting), { threshold: .08 }).observe(tbGrid);
+
   const rsGrid = $("#rs-grid");
   if (rsGrid) {
     const SY = [["In", "Integridade"], ["Ib", "Indústria brasileira"], ["Ét", "Ética"], ["Co", "Compromisso"], ["Ag", "Agilidade"], ["Ef", "Eficiência"], ["Cf", "Confiança"], ["Fl", "Flexibilidade"], ["Qu", "Qualidade"], ["Pe", "Persistência"]];
@@ -1650,7 +1654,7 @@
   if (pp) {
     const id = new URLSearchParams(location.search).get("linha") || "abs";
     const m = M.find(x => x.id === id) || M[0];
-    document.title = `${m.name} · Remo Polímeros · Wireframe v5.82`;
+    document.title = `${m.name} · Remo Polímeros · Wireframe v5.83`;
     // Nome sempre em uma linha: a fonte diminui até caber e a altura do título não muda entre as linhas
     const nameEl = $(".p-hero .big");
     const fitName = () => {
