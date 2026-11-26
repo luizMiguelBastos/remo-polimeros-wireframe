@@ -3107,3 +3107,21 @@ ol.fm-ctl { list-style: none; margin: 0; }
   .fxs-thumbs { display: flex; overflow-x: auto; scrollbar-width: none; margin: 18px -16px 0; padding: 0 16px; } .fxs-thumbs::-webkit-scrollbar { display: none; }
   .fxs-t { flex: none; width: 116px; } .fxs-t i { height: 60px; }
 }
+
+/* ---------- v5.88: Tecnologias. Título do laboratório de cores em linha corrida, com o texto abaixo; decoradores na vitrine de efeitos ---------- */
+.lab-head h2 { max-width: none; margin: 0; font-size: clamp(30px, 4vw, 60px); line-height: 1.04; }
+.lab-head .lead { margin: clamp(14px, 1.6vw, 22px) 0 0; max-width: 72ch; }
+.fxs-eye { margin-top: clamp(44px, 5vw, 72px); }
+/* delimitação do bloco de texto: linha fina à direita com régua, quina amarela em cima e quina escura embaixo */
+.fxs-info { position: relative; padding-right: clamp(20px, 2.4vw, 34px); }
+.fxs-info::after { content: ""; position: absolute; right: 0; top: 0; bottom: 0; width: 7px; background: linear-gradient(rgba(11, 18, 32, .16), rgba(11, 18, 32, .16)) right top / 1px 100% no-repeat, repeating-linear-gradient(180deg, rgba(11, 18, 32, .2) 0 1px, transparent 1px 16px) left top / 6px 100% no-repeat; pointer-events: none; }
+.fxs-info::before { content: ""; position: absolute; right: -1px; top: -1px; z-index: 1; width: 22px; height: 22px; border-top: 3px solid var(--yellow); border-right: 3px solid var(--yellow); border-top-right-radius: 5px; pointer-events: none; }
+.fxs-media::after { content: ""; position: absolute; left: 12px; bottom: 12px; z-index: 1; width: 16px; height: 16px; border-left: 3px solid var(--yellow); border-bottom: 3px solid var(--yellow); border-bottom-left-radius: 4px; pointer-events: none; }
+@media (max-width: 900px) { .fxs-info { padding-right: 0; } .fxs-info::after, .fxs-info::before { display: none; } }
+/* "Da especificação ao atendimento" como abertura dos ensaios: título em linha corrida, texto e o que é ajustado em uma linha */
+.sm-head h2 { max-width: none; margin: 0; font-size: clamp(30px, 4vw, 60px); line-height: 1.04; }
+.sm-head .lead { margin: clamp(14px, 1.6vw, 22px) 0 0; max-width: 72ch; }
+.sm-list { list-style: none; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 0; margin: clamp(24px, 2.6vw, 36px) 0 0; padding: 18px 0 0; border-top: 1px solid var(--line-d); font: 600 clamp(15px, 1.3vw, 19px)/1.2 var(--f-sans); font-stretch: 112%; color: var(--white); }
+.sm-list li { display: flex; align-items: center; } .sm-list li + li::before { content: ""; width: 6px; height: 6px; margin: 0 clamp(14px, 1.6vw, 24px); border-radius: 50%; background: var(--yellow); }
+.hard .lab-tests { margin-top: clamp(48px, 5vw, 80px); }
+
