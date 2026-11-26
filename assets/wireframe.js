@@ -1589,6 +1589,32 @@
   }
 
   // ---------- História: resumo da Remo em mosaico vivo (prévias que se mexem só quando o bloco está na tela) ----------
+  // Tecnologias: mesa de formulação. A blenda é escolha única; cargas e aditivos ligam e desligam.
+  // Cada escolha liga uma classe no bloco (o CSS monta a estrutura) e preenche a ficha ao lado.
+  const fm = $("#fm");
+  if (fm) {
+    const NM = { fibra: "Fibra de vidro", carga: "Cargas", uv: "UV", fr: "Anti-chama", as: "Antiestático" };
+    const list = g => $$(`[data-g="${g}"] button.on`, fm).map(b => NM[b.dataset.k]);
+    const sync = () => {
+      const base = $('[data-g="base"] button.on', fm).textContent, [pa, pb] = base.split("/");
+      $$(".fm-lab", fm).forEach(t => { t.textContent = t.classList.contains("a") ? pa : pb; });
+      $("#fm-base").textContent = base;
+      $("#fm-carga").textContent = list("carga").join(" e ") || "Sem reforço";
+      $("#fm-adit").textContent = list("adit").join(", ") || "Sem aditivos";
+      $$("button[data-k]", fm).forEach(b => fm.classList.toggle("has-" + b.dataset.k, b.classList.contains("on")));
+    };
+    fm.addEventListener("click", e => {
+      const b = e.target.closest(".fm-chips button");
+      if (!b) return;
+      if (b.parentElement.dataset.g === "base") { if (b.classList.contains("on")) return; $$("button", b.parentElement).forEach(x => { x.classList.toggle("on", x === b); x.setAttribute("aria-pressed", x === b); }); fm.classList.remove("fm-sw"); void fm.offsetWidth; fm.classList.add("fm-sw"); }
+      else { b.classList.toggle("on"); b.setAttribute("aria-pressed", b.classList.contains("on")); }
+      fm.classList.add("used"); sync();
+    });
+    sync();
+    if (reduced || !("IntersectionObserver" in window)) fm.classList.add("in");
+    else new IntersectionObserver(([en], ob) => { if (en.isIntersecting) { fm.classList.add("in"); ob.disconnect(); } }, { threshold: .3 }).observe(fm);
+  }
+
   // Tecnologias: os desenhos da bancada de ensaios só se mexem com a bancada na tela
   const tbGrid = $("#tb-grid");
   if (tbGrid && !reduced) new IntersectionObserver(([en]) => tbGrid.classList.toggle("live", en.isIntersecting), { threshold: .08 }).observe(tbGrid);
@@ -1654,7 +1680,7 @@
   if (pp) {
     const id = new URLSearchParams(location.search).get("linha") || "abs";
     const m = M.find(x => x.id === id) || M[0];
-    document.title = `${m.name} · Remo Polímeros · Wireframe v5.83`;
+    document.title = `${m.name} · Remo Polímeros · Wireframe v5.84`;
     // Nome sempre em uma linha: a fonte diminui até caber e a altura do título não muda entre as linhas
     const nameEl = $(".p-hero .big");
     const fitName = () => {

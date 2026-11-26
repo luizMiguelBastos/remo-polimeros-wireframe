@@ -3,15 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Tecnologias · Remo Polímeros · Wireframe v5.83</title>
+  <title>Tecnologias · Remo Polímeros · Wireframe v5.84</title>
   <meta name="description" content="Laboratório de cores, tecnologia sob medida e as etapas de desenvolvimento da Remo Polímeros.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..700&family=IBM+Plex+Mono:wght@400;500&display=swap">
   <script>try{if(sessionStorage.getItem("remo-nav")==="1")document.documentElement.classList.add("tx-in")}catch(e){}</script>
   <link rel="preload" as="image" href="assets/img/sec-laboratorio.jpg">
-  <link rel="icon" type="image/svg+xml" href="assets/logo/remo-simbolo.svg?v=5.83">
-  <link rel="stylesheet" href="assets/wireframe.css?v=5.83">
+  <link rel="icon" type="image/svg+xml" href="assets/logo/remo-simbolo.svg?v=5.84">
+  <link rel="stylesheet" href="assets/wireframe.css?v=5.84">
 </head>
 <body>
 
@@ -20,18 +20,18 @@
 <div class="sheet" id="sheet" aria-hidden="true">
   <canvas class="sheet-mol" id="sheet-mol"></canvas>
   <div class="sheet-inner sheet-lockup">
-    <img src="assets/logo/remo-simbolo.svg?v=5.83" alt="" class="sheet-mark">
+    <img src="assets/logo/remo-simbolo.svg?v=5.84" alt="" class="sheet-mark">
     <div class="word sheet-big"><span class="wm"></span></div>
     <div class="sheet-meta"><span class="sheet-dest mono" id="sheet-dest"></span></div>
   </div>
 </div>
 <div class="cursor" id="cursor" aria-hidden="true"><span id="cursor-label"></span></div>
 
-<!-- WIREFRAME v5.83 -->
+<!-- WIREFRAME v5.84 -->
 
 <header class="site-header" id="header">
   <div class="wrap">
-    <a href="index.html" class="logo" aria-label="Remo Polímeros, início"><img src="assets/logo/remo-simbolo-branco.svg?v=5.83" alt="" class="logo-mark" width="40" height="36"><span class="wm" aria-hidden="true"></span>
+    <a href="index.html" class="logo" aria-label="Remo Polímeros, início"><img src="assets/logo/remo-simbolo-branco.svg?v=5.84" alt="" class="logo-mark" width="40" height="36"><span class="wm" aria-hidden="true"></span>
     </a>
     <span class="hdr-sec" id="hdr-sec" aria-hidden="true"></span>
     <nav class="nav" id="nav" aria-label="Principal">
@@ -227,10 +227,30 @@
       </div>
       <div class="hard-img" data-reveal><i style="background-image:url(assets/img/tec-qualidade.webp)" role="img" aria-label="Técnico do laboratório de qualidade inspecionando corpos de prova"></i></div>
     </div>
-    <div class="hard-levers">
-      <div data-reveal><span class="mono">Cargas e fibra de vidro</span><p>Mais rigidez e estabilidade dimensional, com menos peso que o metal.</p></div>
-      <div data-reveal><span class="mono">Blendas</span><p>PC/ABS, PC/PBT, ABS/PMMA, ASA/PMMA e outras combinações.</p></div>
-      <div data-reveal><span class="mono">Aditivos</span><p>UV, anti-chama, antiestático e outros, para o atendimento da sua aplicação.</p></div>
+    <!-- MESA DE FORMULAÇÃO: as escolhas montam a estrutura ao centro e preenchem a ficha à direita -->
+    <div class="fm" id="fm">
+      <div class="fm-ctl">
+        <div class="fm-g"><span class="mono"><b>01</b>Blendas</span>
+          <div class="fm-chips" data-g="base" role="group" aria-label="Blenda"><button type="button" class="on" aria-pressed="true">PC/ABS</button><button type="button" aria-pressed="false">PC/PBT</button><button type="button" aria-pressed="false">ABS/PMMA</button><button type="button" aria-pressed="false">ASA/PMMA</button></div>
+          <p>E outras combinações.</p></div>
+        <div class="fm-g"><span class="mono"><b>02</b>Cargas e fibra de vidro</span>
+          <div class="fm-chips" data-g="carga" role="group" aria-label="Cargas e fibra de vidro"><button type="button" data-k="fibra" aria-pressed="false">Fibra de vidro</button><button type="button" data-k="carga" aria-pressed="false">Cargas</button></div>
+          <p>Mais rigidez e estabilidade dimensional, com menos peso que o metal.</p></div>
+        <div class="fm-g"><span class="mono"><b>03</b>Aditivos</span>
+          <div class="fm-chips" data-g="adit" role="group" aria-label="Aditivos"><button type="button" data-k="uv" aria-pressed="false">UV</button><button type="button" data-k="fr" aria-pressed="false">Anti-chama</button><button type="button" data-k="as" aria-pressed="false">Antiestático</button></div>
+          <p>E outros, para o atendimento da sua aplicação.</p></div>
+      </div>
+      <div class="fm-stage" aria-hidden="true"><svg viewBox="0 0 520 300"><path class="fm-rod" pathLength="1" d="M30 250L250 40"/><path class="fm-rod" pathLength="1" d="M170 270L370 30"/><path class="fm-rod" pathLength="1" d="M300 262L500 52"/><circle class="fm-dot" cx="60" cy="70" r="4.0"/><circle class="fm-dot" cx="150" cy="232" r="5.0"/><circle class="fm-dot" cx="262" cy="84" r="3.5"/><circle class="fm-dot" cx="258" cy="226" r="4.5"/><circle class="fm-dot" cx="372" cy="96" r="4.0"/><circle class="fm-dot" cx="366" cy="236" r="3.5"/><circle class="fm-dot" cx="470" cy="78" r="5.0"/><circle class="fm-dot" cx="480" cy="226" r="4.0"/><circle class="fm-dot" cx="40" cy="196" r="3.5"/><circle class="fm-dot" cx="150" cy="60" r="3.5"/><path class="fm-bond" pathLength="1" d="M131 150 H169"/><path class="fm-bond" pathLength="1" d="M241 150 H279"/><path class="fm-bond" pathLength="1" d="M351 150 H389"/><path class="fm-ring a" pathLength="1" d="M131.0 150.0L113.0 181.2L77.0 181.2L59.0 150.0L77.0 118.8L113.0 118.8Z"/><path class="fm-in a" d="M122.0 150.0L108.5 173.4L81.5 173.4L68.0 150.0L81.5 126.6L108.5 126.6Z"/><path class="fm-ring b" pathLength="1" d="M241.0 150.0L223.0 181.2L187.0 181.2L169.0 150.0L187.0 118.8L223.0 118.8Z"/><path class="fm-in b" d="M232.0 150.0L218.5 173.4L191.5 173.4L178.0 150.0L191.5 126.6L218.5 126.6Z"/><path class="fm-ring a" pathLength="1" d="M351.0 150.0L333.0 181.2L297.0 181.2L279.0 150.0L297.0 118.8L333.0 118.8Z"/><path class="fm-in a" d="M342.0 150.0L328.5 173.4L301.5 173.4L288.0 150.0L301.5 126.6L328.5 126.6Z"/><path class="fm-ring b" pathLength="1" d="M461.0 150.0L443.0 181.2L407.0 181.2L389.0 150.0L407.0 118.8L443.0 118.8Z"/><path class="fm-in b" d="M452.0 150.0L438.5 173.4L411.5 173.4L398.0 150.0L411.5 126.6L438.5 126.6Z"/><text class="fm-lab a" x="95" y="155">PC</text><text class="fm-lab b" x="205" y="155">ABS</text><text class="fm-lab a" x="315" y="155">PC</text><text class="fm-lab b" x="425" y="155">ABS</text><g class="fm-ad fm-uv"><path class="fm-adl" pathLength="1" d="M113.0 118.8 L135.0 78.8"/><path class="fm-adh" d="M144.0 78.8L139.5 86.6L130.5 86.6L126.0 78.8L130.5 71.0L139.5 71.0Z"/><text class="fm-adt" x="151.0" y="82.8">UV</text></g><g class="fm-ad fm-fr"><path class="fm-adl" pathLength="1" d="M223.0 181.2 L245.0 221.2"/><path class="fm-adh" d="M254.0 221.2L249.5 229.0L240.5 229.0L236.0 221.2L240.5 213.4L249.5 213.4Z"/><text class="fm-adt" x="261.0" y="225.2">anti-chama</text></g><g class="fm-ad fm-as"><path class="fm-adl" pathLength="1" d="M333.0 118.8 L355.0 78.8"/><path class="fm-adh" d="M364.0 78.8L359.5 86.6L350.5 86.6L346.0 78.8L350.5 71.0L359.5 71.0Z"/><text class="fm-adt" x="371.0" y="82.8">antiestático</text></g></svg><span class="mono fm-hint">Escolha ao lado e veja a formulação se montar</span></div>
+      <aside class="fm-card" aria-live="polite">
+        <span class="mono fm-card-l">Formulação montada</span>
+        <dl>
+          <div><dt>Blenda</dt><dd id="fm-base">PC/ABS</dd></div>
+          <div><dt>Reforço</dt><dd id="fm-carga">Sem reforço</dd></div>
+          <div><dt>Aditivos</dt><dd id="fm-adit">Sem aditivos</dd></div>
+        </dl>
+        <p>Cada grade é testado em nosso laboratório de qualidade antes de chegar à sua linha.</p>
+        <a class="btn" href="contato.html?tipo=sob-medida">Pedir este material <span class="arr">→</span></a>
+      </aside>
     </div>
     <div class="lab-tests" id="ensaios">
       <div class="eyebrow">Ensaios do laboratório de qualidade</div>
@@ -443,7 +463,7 @@
 <footer class="footer" data-mol="ink">
   <div class="wrap">
     <div class="f-top">
-      <a href="index.html" class="f-logo" aria-label="Remo Polímeros, início"><img src="assets/logo/remo-simbolo.svg?v=5.83" alt="" class="f-mark"><span class="wm" aria-hidden="true"></span></a>
+      <a href="index.html" class="f-logo" aria-label="Remo Polímeros, início"><img src="assets/logo/remo-simbolo.svg?v=5.84" alt="" class="f-mark"><span class="wm" aria-hidden="true"></span></a>
       <p class="f-tag">Polímeros de engenharia,<br>feitos sob medida.</p>
       <a href="contato.html" class="btn f-cta">Fale com um especialista <span class="arr">→</span></a>
     </div>
@@ -472,7 +492,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
-<script src="assets/data.js?v=5.83"></script>
-<script src="assets/wireframe.js?v=5.83"></script>
+<script src="assets/data.js?v=5.84"></script>
+<script src="assets/wireframe.js?v=5.84"></script>
 </body>
 </html>

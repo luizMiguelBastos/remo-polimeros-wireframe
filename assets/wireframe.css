@@ -2982,3 +2982,52 @@ html:not(.no-motion) .rs-grid:not(.live) .rs-mark path, html:not(.no-motion) .rs
 @keyframes tb-spec { 0% { stroke-dashoffset: 1; } 80%, 94% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 0; } }
 @media (max-width: 1000px) { .tb-grid { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 620px) { .tb-grid { grid-template-columns: 1fr; gap: 10px; } .tb-fig svg { max-width: 260px; } }
+
+/* ---------- v5.84: Tecnologias. Mesa de formulação: as escolhas montam a estrutura e preenchem a ficha ---------- */
+.fm { display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.25fr) minmax(0, .9fr); gap: 14px; margin-top: 64px; }
+.fm-ctl, .fm-stage, .fm-card { border: 1px solid var(--line-d); border-radius: 8px; background: rgba(244, 245, 247, .04); }
+.fm-ctl { padding: 4px 22px; }
+.fm-g { padding: 20px 0; border-top: 1px solid var(--line-d); } .fm-g:first-child { border-top: 0; }
+.fm-g .mono { display: flex; align-items: center; gap: 10px; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--steel); }
+.fm-g .mono b { font-weight: 500; color: var(--white); } .fm-g .mono b::after { content: ""; display: inline-block; width: 18px; height: 2px; margin-left: 10px; vertical-align: middle; background: var(--yellow); }
+.fm-g p { margin: 12px 0 0; font-size: 14px; line-height: 1.45; color: var(--steel); }
+.fm-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+.fm-chips button { font: 500 14px/1 var(--f-sans); padding: 10px 14px; border: 1px solid var(--line-d); border-radius: 99px; background: transparent; color: var(--white); cursor: pointer; transition: background .35s var(--ease), color .35s var(--ease), border-color .35s var(--ease); }
+.fm-chips button:hover { border-color: rgba(244, 245, 247, .55); }
+.fm-chips button.on { background: var(--white); border-color: var(--white); color: var(--ink); }
+.fm-chips button:focus-visible { outline: 2px solid var(--yellow); outline-offset: 2px; }
+.fm-stage { position: relative; display: grid; place-items: center; padding: 12px; background: rgba(244, 245, 247, .04) radial-gradient(rgba(244, 245, 247, .1) 1px, transparent 1.3px) 0 0 / 14px 14px; overflow: hidden; }
+.fm-stage svg { display: block; width: 100%; height: auto; max-height: 340px; fill: none; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
+.fm-hint { position: absolute; left: 0; right: 0; bottom: 14px; text-align: center; font-size: 11px; letter-spacing: .06em; color: var(--steel); transition: opacity .5s var(--ease); }
+.fm.used .fm-hint { opacity: 0; }
+.fm-ring { stroke-width: 2.4; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.1s var(--ease), stroke .5s var(--ease); }
+.fm-ring.a { stroke: rgba(244, 245, 247, .9); } .fm-ring.b { stroke: #6E8CCD; }
+.fm-in { stroke-width: 1; opacity: 0; transition: opacity .8s var(--ease) .9s; } .fm-in.a { stroke: rgba(244, 245, 247, .28); } .fm-in.b { stroke: rgba(110, 140, 205, .45); }
+.fm-bond { stroke: rgba(244, 245, 247, .7); stroke-width: 2.4; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset .5s var(--ease); }
+.fm-lab { font: 600 13px var(--f-sans); letter-spacing: .02em; text-anchor: middle; stroke: none; opacity: 0; transition: opacity .6s var(--ease) 1s; } .fm-lab.a { fill: var(--white); } .fm-lab.b { fill: #9DB3E2; }
+.fm.in .fm-ring, .fm.in .fm-bond { stroke-dashoffset: 0; } .fm.in .fm-in, .fm.in .fm-lab { opacity: 1; }
+.fm.in .fm-ring:nth-of-type(n) { transition-delay: 0s; }
+.fm.in .fm-bond:nth-of-type(2) { transition-delay: .55s; } .fm.in .fm-bond:nth-of-type(3) { transition-delay: .75s; }
+.fm.fm-sw .fm-ring { animation: fm-swap .9s var(--ease); } .fm.fm-sw .fm-lab { animation: fm-lab .9s var(--ease); }
+@keyframes fm-swap { 0% { stroke-dashoffset: 1; } 100% { stroke-dashoffset: 0; } }
+@keyframes fm-lab { 0%, 40% { opacity: 0; } 100% { opacity: 1; } }
+.fm-rod { stroke: rgba(244, 245, 247, .34); stroke-width: 5; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset .9s var(--ease); }
+.fm.has-fibra .fm-rod { stroke-dashoffset: 0; } .fm.has-fibra .fm-rod:nth-of-type(2) { transition-delay: .12s; } .fm.has-fibra .fm-rod:nth-of-type(3) { transition-delay: .24s; }
+.fm-dot { fill: rgba(244, 245, 247, .5); transform-box: fill-box; transform-origin: center; transform: scale(0); transition: transform .5s var(--ease); }
+.fm.has-carga .fm-dot { transform: scale(1); } .fm.has-carga .fm-dot:nth-of-type(2n) { transition-delay: .08s; } .fm.has-carga .fm-dot:nth-of-type(3n) { transition-delay: .16s; }
+.fm-adl { stroke: var(--yellow); stroke-width: 2.2; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset .5s var(--ease); }
+.fm-adh { fill: var(--yellow); transform-box: fill-box; transform-origin: center; transform: scale(0); transition: transform .45s var(--ease) .35s; }
+.fm-adt { font: 11px var(--f-mono); letter-spacing: .06em; fill: var(--yellow); stroke: none; opacity: 0; transition: opacity .4s var(--ease) .5s; }
+.fm.has-uv .fm-uv .fm-adl, .fm.has-fr .fm-fr .fm-adl, .fm.has-as .fm-as .fm-adl { stroke-dashoffset: 0; }
+.fm.has-uv .fm-uv .fm-adh, .fm.has-fr .fm-fr .fm-adh, .fm.has-as .fm-as .fm-adh { transform: scale(1); }
+.fm.has-uv .fm-uv .fm-adt, .fm.has-fr .fm-fr .fm-adt, .fm.has-as .fm-as .fm-adt { opacity: 1; }
+.fm-card { display: flex; flex-direction: column; padding: 22px; }
+.fm-card-l { font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--steel); }
+.fm-card dl { margin: 16px 0 0; }
+.fm-card dl > div { padding: 14px 0; border-top: 1px solid var(--line-d); }
+.fm-card dt { font: 11px var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--steel); }
+.fm-card dd { margin: 6px 0 0; font: 600 clamp(17px, 1.4vw, 21px)/1.2 var(--f-sans); font-stretch: 118%; color: var(--white); }
+.fm-card p { margin: 6px 0 22px; padding-top: 16px; border-top: 1px solid var(--line-d); font-size: 14px; line-height: 1.5; color: var(--steel); }
+.fm-card .btn { margin-top: auto; align-self: flex-start; }
+@media (max-width: 1100px) { .fm { grid-template-columns: 1fr 1fr; } .fm-stage { grid-column: 1 / -1; grid-row: 1; } }
+@media (max-width: 700px) { .fm { grid-template-columns: 1fr; margin-top: 44px; gap: 10px; } .fm-stage { grid-row: 2; } .fm-adt { font-size: 14px; } .fm-lab { font-size: 15px; } .fm-hint { display: none; } }
