@@ -3125,3 +3125,35 @@ ol.fm-ctl { list-style: none; margin: 0; }
 .sm-list li { display: flex; align-items: center; } .sm-list li + li::before { content: ""; width: 6px; height: 6px; margin: 0 clamp(14px, 1.6vw, 24px); border-radius: 50%; background: var(--yellow); }
 .hard .lab-tests { margin-top: clamp(48px, 5vw, 80px); }
 
+/* ---------- v5.89: Tecnologias. Rótulo de seção mais visível (número em caixa e nome maior) e separador amarelo sob os títulos ---------- */
+.eyebrow.sec-tag { gap: 12px; font-size: 14px; letter-spacing: .14em; font-weight: 600; color: var(--white); margin-bottom: 20px; }
+.light .eyebrow.sec-tag { color: var(--ink); }
+.eyebrow.sec-tag b { display: inline-grid; place-items: center; min-width: 34px; padding: 6px 8px; border-radius: 4px; font: 600 13px/1 var(--f-mono); letter-spacing: .06em; background: var(--yellow); color: var(--ink); }
+.sec-sep { width: 72px; margin: clamp(16px, 1.8vw, 24px) 0 0; }
+.lab-head .lead, .sm-head .lead { margin-top: clamp(16px, 1.8vw, 24px); }
+.gr-live .hscroll-head .eyebrow.sec-tag { margin-bottom: 14px; }
+.st-dot { display: none; }
+/* Laboratório de cores: equipamentos, padrões e resinas aditivadas em ícones (um desenho e o nome, sem lista de texto) */
+.ic-info { display: grid; grid-template-columns: 1fr; gap: clamp(28px, 3vw, 44px); }
+.ic-g { display: grid; grid-template-columns: minmax(170px, 230px) minmax(0, 1fr); gap: 20px 32px; align-items: start; padding-top: 24px; border-top: 1px solid var(--line-l); }
+.ic-g .eyebrow { margin: 6px 0 0; }
+.ic-row { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.ic { display: grid; justify-items: start; gap: 12px; padding: 16px; border: 1px solid var(--line-l); border-radius: 8px; background: rgba(255, 255, 255, .55); transition: translate .5s var(--ease), border-color .4s var(--ease), background .4s var(--ease); }
+.ic:hover { translate: 0 -4px; border-color: rgba(11, 18, 32, .4); background: #fff; }
+.ic-b { display: grid; place-items: center; width: 64px; height: 64px; border-radius: 8px; background: rgba(11, 18, 32, .045); }
+.ic-b svg { width: 44px; height: 44px; fill: none; stroke: var(--night); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; overflow: visible; transition: scale .5s var(--ease); }
+.ic:hover .ic-b svg { scale: 1.1; }
+.ic-b .y { stroke: var(--yellow); stroke-width: 3; } .ic-b .yf { fill: var(--yellow); } .ic-b .wf { fill: var(--white); } .ic-b .d { stroke-width: 1.2; stroke-dasharray: 2 4; }
+.ic b { font: 600 15px/1.25 var(--f-sans); font-stretch: 108%; color: var(--ink); }
+/* Sob medida: o que é ajustado, em três cards com desenho */
+.sm-cards { list-style: none; margin: clamp(28px, 3vw, 44px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.sm-card { padding: 0 22px 22px; border: 1px solid var(--line-d); border-radius: 8px; background: rgba(244, 245, 247, .04); overflow: hidden; transition: border-color .5s var(--ease), translate .6s var(--ease); }
+.sm-card:hover { border-color: rgba(244, 245, 247, .4); translate: 0 -4px; }
+.sm-fig { display: block; margin: 0 -22px 18px; padding: 16px 22px; border-bottom: 1px solid var(--line-d); background: radial-gradient(rgba(244, 245, 247, .1) 1px, transparent 1.3px) 0 0 / 14px 14px; }
+.sm-fig svg { display: block; height: clamp(70px, 8vw, 104px); width: auto; margin: 0 auto; fill: none; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
+.sm-fig .l { stroke: rgba(244, 245, 247, .82); stroke-width: 2; } .sm-fig .b { stroke: #6E8CCD; stroke-width: 2; } .sm-fig .y { stroke: var(--yellow); stroke-width: 2.6; } .sm-fig .lf { fill: rgba(244, 245, 247, .7); }
+.sm-no { font-size: 11px; letter-spacing: .1em; color: var(--steel); }
+.sm-card h3 { margin: 8px 0 8px; font-size: clamp(19px, 1.6vw, 24px); color: var(--white); }
+.sm-card p { margin: 0; font-size: 15px; line-height: 1.5; color: var(--steel); }
+@media (max-width: 1000px) { .ic-g { grid-template-columns: 1fr; } .ic-row { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 700px) { .sm-cards { grid-template-columns: 1fr; gap: 10px; } .ic { padding: 14px; } .ic-b { width: 54px; height: 54px; } .ic-b svg { width: 38px; height: 38px; } }
