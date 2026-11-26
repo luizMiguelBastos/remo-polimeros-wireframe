@@ -2918,17 +2918,19 @@ html:not(.no-motion) .rs-grid:not(.live) .rs-mark path, html:not(.no-motion) .rs
 /* LG Chem: o mesmo pontilhado das seções claras da Remo (grade de 22 px), em cinza quente para não esfriar o fundo */
 .lgc { background-color: var(--lg-bg); background-image: radial-gradient(rgba(51, 49, 48, .12) 1px, transparent 1.3px); background-size: 22px 22px; }
 
-/* Resumo da Remo: luzes suaves atrás do mosaico, para o vidro ter o que desfocar */
-.rs-grid { position: relative; }
-.rs-grid::before { content: ""; position: absolute; inset: -6% -4%; pointer-events: none; background: radial-gradient(21% 28% at 50% 57%, rgba(255, 209, 0, .30), rgba(255, 209, 0, 0) 70%), radial-gradient(24% 36% at 88% 78%, rgba(163, 171, 188, .34), rgba(163, 171, 188, 0) 70%), radial-gradient(20% 26% at 80% 14%, rgba(255, 209, 0, .14), rgba(255, 209, 0, 0) 70%); filter: blur(18px); }
-.rs-grid.live::before { animation: rs-glow 16s ease-in-out infinite alternate; }
-@keyframes rs-glow { from { transform: translate3d(-2.5%, -2%, 0) scale(1); } to { transform: translate3d(3%, 2.5%, 0) scale(1.06); } }
-/* vidro: fundo translúcido que desfoca o que passa atrás, brilho no canto de cima, filete claro na borda e sombra de profundidade */
-.rs-card { background: radial-gradient(120% 90% at 0% 0%, rgba(255, 255, 255, .16), rgba(255, 255, 255, 0) 52%), linear-gradient(140deg, rgba(244, 245, 247, .11), rgba(244, 245, 247, .035) 55%, rgba(244, 245, 247, .075)); border-color: rgba(244, 245, 247, .2); -webkit-backdrop-filter: blur(18px) saturate(1.5); backdrop-filter: blur(18px) saturate(1.5); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .3), inset 1px 0 0 rgba(255, 255, 255, .1), 0 26px 50px -26px rgba(0, 0, 0, .7); transition: translate .6s var(--ease), border-color .5s var(--ease), box-shadow .5s var(--ease); }
-.rs-card:hover, .rs-card:focus-visible { background: radial-gradient(120% 90% at 0% 0%, rgba(255, 255, 255, .24), rgba(255, 255, 255, 0) 56%), linear-gradient(140deg, rgba(244, 245, 247, .15), rgba(244, 245, 247, .05) 55%, rgba(244, 245, 247, .1)); border-color: rgba(244, 245, 247, .46); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .42), inset 1px 0 0 rgba(255, 255, 255, .16), 0 32px 56px -24px rgba(0, 0, 0, .78); }
+/* vidro: fundo translúcido que desfoca o que passa atrás, filete claro na borda e sombra de profundidade */
+.rs-card { background: linear-gradient(140deg, rgba(244, 245, 247, .11), rgba(244, 245, 247, .035) 55%, rgba(244, 245, 247, .075)); border-color: rgba(244, 245, 247, .2); -webkit-backdrop-filter: blur(18px) saturate(1.5); backdrop-filter: blur(18px) saturate(1.5); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .3), inset 1px 0 0 rgba(255, 255, 255, .1), 0 26px 50px -26px rgba(0, 0, 0, .7); transition: translate .6s var(--ease), border-color .5s var(--ease), box-shadow .5s var(--ease); }
+.rs-card:hover, .rs-card:focus-visible { background: linear-gradient(140deg, rgba(244, 245, 247, .15), rgba(244, 245, 247, .05) 55%, rgba(244, 245, 247, .1)); border-color: rgba(244, 245, 247, .46); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .42), inset 1px 0 0 rgba(255, 255, 255, .16), 0 32px 56px -24px rgba(0, 0, 0, .78); }
 /* o card do vídeo é coberto pela imagem: fica só com o filete e a sombra do vidro */
 .rs-onde { -webkit-backdrop-filter: none; backdrop-filter: none; }
 /* o card claro vira vidro fosco: deixa passar um pouco da luz de trás */
 .rs-cta, .rs-cta:hover, .rs-cta:focus-visible { background: linear-gradient(205deg, rgba(244, 245, 247, 0) 0%, rgba(244, 245, 247, .9) 60%), radial-gradient(rgba(11, 18, 32, .2) 1px, transparent 1.4px) 0 0 / 14px 14px, rgba(244, 245, 247, .84); border-color: rgba(255, 255, 255, .85); }
 .rs-cta { box-shadow: inset 0 1px 0 #fff, 0 26px 50px -26px rgba(0, 0, 0, .7); }
-@media (max-width: 700px) { .rs-grid::before { inset: 0 -16px; background: radial-gradient(190px 190px at 82% 37%, rgba(255, 209, 0, .30), rgba(255, 209, 0, 0) 70%), radial-gradient(210px 210px at 8% 60%, rgba(163, 171, 188, .34), rgba(163, 171, 188, 0) 70%), radial-gradient(170px 170px at 74% 80%, rgba(255, 209, 0, .18), rgba(255, 209, 0, 0) 70%); } .rs-card { -webkit-backdrop-filter: blur(12px) saturate(1.4); backdrop-filter: blur(12px) saturate(1.4); } .rs-onde { -webkit-backdrop-filter: none; backdrop-filter: none; } }
+@media (max-width: 700px) { .rs-card { -webkit-backdrop-filter: blur(12px) saturate(1.4); backdrop-filter: blur(12px) saturate(1.4); } .rs-onde { -webkit-backdrop-filter: none; backdrop-filter: none; } }
+
+/* ---------- v5.81: LG Chem. O arco sai vermelho da LG e chega no azul da Remo; o ponto troca de cor no caminho ---------- */
+.lgc { --remo-blue: #13185A; }
+.lgc-arc .draw, .lgc-arc .run { stroke: url(#lgc-grad); }
+.lgc-node.b { background: var(--remo-blue); box-shadow: inset 0 0 0 2px var(--remo-blue), 0 0 0 6px rgba(19, 24, 90, .12); }
+.lgc-end.r b { color: var(--remo-blue); }
+@media (max-width: 700px) { .lgc-node.b { box-shadow: inset 0 0 0 2px var(--remo-blue), 0 0 0 4px rgba(19, 24, 90, .12); } }
