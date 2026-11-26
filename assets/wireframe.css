@@ -3031,3 +3031,33 @@ html:not(.no-motion) .rs-grid:not(.live) .rs-mark path, html:not(.no-motion) .rs
 .fm-card .btn { margin-top: auto; align-self: flex-start; }
 @media (max-width: 1100px) { .fm { grid-template-columns: 1fr 1fr; } .fm-stage { grid-column: 1 / -1; grid-row: 1; } }
 @media (max-width: 700px) { .fm { grid-template-columns: 1fr; margin-top: 44px; gap: 10px; } .fm-stage { grid-row: 2; } .fm-adt { font-size: 14px; } .fm-lab { font-size: 15px; } .fm-hint { display: none; } }
+
+/* ---------- v5.85: Tecnologias. Como trabalhamos: linha do grão acima das etapas e um desenho em traço por etapa ---------- */
+.gr-rail { display: none; }
+.gr-live .gr-rail { display: block; position: relative; height: 44px; margin: -14px 12px 30px; container-type: inline-size; }
+.gr-live .hscroll-head { margin-bottom: 40px; }
+.gr-line { position: absolute; left: 0; right: 0; top: 7px; height: 1px; background: rgba(244, 245, 247, .26); }
+.gr-line::after { content: ""; position: absolute; left: 0; right: 0; top: 1px; height: 6px; background: repeating-linear-gradient(90deg, rgba(244, 245, 247, .26) 0 1px, transparent 1px 16px); }
+.gr-fill { position: absolute; left: 0; right: 0; top: 6px; height: 3px; border-radius: 2px; background: var(--white); transform-origin: 0 50%; transform: scaleX(var(--gp, 0)); }
+.gr-grain { position: absolute; left: 0; top: 7px; z-index: 2; width: 16px; height: 12px; margin: -6px 0 0 -8px; border-radius: 6px; background: var(--yellow); box-shadow: 0 0 0 1.5px var(--night), 0 0 0 6px rgba(255, 209, 0, .22), 0 0 20px 4px rgba(255, 209, 0, .6); transform: translateX(calc(var(--gp, 0) * 100cqw)) rotate(calc(var(--gp, 0) * 720deg)); }
+.gr-stop { position: absolute; top: 20px; translate: -50% 0; font: 11px var(--f-mono); letter-spacing: .1em; text-transform: uppercase; color: rgba(163, 171, 188, .7); white-space: nowrap; transition: color .4s var(--ease); }
+.gr-stop:first-of-type { translate: 0 0; } .gr-stop:last-of-type { translate: -100% 0; }
+.gr-stop::before { content: ""; position: absolute; left: 50%; top: -17px; width: 8px; height: 8px; margin-left: -4px; border-radius: 50%; background: rgba(244, 245, 247, .34); transition: background .4s var(--ease); }
+.gr-stop:first-of-type::before { left: 0; margin-left: -4px; } .gr-stop:last-of-type::before { left: 100%; }
+.gr-stop.on { color: var(--white); } .gr-stop.on::before { background: var(--white); }
+/* desenho de cada etapa, no lugar do quadro "[imagem]" */
+.step .ph.st-art { display: grid; place-items: center; border: 0; border-radius: 6px; background: rgba(11, 18, 32, .035) radial-gradient(rgba(11, 18, 32, .14) 1px, transparent 1.3px) 0 0 / 14px 14px; }
+.st-art svg { display: block; width: 100%; max-width: 250px; height: auto; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.st-art .l { stroke: var(--night); stroke-width: 2; } .st-art .d { stroke: rgba(11, 18, 32, .3); stroke-width: 1.2; stroke-dasharray: 2 6; }
+.st-art .y { stroke: var(--yellow); stroke-width: 3; } .st-art .yf { fill: var(--yellow); stroke: var(--night); stroke-width: 1.5; }
+.st-art .f1 { fill: rgba(11, 18, 32, .72); } .st-art .f2 { fill: rgba(11, 18, 32, .4); } .st-art .f3 { fill: rgba(11, 18, 32, .14); }
+/* o bloco preso passa a caber na altura da tela: título em uma linha, cards e número mais baixos em telas baixas */
+.hs-title { max-width: 14ch; margin: 0; }
+.gr-live > .wrap { width: 100%; }
+.gr-live.hscroll-inner { padding: calc(var(--hdr, 64px) + 22px) 0 26px; }
+.gr-live .hs-title { max-width: none; font-size: clamp(28px, 3.2vw, 48px); line-height: 1.04; }
+.gr-live .hscroll-head { margin-bottom: 44px; } .gr-live .hscroll-head .eyebrow { margin-bottom: 16px; }
+.gr-live .step { min-height: min(420px, calc(100svh - 340px)); padding: clamp(18px, 3.2vh, 32px) 28px; }
+.gr-live .step .num { font-size: clamp(44px, 10vh, 96px); }
+.gr-live .step .ph { margin: clamp(10px, 2vh, 24px) 0; min-height: clamp(56px, 13vh, 120px); }
+.gr-live .st-art svg { max-height: clamp(56px, 16vh, 130px); width: auto; }

@@ -991,7 +991,11 @@
       if (steps) {
         const dist = () => steps.scrollWidth - innerWidth;
         const cards = $$(".step", steps);
+        // O grão: a linha acima das etapas enche com a rolagem e o grão anda de parada em parada
+        const hsEl = $("#hscroll"), stops = $$("#gr-rail .gr-stop");
+        hsEl.classList.add("gr-live"); undo.push(() => hsEl.classList.remove("gr-live"));
         const setStep = i => {
+          stops.forEach((s, k) => s.classList.toggle("on", k <= i));
           cards.forEach((c, k) => c.classList.toggle("active", k === i));
           $("#step-count").textContent = `0${i + 1} / 04`;
         };
@@ -999,7 +1003,7 @@
           x: () => -dist(), ease: "none",
           scrollTrigger: {
             trigger: "#hscroll", start: "top top", end: () => "+=" + dist(), pin: true, scrub: 1, invalidateOnRefresh: true,
-            onUpdate: s => setStep(Math.min(cards.length - 1, Math.round(s.progress * (cards.length - 1))))
+            onUpdate: s => { hsEl.style.setProperty("--gp", s.progress.toFixed(4)); setStep(Math.min(cards.length - 1, Math.round(s.progress * (cards.length - 1)))); }
           }
         });
         setStep(0);
@@ -1680,7 +1684,7 @@
   if (pp) {
     const id = new URLSearchParams(location.search).get("linha") || "abs";
     const m = M.find(x => x.id === id) || M[0];
-    document.title = `${m.name} · Remo Polímeros · Wireframe v5.84`;
+    document.title = `${m.name} · Remo Polímeros · Wireframe v5.85`;
     // Nome sempre em uma linha: a fonte diminui até caber e a altura do título não muda entre as linhas
     const nameEl = $(".p-hero .big");
     const fitName = () => {
