@@ -718,6 +718,12 @@
       lgSec.classList.add("anim");
       ScrollTrigger.create({ trigger: lgSec, start: "top 70%", once: true, onEnter: () => lgSec.classList.add("in") });
       if (lgFacts) ScrollTrigger.create({ trigger: lgFacts, start: "top 88%", once: true, onEnter: () => lgFacts.classList.add("in") });
+      // Ponte Coreia-Brasil: o arco se desenha uma vez; o ponto só corre com a ponte na tela
+      const lgBridge = $(".lgc-bridge", lgSec);
+      if (lgBridge) {
+        ScrollTrigger.create({ trigger: lgBridge, start: "top 85%", once: true, onEnter: () => lgBridge.classList.add("in") });
+        ScrollTrigger.create({ trigger: lgBridge, start: "top bottom", end: "bottom top", onToggle: sT => lgBridge.classList.toggle("live", sT.isActive) });
+      }
     }
     $$(".px-band .px-media").forEach(m => {
       gsap.fromTo(m, { yPercent: -10 }, { yPercent: 10, ease: "none", scrollTrigger: { trigger: m.parentElement, start: "top bottom", end: "bottom top", scrub: true } });
@@ -925,10 +931,21 @@
     // Seções horizontais fixas (somente desktop)
     const mm = gsap.matchMedia();
     mm.add("(min-width: 901px)", () => {
+      const undo = [];
       const tlEl = $("#timeline");
       if (tlEl) {
         const dist = () => Math.max(0, tlEl.scrollWidth - innerWidth);
-        const st = { trigger: "#tl-pin", start: "top top", end: () => "+=" + dist(), pin: true, scrub: 1, invalidateOnRefresh: true };
+        // O bloco prende logo abaixo do menu fixo (antes prendia no topo e o título ficava atrás do menu),
+        // e as fotos encolhem o que for preciso para o marco inteiro caber na altura da tela
+        const hdrEl = $(".site-header"), pinTop = () => (hdrEl ? hdrEl.offsetHeight : 64) + 22;
+        const fit = () => {
+          tlEl.style.removeProperty("--tl-img");
+          const img = $(".tl-img", tlEl);
+          if (!img) return;
+          const over = tlEl.offsetTop + tlEl.offsetHeight - (innerHeight - pinTop() - 18);
+          if (over > 0) tlEl.style.setProperty("--tl-img", Math.max(64, Math.round(img.offsetHeight - over)) + "px");
+        };
+        const st = { trigger: "#tl-pin", start: () => "top " + pinTop(), end: () => "+=" + dist(), pin: true, scrub: 1, invalidateOnRefresh: true };
         // Foco: o marco da vez fica em tamanho cheio e nítido, os vizinhos encolhem e perdem contraste;
         // o ano do marco ativo aparece grande e discreto ao fundo
         // A linha é o elemento vivo: o preenchimento e o ponto com brilho andam de marco em marco com a rolagem,
@@ -950,6 +967,9 @@
           }
         };
         tlEl.classList.add("tl-focus"); tlEl.closest("section").classList.add("tl-live");
+        fit();
+        ScrollTrigger.addEventListener("refreshInit", fit);
+        undo.push(() => { ScrollTrigger.removeEventListener("refreshInit", fit); tlEl.style.removeProperty("--tl-img"); tlEl.classList.remove("tl-focus"); tlEl.closest("section").classList.remove("tl-live"); });
         gsap.to(tlEl, { x: () => -dist(), ease: "none", scrollTrigger: { ...st, onUpdate: sT => focus(sT.progress), onRefresh: sT => focus(sT.progress) } });
         focus(0);
       }
@@ -978,8 +998,9 @@
         };
         steps.addEventListener("click", onClick);
         // ao sair do desktop o clique é desligado: sem isso ele se acumulava a cada troca de largura e dava erro
-        return () => steps.removeEventListener("click", onClick);
+        undo.push(() => steps.removeEventListener("click", onClick));
       }
+      return () => undo.forEach(f => f());
     });
 
     mm.add("(max-width: 900px)", () => {
@@ -1611,7 +1632,7 @@
   if (pp) {
     const id = new URLSearchParams(location.search).get("linha") || "abs";
     const m = M.find(x => x.id === id) || M[0];
-    document.title = `${m.name} · Remo Polímeros · Wireframe v5.77`;
+    document.title = `${m.name} · Remo Polímeros · Wireframe v5.78`;
     // Nome sempre em uma linha: a fonte diminui até caber e a altura do título não muda entre as linhas
     const nameEl = $(".p-hero .big");
     const fitName = () => {
@@ -1693,7 +1714,7 @@
   // Usa as propriedades CSS `translate` e `opacity` por classe, que não brigam com o `transform` do GSAP; quem já é
   // animado pelo GSAP (estilo em linha), está em bloco travado ou dentro de um elemento já revelado fica de fora.
   if (motion && window.IntersectionObserver) {
-    const SKIP = "[data-reveal],[data-lines],.mat-body,.manifesto,#mf2,.hscroll,.rail,.vr-card,.vr-sw,.env3-card,.env3-bg,.day2,.rs-grid,.lgc-mosaic,.hub-grid,.seg-grid,.env-grid,.seal,.site-header,canvas,.rv";
+    const SKIP = "[data-reveal],[data-lines],.mat-body,.manifesto,#mf2,.hscroll,.rail,.vr-card,.vr-sw,.env3-card,.env3-bg,.day2,.rs-grid,.lgc-mosaic,.lgc-bridge,.hub-grid,.seg-grid,.env-grid,.seal,.site-header,canvas,.rv";
     const io = new IntersectionObserver(es => es.forEach(e => {
       if (!e.isIntersecting) return;
       io.unobserve(e.target);
