@@ -2780,3 +2780,57 @@ body { background-image: none; }
 .rs-tec { padding-top: 60px; }
 .rs-tec .rs-tests { position: static; margin: 0 0 auto; padding-bottom: 14px; }
 @media (max-width: 600px) { .rs-tec { padding-top: 52px; } }
+
+/* ---------- v5.77: História. Linha do tempo viva com texto da fase; identidade nos cards do resumo; LG Chem com movimento ---------- */
+.tl-ghost { display: none !important; }
+.tl-head { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 88px); align-items: end; margin-bottom: 72px; }
+/* texto da fase: só onde a linha anda com a rolagem; no celular o mesmo texto fica dentro de cada marco */
+.tl-phase { display: none; position: relative; padding: 0 0 4px 22px; border-left: 2px solid var(--yellow); transition: opacity .24s var(--ease), translate .24s var(--ease); }
+.tl-live .tl-phase { display: block; }
+.tl-phase.out { opacity: 0; translate: 0 8px; }
+.tl-phase-l { display: block; font-size: 12px; text-transform: uppercase; letter-spacing: .1em; color: var(--night); }
+.tl-phase p { margin: 10px 0 12px; font-size: clamp(16px, 1.25vw, 19px); line-height: 1.5; color: var(--slate); max-width: 46ch; min-height: 4.5em; }
+.tl-phase-n { display: block; font-size: 11px; letter-spacing: .08em; color: var(--slate); }
+.tl .tl-sep { width: 28px; height: 3px; margin: 12px 0 0; transition: width .7s var(--ease); }
+.tl.on .tl-sep { width: 72px; }
+.tl .tl-more { font-size: 15px; }
+.tl-live .tl .tl-more { display: none; }
+/* linha: régua de marcas, preenchimento mais grosso e ponto com brilho que viaja */
+.tl-live .tl-line { height: 1px; background: rgba(11, 18, 32, .2); }
+.tl-live .tl-line::after { content: ""; position: absolute; left: 0; right: 0; top: 1px; height: 6px; background: repeating-linear-gradient(90deg, rgba(11, 18, 32, .22) 0 1px, transparent 1px 16px); }
+.tl-live .tl-fill { top: -1px; height: 3px; background: var(--night); border-radius: 2px; }
+.tl-cursor { display: none; }
+.tl-live .tl-cursor { display: block; position: absolute; left: 0; top: 0; z-index: 3; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: var(--yellow); box-shadow: 0 0 0 5px rgba(255, 209, 0, .22), 0 0 22px 4px rgba(255, 209, 0, .65); pointer-events: none; }
+.tl-live .tl-cursor::after { content: ""; position: absolute; inset: -9px; border-radius: 50%; border: 1px solid rgba(255, 209, 0, .7); animation: tl-pulse 2.2s var(--ease) infinite; }
+@keyframes tl-pulse { 0% { scale: .5; opacity: .9; } 100% { scale: 1.5; opacity: 0; } }
+.tl-live .timeline { counter-reset: tl; }
+.tl-live .tl { counter-increment: tl; }
+.tl-live .tl::after { content: counter(tl, decimal-leading-zero); position: absolute; left: 0; top: -30px; font: 11px var(--f-mono); letter-spacing: .08em; color: var(--slate); transition: color .4s var(--ease); }
+.tl-live .tl.on::after { color: var(--night); }
+/* os pontos dos marcos deixam de ser contornados: pequenos e cheios, acendem quando a linha passa */
+.tl-focus .tl::before, .tl-focus .tl.on::before { top: -4px; left: 2px; width: 8px; height: 8px; border: 0; background: rgba(15, 22, 38, .28); scale: 1; }
+.tl-focus .tl.done::before, .tl-focus .tl.on::before { background: var(--night); }
+@media (max-width: 900px) { .tl-head { grid-template-columns: 1fr; margin-bottom: 48px; } }
+/* Resumo da Remo: número no rótulo, separador sob o título e cantoneira */
+.rs-lbl b { font-weight: 500; color: var(--white); margin-right: -2px; }
+.rs-cta .rs-lbl b { color: var(--ink); }
+.rs-sep { position: relative; z-index: 2; width: 28px; height: 3px; margin: 2px 0 4px; transition: width .7s var(--ease); }
+.rs-card:hover .rs-sep, .rs-card:focus-visible .rs-sep { width: 64px; }
+.rs-card::before { content: ""; position: absolute; right: 14px; bottom: 14px; z-index: 2; width: 13px; height: 13px; border-right: 2px solid rgba(244, 245, 247, .34); border-bottom: 2px solid rgba(244, 245, 247, .34); border-bottom-right-radius: 4px; transition: border-color .5s var(--ease); pointer-events: none; }
+.rs-card:hover::before { border-color: var(--yellow); }
+.rs-cta::before { border-color: rgba(11, 18, 32, .4); } .rs-cta:hover::before { border-color: var(--night); }
+/* LG Chem com movimento (cores da LG; sem amarelo) */
+.lgc-mosaic.cycle .lgc-ph i { filter: grayscale(.8) brightness(1.02); transition: filter 1s var(--ease), scale 1.2s var(--ease); }
+.lgc-mosaic.cycle .lgc-ph.hi i { filter: none; scale: 1.05; }
+.lgc-mosaic.cycle .lgc-ph::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--lg-red); transform: scaleX(0); transform-origin: 0 50%; transition: transform .9s var(--ease); }
+.lgc-mosaic.cycle .lgc-ph.hi::after { transform: scaleX(1); }
+.lgc-tag { display: inline-flex; align-items: center; gap: 10px; }
+.lgc-tag::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--lg-red); animation: lg-pulse 2.4s var(--ease) infinite; }
+@keyframes lg-pulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(165, 0, 52, .45); } 60% { box-shadow: 0 0 0 9px rgba(165, 0, 52, 0); } }
+.lgc.anim h2 em { background: linear-gradient(var(--lg-red), var(--lg-red)) 0 96% / 0% 3px no-repeat; transition: background-size 1.3s var(--ease) .35s; }
+.lgc.anim.in h2 em { background-size: 100% 3px; }
+.lgc.anim .lgc-fact { position: relative; border-top-color: var(--lg-line); }
+.lgc.anim .lgc-fact::before { content: ""; position: absolute; left: 0; top: -2px; width: 100%; height: 2px; background: var(--lg-red); transform: scaleX(0); transform-origin: 0 50%; transition: transform 1s var(--ease); }
+.lgc.anim .lgc-facts.in .lgc-fact::before { transform: scaleX(1); }
+.lgc.anim .lgc-facts.in .lgc-fact:nth-child(2)::before { transition-delay: .18s; } .lgc.anim .lgc-facts.in .lgc-fact:nth-child(3)::before { transition-delay: .36s; } .lgc.anim .lgc-facts.in .lgc-fact:nth-child(4)::before { transition-delay: .54s; }
+@media (prefers-reduced-motion: reduce) { .lgc-tag::before, .tl-live .tl-cursor::after { animation: none; } }

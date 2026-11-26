@@ -707,6 +707,17 @@
       gsap.set(tiles, { clipPath: "inset(100% 0 0 0)" });
       ScrollTrigger.batch(tiles, { start: "top 92%", once: true, onEnter: b => gsap.to(b, { clipPath: "inset(0% 0 0 0)", duration: 1.3, ease: "expo.inOut", stagger: 0.1 }) });
       tiles.forEach(tile => gsap.fromTo($("i", tile), { yPercent: -6 }, { yPercent: 6, ease: "none", scrollTrigger: { trigger: tile, start: "top bottom", end: "bottom top", scrub: true } }));
+      // Destaque que percorre o mosaico: uma foto por vez em cor, as outras apagadas; o mouse fixa a foto
+      let hi = 0, hold = false, lgT = null;
+      const setHi = i => tiles.forEach((t, k) => t.classList.toggle("hi", k === i));
+      lgm.classList.add("cycle"); setHi(0);
+      tiles.forEach((t, i) => { t.addEventListener("mouseenter", () => { hold = true; hi = i; setHi(i); }); t.addEventListener("mouseleave", () => { hold = false; }); });
+      ScrollTrigger.create({ trigger: lgm, start: "top 85%", end: "bottom 15%", onToggle: sT => { clearInterval(lgT); if (sT.isActive) lgT = setInterval(() => { if (!hold && !document.hidden) { hi = (hi + 1) % tiles.length; setHi(hi); } }, 2600); } });
+      // Título sublinhado em vermelho e linha dos fatos que se desenha da esquerda para a direita
+      const lgSec = lgm.closest(".lgc"), lgFacts = $(".lgc-facts", lgSec);
+      lgSec.classList.add("anim");
+      ScrollTrigger.create({ trigger: lgSec, start: "top 70%", once: true, onEnter: () => lgSec.classList.add("in") });
+      if (lgFacts) ScrollTrigger.create({ trigger: lgFacts, start: "top 88%", once: true, onEnter: () => lgFacts.classList.add("in") });
     }
     $$(".px-band .px-media").forEach(m => {
       gsap.fromTo(m, { yPercent: -10 }, { yPercent: 10, ease: "none", scrollTrigger: { trigger: m.parentElement, start: "top bottom", end: "bottom top", scrub: true } });
@@ -920,15 +931,26 @@
         const st = { trigger: "#tl-pin", start: "top top", end: () => "+=" + dist(), pin: true, scrub: 1, invalidateOnRefresh: true };
         // Foco: o marco da vez fica em tamanho cheio e nítido, os vizinhos encolhem e perdem contraste;
         // o ano do marco ativo aparece grande e discreto ao fundo
-        const tls = $$(".tl", tlEl), ghost = $("#tl-ghost");
+        // A linha é o elemento vivo: o preenchimento e o ponto com brilho andam de marco em marco com a rolagem,
+        // e o texto ao lado do título conta a fase da empresa no ano da vez
+        const tls = $$(".tl", tlEl), fill = $("#tl-fill"), cur = $("#tl-cursor"), n = tls.length;
+        const phase = $("#tl-phase"), phL = $("#tl-phase-l"), phT = $("#tl-phase-t"), phN = $("#tl-phase-n");
+        let last = -1, swapT;
         const focus = p => {
-          const c = p * (tls.length - 1), on = Math.round(c);
-          tls.forEach((el, i) => { el.style.setProperty("--f", Math.max(0, 1 - Math.abs(i - c) / 1.7).toFixed(3)); el.classList.toggle("on", i === on); });
-          if (ghost) { const y = $(".y", tls[on]).textContent; if (ghost.textContent !== y) ghost.textContent = y; }
+          const c = p * (n - 1), on = Math.round(c), i0 = Math.floor(c), i1 = Math.min(n - 1, i0 + 1);
+          tls.forEach((el, i) => { el.style.setProperty("--f", Math.max(0, 1 - Math.abs(i - c) / 1.7).toFixed(3)); el.classList.toggle("on", i === on); el.classList.toggle("done", i < on); });
+          const x = tls[i0].offsetLeft + (tls[i1].offsetLeft - tls[i0].offsetLeft) * (c - i0) + 6;
+          if (cur) cur.style.transform = `translate3d(${x}px, 0, 0)`;
+          if (fill) fill.style.transform = `scaleX(${(x / tlEl.scrollWidth).toFixed(5)})`;
+          if (phase && on !== last) {
+            last = on;
+            const el = tls[on], set = () => { phL.textContent = $(".y", el).textContent + " · " + el.dataset.phase; phT.textContent = $(".tl-more", el).textContent; phN.textContent = `Marco ${String(on + 1).padStart(2, "0")} / ${String(n).padStart(2, "0")}`; phase.classList.remove("out"); };
+            clearTimeout(swapT);
+            if (phase.classList.contains("ready")) { phase.classList.add("out"); swapT = setTimeout(set, 240); } else { set(); phase.classList.add("ready"); }
+          }
         };
-        tlEl.classList.add("tl-focus");
-        gsap.to(tlEl, { x: () => -dist(), ease: "none", scrollTrigger: { ...st, onUpdate: sT => focus(sT.progress) } });
-        gsap.to("#tl-fill", { scaleX: 1, ease: "none", scrollTrigger: { ...st, pin: false } });
+        tlEl.classList.add("tl-focus"); tlEl.closest("section").classList.add("tl-live");
+        gsap.to(tlEl, { x: () => -dist(), ease: "none", scrollTrigger: { ...st, onUpdate: sT => focus(sT.progress), onRefresh: sT => focus(sT.progress) } });
         focus(0);
       }
       const steps = $("#steps");
@@ -1589,7 +1611,7 @@
   if (pp) {
     const id = new URLSearchParams(location.search).get("linha") || "abs";
     const m = M.find(x => x.id === id) || M[0];
-    document.title = `${m.name} · Remo Polímeros · Wireframe v5.76`;
+    document.title = `${m.name} · Remo Polímeros · Wireframe v5.77`;
     // Nome sempre em uma linha: a fonte diminui até caber e a altura do título não muda entre as linhas
     const nameEl = $(".p-hero .big");
     const fitName = () => {
