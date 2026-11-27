@@ -997,7 +997,7 @@
         const setStep = i => {
           stops.forEach((s, k) => s.classList.toggle("on", k <= i));
           cards.forEach((c, k) => c.classList.toggle("active", k === i));
-          $("#step-count").textContent = `0${i + 1} / 04`;
+          $("#step-count").textContent = `0${Math.min(i + 1, 4)} / 04`;
         };
         const tw = gsap.to(steps, {
           x: () => -dist(), ease: "none",
@@ -1609,6 +1609,25 @@
     if (!reduced && "IntersectionObserver" in window) new IntersectionObserver(([en]) => fxs.classList.toggle("live", en.isIntersecting), { threshold: .25 }).observe(fxs);
   }
 
+  // Tecnologias: faixa única com os 12 ícones do laboratório. As setas passam a faixa, os atalhos levam ao grupo
+  // e o atalho ativo acompanha a rolagem.
+  const icr = $("#icr");
+  if (icr) {
+    const tr = $(".icr-track", icr), its = $$(".ic", tr), tbs = $$(".icr-tab", icr), prev = $(".icr-prev", icr), next = $(".icr-next", icr);
+    const to = x => tr.scrollTo({ left: x, behavior: reduced ? "auto" : "smooth" });
+    const sync = () => {
+      const x = tr.scrollLeft, max = tr.scrollWidth - tr.clientWidth, mid = x + tr.clientWidth * .35;
+      let g = 0; its.forEach(it => { if (it.offsetLeft - tr.offsetLeft <= mid) g = +it.dataset.g; });
+      if (x >= max - 2) g = +its[its.length - 1].dataset.g;
+      tbs.forEach((b, k) => { b.classList.toggle("on", k === g); b.setAttribute("aria-pressed", k === g); });
+      prev.disabled = x <= 2; next.disabled = x >= max - 2;
+    };
+    prev.addEventListener("click", () => to(tr.scrollLeft - tr.clientWidth * .8));
+    next.addEventListener("click", () => to(tr.scrollLeft + tr.clientWidth * .8));
+    tbs.forEach(b => b.addEventListener("click", () => { const f = its.find(it => it.dataset.g === b.dataset.g); to(f.offsetLeft - tr.offsetLeft); }));
+    tr.addEventListener("scroll", sync, { passive: true }); addEventListener("resize", sync); sync();
+  }
+
   // Tecnologias: os desenhos da bancada de ensaios só se mexem com a bancada na tela
   const tbGrid = $("#tb-grid");
   if (tbGrid && !reduced) new IntersectionObserver(([en]) => tbGrid.classList.toggle("live", en.isIntersecting), { threshold: .08 }).observe(tbGrid);
@@ -1674,7 +1693,7 @@
   if (pp) {
     const id = new URLSearchParams(location.search).get("linha") || "abs";
     const m = M.find(x => x.id === id) || M[0];
-    document.title = `${m.name} · Remo Polímeros · Wireframe v5.89`;
+    document.title = `${m.name} · Remo Polímeros · Wireframe v5.90`;
     // Nome sempre em uma linha: a fonte diminui até caber e a altura do título não muda entre as linhas
     const nameEl = $(".p-hero .big");
     const fitName = () => {
