@@ -3588,3 +3588,20 @@ ol.fm-ctl { list-style: none; margin: 0; }
 
 /* ---------- v6.08: Sobre. As esteiras terminam encostadas na margem (sem a sobra em branco no fim da linha do tempo) ---------- */
 .hx.hx-live .hx-track[data-dir="left"], .hx.hx-live .hx-track[data-dir="right"] { padding-left: var(--side, 24px); padding-right: var(--side, 24px); }
+
+/* ---------- v6.09: Sobre. Foto do painel do resumo sem vazar; texto "Quem é a LG Chem" ---------- */
+/* A foto era ampliada (scale 1.04) e passava 21 px da borda do painel. Com a esteira em movimento o recorte
+   arredondado falhava e essa sobra aparecia fora da sobreposição. Agora a foto nunca passa do painel. */
+.hx-rs { isolation: isolate; clip-path: inset(0 round 16px); }
+.hx-bg, .hx-rs.on .hx-bg { scale: none; transition: none; border-radius: inherit; }
+.hx-rs::before { border-radius: inherit; }
+/* LG Chem: quem é e por que importa, depois das fotos */
+.lgc-about { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 24px 56px; margin-top: clamp(32px, 3.6vw, 52px); padding-top: clamp(24px, 2.6vw, 36px); border-top: 1px solid var(--lg-line); }
+.lgc-about h3 { margin: 0; font: 700 clamp(22px, 2vw, 30px)/1.15 "Catamaran", sans-serif; letter-spacing: -.01em; color: var(--lg-ink); }
+.lgc-about h3::before { content: ""; display: block; width: 40px; height: 3px; margin-bottom: 16px; border-radius: 2px; background: var(--lg-red); }
+.lgc-about p { margin: 0 0 14px; font-size: clamp(16px, 1.2vw, 18px); line-height: 1.6; color: var(--lg-mid); max-width: 62ch; }
+.lgc-about p:last-child { margin-bottom: 0; }
+.lgc-about p b { font-weight: 700; color: var(--lg-ink); }
+@media (max-width: 900px) {
+  .lgc-about { grid-template-columns: 1fr; }
+}
