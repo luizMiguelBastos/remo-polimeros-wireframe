@@ -212,7 +212,9 @@
       gsap.set(sheet, { display: "grid", yPercent: 0, opacity: 1 });
       // A folha só sobe depois que a foto da abertura carregou (no máximo 1,5 s)
       const media = $(".page-hero .ph-media") || $(".hero-slides .slide");
-      const src = media && (media.dataset.src || (media.style.backgroundImage.match(/url\(["']?([^"')]+)/) || [])[1]);
+      // Desde a v5.96 a foto vem do CSS (2K no desktop, 1376 px no celular): lê o estilo calculado
+      const hdSlide = media && matchMedia("(min-width: 901px)").matches && media.dataset.hd;
+      const src = media && (hdSlide || media.dataset.src || (getComputedStyle(media).backgroundImage.match(/url\(["']?([^"')]+)/) || [])[1]);
       const ready = new Promise(ok => {
         if (!src) return ok();
         const im = new Image(); im.onload = im.onerror = () => ok(); im.src = src;
@@ -333,11 +335,14 @@
     const all = $$(".slide", slidesBox);
     const sector = $("#hero-sector");
     // Só entram as fotos que existem; sem fotos, fica o campo de grânulos
+    // v5.96: no desktop entra a versão 2K (data-hd); no celular, a de 1376 px (data-src)
+    const slideHD = matchMedia("(min-width: 901px)").matches;
     Promise.all(all.map(sl => new Promise(ok => {
       const img = new Image();
-      img.onload = () => { sl.style.backgroundImage = `url(${sl.dataset.src})`; ok(sl); };
+      const url = (slideHD && sl.dataset.hd) || sl.dataset.src;
+      img.onload = () => { sl.style.backgroundImage = `url(${url})`; ok(sl); };
       img.onerror = () => { sl.remove(); ok(null); };
-      img.src = sl.dataset.src;
+      img.src = url;
     }))).then(list => {
       const slides = list.filter(Boolean);
       if (!slides.length) { sector.remove(); return; }
@@ -1678,7 +1683,7 @@
   if (pp) {
     const id = new URLSearchParams(location.search).get("linha") || "abs";
     const m = M.find(x => x.id === id) || M[0];
-    document.title = `${m.name} · Remo Polímeros · Wireframe v5.95`;
+    document.title = `${m.name} · Remo Polímeros · Wireframe v5.96`;
     // Nome sempre em uma linha: a fonte diminui até caber e a altura do título não muda entre as linhas
     const nameEl = $(".p-hero .big");
     const fitName = () => {

@@ -737,6 +737,10 @@ body { background-image: linear-gradient(rgba(244,245,247,.028) 1px, transparent
 .page-hero.photo { min-height: min(78svh, 780px); display: flex; align-items: flex-end; overflow: hidden; border-bottom: 0; padding-top: 140px; }
 .page-hero.photo .wrap { position: relative; width: 100%; }
 .page-hero.photo .ph-media { position: absolute; inset: -10% 0; background: center / cover no-repeat; will-change: transform; }
+/* v5.96: foto da abertura em 2K (2400 px, WebP) no desktop e na versão de 1376 px no celular.
+   Atenção: o url() dentro de --bg e --bg-hd é resolvido a partir deste CSS (pasta assets/), por isso o HTML escreve "img/...", sem "assets/". */
+.page-hero.photo .ph-media[style*="--bg-hd"] { background-image: var(--bg-hd); }
+@media (max-width: 900px) { .page-hero.photo .ph-media[style*="--bg-hd"] { background-image: var(--bg); } }
 .page-hero.photo .ph-veil { position: absolute; inset: 0; background: linear-gradient(0deg, var(--night) 0%, rgba(15,22,38,.62) 26%, rgba(15,22,38,.28) 48%, rgba(15,22,38,0) 66%); }
 .page-hero.photo .sec-head { grid-template-columns: 1fr; gap: 20px; }
 .page-hero.photo .lead { max-width: 52ch; }
