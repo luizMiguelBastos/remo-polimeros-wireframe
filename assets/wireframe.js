@@ -1683,7 +1683,7 @@
   if (pp) {
     const id = new URLSearchParams(location.search).get("linha") || "abs";
     const m = M.find(x => x.id === id) || M[0];
-    document.title = `${m.name} · Remo Polímeros · Wireframe v5.97`;
+    document.title = `${m.name} · Remo Polímeros · Wireframe v5.98`;
     // Nome sempre em uma linha: a fonte diminui até caber e a altura do título não muda entre as linhas
     const nameEl = $(".p-hero .big");
     const fitName = () => {
@@ -1741,8 +1741,31 @@
     const setImg = (el, src, alt) => { el.textContent = ""; el.classList.add("has-img"); el.setAttribute("role", "img"); el.setAttribute("aria-label", alt); el.style.backgroundImage = `url(${src})`; };
     const pMedia = $(".p-media");
     if (pMedia) setImg(pMedia, `assets/img/pd-${m.id}.webp`, `Grânulos e peça de ${m.name}`);
-    $$(".pa-photos .ph").forEach((ph, i) => setImg(ph, `assets/img/pd-${m.id}-a${i + 1}.webp`, (PD_ALT[m.id] || [])[i] || m.name));
+    // v5.98: "Onde é usado" com foto em camada interna (paralaxe), legenda técnica e cantoneira; altura fixa pela proporção
+    const paPhotos = $$(".pa-photos .ph");
+    // Qual item da lista cada foto mostra (posição em m.apps): a legenda usa o mesmo número e o mesmo nome da lista
+    const PD_APP = { "abs": [0, 1], "abs-pc": [0, 1], "asa": [0, 2], "pbt": [0, 2], "pc": [3, 2], "pc-compostos": [2, 1], "pmma": [0, 3], "pom": [0, 3], "san": [0, 2] };
+    const paItems = $$(".pa-item");
+    paPhotos.forEach((ph, i) => {
+      const ai = (PD_APP[m.id] || [0, 1])[i], alt = (PD_ALT[m.id] || [])[i] || m.apps[ai] || m.name;
+      ph.textContent = ""; ph.classList.add("has-img", "pa-ph"); ph.setAttribute("role", "img"); ph.setAttribute("aria-label", alt);
+      ph.innerHTML = `<i class="pa-img" style="background-image:url(assets/img/pd-${m.id}-a${i + 1}.webp)"></i><span class="pa-cap mono" aria-hidden="true"><b>${String(ai + 1).padStart(2, "0")}</b>${m.apps[ai] || alt}</span>`;
+      // Passar o mouse no item da lista acende a foto dele; passar na foto destaca o item
+      const it = paItems[ai];
+      if (!it) return;
+      it.classList.add("has-ph");
+      it.addEventListener("pointerenter", () => paPhotos.forEach((p, k) => { p.classList.toggle("on", k === i); p.classList.toggle("dim", k !== i); }));
+      it.addEventListener("pointerleave", () => paPhotos.forEach(p => p.classList.remove("on", "dim")));
+      ph.addEventListener("pointerenter", () => it.classList.add("lit"));
+      ph.addEventListener("pointerleave", () => it.classList.remove("lit"));
+    });
+    const paMeta = $("#pa-meta");
+    if (paMeta) paMeta.textContent = `${m.name} · ${String(m.apps.length).padStart(2, "0")} aplicações`;
     if (motion) {
+      $$(".pa-photos .pa-img").forEach((im, i) => gsap.fromTo(im, { yPercent: -6 }, { yPercent: 6, ease: "none", scrollTrigger: { trigger: ".pa-photos", start: "top bottom", end: "bottom top", scrub: true } }));
+      gsap.from(".pa-cap", { y: 16, opacity: 0, duration: .9, ease: "expo.out", stagger: .12, delay: .6, scrollTrigger: { trigger: ".pa-photos", start: "top 85%" } });
+      gsap.from(".pa-meta", { x: 24, opacity: 0, duration: 1, ease: "expo.out", scrollTrigger: { trigger: ".pa-head", start: "top 85%" } });
+      gsap.from(".pa-head h2", { "--pa-rule": 0, duration: 1.2, ease: "expo.inOut", scrollTrigger: { trigger: ".pa-head", start: "top 85%" } });
       gsap.from("#grades .grade", { y: 20, opacity: 0, duration: 0.7, ease: "expo.out", stagger: 0.06, scrollTrigger: { trigger: "#grades", start: "top 85%" } });
       gsap.from(".p-info > *", { y: 30, opacity: 0, duration: 1, ease: "expo.out", stagger: 0.08, delay: 0.2 });
       gsap.fromTo(".p-media", { clipPath: "inset(0 0 0 100%)" }, { clipPath: "inset(0 0 0 0%)", duration: 1.4, ease: "expo.inOut", delay: 0.3 });

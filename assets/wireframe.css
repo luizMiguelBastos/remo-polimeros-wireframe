@@ -3213,3 +3213,55 @@ ol.fm-ctl { list-style: none; margin: 0; }
 
 /* ---------- v5.97: fotos das linhas na página de produto (topo e "Onde é usado"), no lugar dos placeholders ---------- */
 .ph.has-img { border-color: transparent; background-color: var(--night); background-size: cover; background-position: center; background-repeat: no-repeat; }
+
+/* ---------- v5.98: rótulo dos heros legível, foto do produto na margem, navegação entre linhas e "Onde é usado" ---------- */
+/* Rótulo das aberturas ("Polímeros especiais · Desde 1989" e afins): branco com fundo escuro radial sutil, em todas as larguras */
+.hero-inner .eyebrow, .page-hero .eyebrow { color: rgba(244, 245, 247, .94); font-weight: 500; text-shadow: 0 1px 10px rgba(8, 12, 22, .6); width: fit-content; padding: 10px 30px 10px 18px; margin-left: -18px; background: radial-gradient(closest-side, rgba(15, 22, 38, .62), rgba(15, 22, 38, .36) 55%, rgba(15, 22, 38, 0)); }
+
+/* Foto do topo da linha: dentro da margem e com cantos arredondados */
+.p-top .p-media, .p-top .p-media.has-img { margin-right: 0; border: 0; border-radius: 12px; overflow: hidden; }
+
+/* Anterior / Próxima: dois botões claros, com o nome da linha em destaque */
+.p-nav { margin-top: 56px; padding-top: 24px; }
+.p-nav-pn { gap: 12px; }
+.p-nav-pn .p-nav-sep { display: none; }
+.p-nav-pn .p-nav-link { position: relative; gap: 14px; padding: 14px 22px; border: 1px solid rgba(244, 245, 247, .2); border-radius: 10px; background: rgba(244, 245, 247, .05); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: rgba(244, 245, 247, .7); overflow: hidden; transition: border-color .4s var(--ease), background .4s var(--ease), color .3s; }
+.p-nav-pn .p-nav-link b { font-size: 19px; letter-spacing: -.01em; text-transform: none; }
+.p-nav-pn .p-nav-link .arr-l, .p-nav-pn .p-nav-link .arr-r { font-size: 18px; }
+.p-nav-pn .p-nav-link::after { content: ""; position: absolute; left: 0; bottom: 0; height: 2px; width: 100%; background: var(--yellow); transform: scaleX(0); transform-origin: left; transition: transform .6s var(--ease); }
+.p-nav-pn .p-nav-link:hover { border-color: rgba(255, 209, 0, .7); background: rgba(255, 209, 0, .07); color: var(--white); }
+.p-nav-pn .p-nav-link:hover::after { transform: scaleX(1); }
+@media (max-width: 700px) {
+  .p-nav-pn { width: 100%; flex-direction: column; align-items: stretch; }
+  .p-nav-pn .p-nav-link { justify-content: space-between; }
+}
+
+/* "Onde é usado": título com régua amarela e contagem técnica à direita */
+.pa-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px 32px; flex-wrap: wrap; margin-bottom: 40px; }
+.p-apps .pa-head h2 { margin-bottom: 0; position: relative; padding-bottom: 18px; --pa-rule: 1; }
+.pa-head h2::after { content: ""; position: absolute; left: 0; bottom: 0; width: 72px; height: 3px; border-radius: 2px; background: var(--yellow); transform: scaleX(var(--pa-rule)); transform-origin: left; }
+.pa-meta { margin: 0 0 6px; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--slate); display: inline-flex; align-items: center; gap: 12px; }
+.pa-meta::before { content: ""; width: 28px; height: 1px; background: var(--line-l); }
+/* As fotos não acompanham mais a altura da lista ("Ver mais" não muda o tamanho): proporção fixa e a segunda um pouco abaixo */
+.pa-grid { align-items: start; }
+.pa-photos { align-self: start; gap: 16px; }
+.pa-photos .ph.pa-ph { position: relative; height: auto; min-height: 0; aspect-ratio: 4 / 5; padding: 0; border: 0; border-radius: 12px; overflow: hidden; background: var(--night); display: block; transition: transform .6s var(--ease), opacity .5s var(--ease), box-shadow .6s var(--ease); }
+.pa-photos .ph.pa-ph:nth-child(2) { margin-top: 56px; }
+.pa-img { position: absolute; inset: -8% 0; background: center / cover no-repeat; transition: transform 1.2s var(--ease); }
+.pa-ph:hover .pa-img, .pa-ph.on .pa-img { transform: scale(1.06); }
+.pa-ph.on { box-shadow: 0 18px 40px -22px rgba(11, 18, 32, .55); }
+.pa-ph.dim { opacity: .55; }
+/* Legenda técnica sobre degradê escuro sutil e cantoneira amarela no canto */
+.pa-ph::before { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 46%; background: linear-gradient(0deg, rgba(11, 18, 32, .72), rgba(11, 18, 32, 0)); pointer-events: none; z-index: 1; }
+.pa-ph::after { content: ""; position: absolute; right: 14px; top: 14px; width: 14px; height: 14px; border-right: 2px solid var(--yellow); border-top: 2px solid var(--yellow); border-top-right-radius: 4px; z-index: 2; }
+.pa-cap { position: absolute; left: 16px; right: 16px; bottom: 14px; z-index: 2; display: flex; align-items: center; gap: 10px; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: rgba(244, 245, 247, .92); line-height: 1.35; }
+.pa-cap b { display: inline-grid; place-items: center; min-width: 26px; padding: 4px 6px; border-radius: 3px; font-weight: 600; background: var(--yellow); color: var(--ink); }
+@media (max-width: 900px) {
+  .pa-photos .ph.pa-ph { aspect-ratio: 3 / 4; }
+  .pa-photos .ph.pa-ph:nth-child(2) { margin-top: 32px; }
+}
+/* Item da lista que tem foto: marca "foto" discreta à direita; acende junto com a foto */
+.pa-item.has-ph::before { content: "foto"; position: absolute; right: 0; top: 50%; transform: translateY(-50%); font: 10px var(--f-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--slate); opacity: .7; transition: color .4s var(--ease), opacity .4s; }
+.pa-item.lit::after { transform: scaleX(1); }
+.pa-item.lit .pa-name { transform: translateX(8px); }
+.pa-item.lit::before, .pa-item.has-ph:hover::before { color: var(--ink); opacity: 1; }
