@@ -3556,3 +3556,32 @@ ol.fm-ctl { list-style: none; margin: 0; }
 .hx-live .hx-tl { opacity: .62; }
 /* Sobra à direita para o último marco chegar ao ponto de foco */
 .hx-live .hx-track[data-dir="left"] { padding-right: 52vw; }
+
+/* ---------- v6.07: Sobre. Resumo lido da esquerda para a direita; linha do tempo no sentido contrário e em fundo claro ---------- */
+/* A barra de progresso enche no sentido da leitura de cada esteira */
+.hx-a .hx-bar i { transform-origin: left; }
+.hx-b .hx-bar i { transform-origin: right; }
+/* A sobra para o último marco chegar ao foco muda de lado junto com o sentido */
+.hx-live .hx-track[data-dir="left"] { padding-right: var(--side, 24px); }
+.hx-live .hx-b .hx-track[data-dir="right"] { padding-left: 52vw; }
+/* Linha do tempo clara */
+.hx-b.light { background: var(--white); color: var(--ink); border-top: 0; }
+.hx-b.light .hx-head h2, .hx-b.light .hx-y { color: var(--ink); }
+.hx-b.light .hx-count { color: var(--slate); }
+.hx-b.light .hx-bar { background: rgba(11, 18, 32, .16); }
+.hx-b.light .hx-bar i { background: var(--night); }
+.hx-b.light .hx-tl p { color: var(--slate); }
+.hx-b.light .hx-tl .hx-tag { color: rgba(74, 84, 104, .7); }
+.hx-b.light .hx-tl.on .hx-tag { color: var(--ink); }
+.hx-b.light .hx-ph { background: rgba(11, 18, 32, .06); }
+.hx-b.light .hx-ph i { filter: grayscale(.85) brightness(1); }
+.hx-b.light .hx-tl.on .hx-ph i, .hx-b.light:not(.hx-live) .hx-ph i { filter: none; }
+/* Marco em foco: traço amarelo sob o ano (amarelo só em traço no fundo claro) */
+.hx-b.light .hx-y { position: relative; width: fit-content; padding-bottom: 12px; }
+.hx-b.light .hx-y::after { content: ""; position: absolute; left: 0; bottom: 0; height: 3px; width: 28px; border-radius: 2px; background: var(--yellow); transition: width .7s var(--ease); }
+.hx-b.light .hx-tl.on .hx-y::after { width: 72px; }
+.hx-live .hx-b.light .hx-tl, .hx-b.light.hx-live .hx-tl { opacity: .5; }
+.hx-b.light.hx-live .hx-tl.on { opacity: 1; }
+/* Sobra à esquerda para os últimos marcos chegarem ao foco; os marcos não herdam o estilo de card das seções claras */
+.hx-b.hx-live .hx-track[data-dir="right"] { padding-left: 52vw; }
+.hx-b.light .hx-card { background: none; box-shadow: none; border: 0; }

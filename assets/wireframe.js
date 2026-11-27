@@ -184,7 +184,7 @@
     const words = $$(".word span", sheet), inner = $(".sheet-inner", sheet);
     let busy = false;
     // Nome da página de destino e moléculas animadas na folha
-    const PAGE = { "index.html": "Início", "": "Início", "produtos.html": "Produtos", "produto.html": "Produtos", "historia.html": "História", "valores.html": "Valores", "tecnologias.html": "Tecnologias", "onde-atuamos.html": "Onde atuamos", "contato.html": "Contato" };
+    const PAGE = { "index.html": "Início", "": "Início", "produtos.html": "Produtos", "produto.html": "Produtos", "sobre.html": "Sobre", "historia.html": "Sobre", "valores.html": "Valores", "tecnologias.html": "Tecnologias", "onde-atuamos.html": "Onde atuamos", "contato.html": "Contato" };
     const dest = $("#sheet-dest"), meta = $(".sheet-meta", sheet), molC = $("#sheet-mol", sheet);
     const pageName = href => PAGE[new URL(href, location.href).pathname.split("/").pop()] || "Remo";
     if (molC) { const m = molSheet(molC); sheet.startMol = m.start; sheet.stopMol = m.stop; }
@@ -1638,13 +1638,14 @@
       const hdrEl = $(".site-header"), pinTop = () => (hdrEl ? hdrEl.offsetHeight : 64), undoHx = [];
       hxAll.forEach(sec => {
         const pin = $(".hx-pin", sec), view = $(".hx-view", sec), track = $(".hx-track", sec), cards = $$(".hx-card", track);
-        const right = track.dataset.dir === "right", bar = $(".hx-bar i", sec), count = $(".hx-count", sec);
+        const right = track.dataset.dir === "right", wide = cards[0].classList.contains("hx-rs"), bar = $(".hx-bar i", sec), count = $(".hx-count", sec);
         sec.classList.add("hx-live");
         view.scrollLeft = 0;
         const dist = () => Math.max(0, track.scrollWidth - view.clientWidth);
         // o painel em foco é o mais próximo do centro da tela
         const focus = () => {
-          const mid = innerWidth * (right ? .5 : .3); // na linha do tempo o foco fica no terço esquerdo, onde o marco "chega"
+          // painéis largos do resumo: foco no centro; marcos da linha do tempo: foco no terço por onde eles chegam
+          const mid = innerWidth * (wide ? .5 : right ? .7 : .3);
           let best = 0, bd = Infinity;
           cards.forEach((c, i) => { const r = c.getBoundingClientRect(), d = Math.abs(r.left + r.width / 2 - mid); if (d < bd) { bd = d; best = i; } });
           cards.forEach((c, i) => c.classList.toggle("on", i === best));
@@ -1655,7 +1656,7 @@
           // o foco e a barra seguem a posição real do trilho (a rolagem tem suavização, então o trilho chega depois)
           onUpdate() { if (bar) bar.style.setProperty("--hx-k", this.progress().toFixed(3)); focus(); },
           scrollTrigger: {
-            trigger: pin, start: () => "top " + pinTop(), end: () => "+=" + dist() * (right ? .7 : 1), pin: true, scrub: 1, invalidateOnRefresh: true,
+            trigger: pin, start: () => "top " + pinTop(), end: () => "+=" + dist() * (wide ? .7 : 1), pin: true, scrub: 1, invalidateOnRefresh: true,
             onRefresh: focus
           }
         });
@@ -1832,7 +1833,7 @@
   if (pp) {
     const id = new URLSearchParams(location.search).get("linha") || "abs";
     const m = M.find(x => x.id === id) || M[0];
-    document.title = `${m.name} · Remo Polímeros · Wireframe v6.06`;
+    document.title = `${m.name} · Remo Polímeros · Wireframe v6.07`;
     // Nome sempre em uma linha: a fonte diminui até caber e a altura do título não muda entre as linhas
     const nameEl = $(".p-hero .big");
     const fitName = () => {
