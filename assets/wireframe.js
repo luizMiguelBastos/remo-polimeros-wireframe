@@ -1642,16 +1642,15 @@
         sec.classList.add("hx-live");
         view.scrollLeft = 0;
         const dist = () => Math.max(0, track.scrollWidth - view.clientWidth);
-        // o painel em foco é o mais próximo do centro da tela
+        // v6.08: o foco segue o avanço da esteira (do primeiro ao último painel), não a posição na tela.
+        // Assim o trilho termina encostado na margem, sem sobra em branco para o último marco "chegar" ao foco.
+        let tw = null;
         const focus = () => {
-          // painéis largos do resumo: foco no centro; marcos da linha do tempo: foco no terço por onde eles chegam
-          const mid = innerWidth * (wide ? .5 : right ? .7 : .3);
-          let best = 0, bd = Infinity;
-          cards.forEach((c, i) => { const r = c.getBoundingClientRect(), d = Math.abs(r.left + r.width / 2 - mid); if (d < bd) { bd = d; best = i; } });
+          const best = Math.round((tw ? tw.progress() : 0) * (cards.length - 1));
           cards.forEach((c, i) => c.classList.toggle("on", i === best));
           if (count) count.textContent = String(best + 1).padStart(2, "0") + " / " + String(cards.length).padStart(2, "0");
         };
-        const tw = gsap.fromTo(track, { x: () => (right ? -dist() : 0) }, {
+        tw = gsap.fromTo(track, { x: () => (right ? -dist() : 0) }, {
           x: () => (right ? 0 : -dist()), ease: "none",
           // o foco e a barra seguem a posição real do trilho (a rolagem tem suavização, então o trilho chega depois)
           onUpdate() { if (bar) bar.style.setProperty("--hx-k", this.progress().toFixed(3)); focus(); },
@@ -1833,7 +1832,7 @@
   if (pp) {
     const id = new URLSearchParams(location.search).get("linha") || "abs";
     const m = M.find(x => x.id === id) || M[0];
-    document.title = `${m.name} · Remo Polímeros · Wireframe v6.07`;
+    document.title = `${m.name} · Remo Polímeros · Wireframe v6.08`;
     // Nome sempre em uma linha: a fonte diminui até caber e a altura do título não muda entre as linhas
     const nameEl = $(".p-hero .big");
     const fitName = () => {

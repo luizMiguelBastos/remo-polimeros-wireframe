@@ -3585,3 +3585,6 @@ ol.fm-ctl { list-style: none; margin: 0; }
 /* Sobra à esquerda para os últimos marcos chegarem ao foco; os marcos não herdam o estilo de card das seções claras */
 .hx-b.hx-live .hx-track[data-dir="right"] { padding-left: 52vw; }
 .hx-b.light .hx-card { background: none; box-shadow: none; border: 0; }
+
+/* ---------- v6.08: Sobre. As esteiras terminam encostadas na margem (sem a sobra em branco no fim da linha do tempo) ---------- */
+.hx.hx-live .hx-track[data-dir="left"], .hx.hx-live .hx-track[data-dir="right"] { padding-left: var(--side, 24px); padding-right: var(--side, 24px); }
