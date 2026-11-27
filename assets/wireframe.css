@@ -3215,8 +3215,9 @@ ol.fm-ctl { list-style: none; margin: 0; }
 .ph.has-img { border-color: transparent; background-color: var(--night); background-size: cover; background-position: center; background-repeat: no-repeat; }
 
 /* ---------- v5.98: rótulo dos heros legível, foto do produto na margem, navegação entre linhas e "Onde é usado" ---------- */
-/* Rótulo das aberturas ("Polímeros especiais · Desde 1989" e afins): branco com fundo escuro radial sutil, em todas as larguras */
-.hero-inner .eyebrow, .page-hero .eyebrow { color: rgba(244, 245, 247, .94); font-weight: 500; text-shadow: 0 1px 10px rgba(8, 12, 22, .6); width: fit-content; padding: 10px 30px 10px 18px; margin-left: -18px; background: radial-gradient(closest-side, rgba(15, 22, 38, .62), rgba(15, 22, 38, .36) 55%, rgba(15, 22, 38, 0)); }
+/* Rótulo das aberturas ("Polímeros especiais · Desde 1989" e afins), v5.99: faixa azul-noite de vidro no modelo do selo ISO,
+   retangular (sem cantos redondos e sem pontas inclinadas) e sem sombra no texto */
+.hero-inner .eyebrow, .page-hero .eyebrow { color: rgba(244, 245, 247, .94); font-weight: 500; text-shadow: none; width: fit-content; padding: 9px 16px; margin-left: 0; border: 1px solid rgba(244, 245, 247, .16); border-radius: 0; background: rgba(15, 22, 38, .74); -webkit-backdrop-filter: blur(10px) saturate(1.2); backdrop-filter: blur(10px) saturate(1.2); }
 
 /* Foto do topo da linha: dentro da margem e com cantos arredondados */
 .p-top .p-media, .p-top .p-media.has-img { margin-right: 0; border: 0; border-radius: 12px; overflow: hidden; }
@@ -3265,3 +3266,6 @@ ol.fm-ctl { list-style: none; margin: 0; }
 .pa-item.lit::after { transform: scaleX(1); }
 .pa-item.lit .pa-name { transform: translateX(8px); }
 .pa-item.lit::before, .pa-item.has-ph:hover::before { color: var(--ink); opacity: 1; }
+
+/* v5.99: o campo de grânulos do hero só aparece quando não há fotos (antes "caía" por um instante ao recarregar) */
+#field:not(.on) { display: none; }

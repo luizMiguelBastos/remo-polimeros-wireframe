@@ -294,8 +294,12 @@
   } else if (arrived) heroIn();
 
   // ---------- Fundo do hero: campo de grânulos (substitui o vídeo nesta fase) ----------
+  // v5.99: o campo só existe quando o hero fica sem fotos. Antes ele animava até as 5 fotos carregarem
+  // e os grânulos apareciam "caindo" por um instante ao recarregar a página.
   const cv = $("#field");
-  if (cv) {
+  const startField = () => {
+    if (!cv) return;
+    cv.classList.add("on");
     const ctx = cv.getContext("2d");
     let W, H, dpr, parts = [], mx = 0, my = 0, visible = true;
     const resize = () => {
@@ -327,7 +331,8 @@
     addEventListener("pointermove", e => { mx = e.clientX / innerWidth - 0.5; my = e.clientY / innerHeight - 0.5; });
     new IntersectionObserver(([en]) => { visible = en.isIntersecting; }).observe(cv);
     if (reduced) draw(); else loop();
-  }
+  };
+  if (cv && !$("#hero-slides .slide")) startField();
 
   // ---------- Fundo do hero: fotos dos setores alternando ----------
   const slidesBox = $("#hero-slides");
@@ -340,12 +345,13 @@
     Promise.all(all.map(sl => new Promise(ok => {
       const img = new Image();
       const url = (slideHD && sl.dataset.hd) || sl.dataset.src;
-      img.onload = () => { sl.style.backgroundImage = `url(${url})`; ok(sl); };
+      // A primeira foto aparece assim que carrega, sem esperar as outras quatro
+      img.onload = () => { sl.style.backgroundImage = `url(${url})`; if (sl === all[0]) sl.classList.add("on"); ok(sl); };
       img.onerror = () => { sl.remove(); ok(null); };
       img.src = url;
     }))).then(list => {
       const slides = list.filter(Boolean);
-      if (!slides.length) { sector.remove(); return; }
+      if (!slides.length) { sector.remove(); startField(); return; }
       document.querySelector(".hero").classList.add("has-photos");
       let i = 0;
       const DUR = 8;
@@ -1683,7 +1689,7 @@
   if (pp) {
     const id = new URLSearchParams(location.search).get("linha") || "abs";
     const m = M.find(x => x.id === id) || M[0];
-    document.title = `${m.name} · Remo Polímeros · Wireframe v5.98`;
+    document.title = `${m.name} · Remo Polímeros · Wireframe v5.99`;
     // Nome sempre em uma linha: a fonte diminui até caber e a altura do título não muda entre as linhas
     const nameEl = $(".p-hero .big");
     const fitName = () => {
