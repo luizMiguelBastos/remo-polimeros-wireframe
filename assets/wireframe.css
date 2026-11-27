@@ -3353,3 +3353,84 @@ ol.fm-ctl { list-style: none; margin: 0; }
   .rsm-prev { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { .rsm-s { color: var(--slate); } .rsm-s b, .rsm-term { color: var(--ink); } }
+
+/* ---------- v6.04: História. Resumo antes da linha do tempo; linha do tempo em fundo escuro; faixa lateral e sublinhados finos; LG Chem enxuta ---------- */
+/* Faixa lateral do resumo: fio de 1 px, trecho lido em degradê e um ponto de luz na ponta; nós menores com halo */
+.rsm-rail { left: 7px; width: 1px; background: rgba(11, 18, 32, .12); border-radius: 0; }
+.rsm-rail i { inset: 0 -0.5px; border-radius: 1px; background: linear-gradient(180deg, rgba(15, 22, 38, .15), var(--night) 60%); }
+.rsm-rail::after { content: ""; position: absolute; left: 50%; top: calc(var(--rsm-k, 0) * 100%); width: 7px; height: 7px; margin: -3.5px 0 0 -3.5px; border-radius: 50%; background: var(--yellow); box-shadow: 0 0 0 4px rgba(255, 209, 0, .2), 0 0 16px 3px rgba(255, 209, 0, .55); }
+.rsm-p::before { left: -40.5px; top: 9px; width: 8px; height: 8px; border: 0; background: rgba(11, 18, 32, .2); box-shadow: 0 0 0 4px var(--white); }
+.rsm-p.on::before { border: 0; background: var(--night); transform: none; box-shadow: 0 0 0 4px var(--white), 0 0 0 5px rgba(15, 22, 38, .18); }
+/* Sublinhado dos termos: fio fino e discreto; no hover vira um realce amarelo suave */
+.rsm-term { background: none; padding-bottom: 0; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .22em; text-decoration-color: rgba(11, 18, 32, .16); border-radius: 3px; transition: text-decoration-color .4s var(--ease), box-shadow .35s var(--ease), color .3s; }
+.rsm-s.on .rsm-term { text-decoration-color: rgba(11, 18, 32, .42); }
+.rsm-term:hover, .rsm-term:focus-visible { background: none; text-decoration-color: transparent; box-shadow: inset 0 -.5em 0 rgba(255, 209, 0, .5); }
+@media (max-width: 900px) { .rsm-rail { left: 5px; } .rsm-p::before { left: -28.5px; top: 4px; } }
+
+/* Linha do tempo em fundo escuro (a seção deixou de ser .light) */
+.tl-dark { background: var(--night); color: var(--white); }
+.tl-dark .tl-head h2 { color: var(--white); }
+.tl-dark .tl-phase-l { color: var(--yellow); }
+.tl-dark .tl-phase p { color: rgba(244, 245, 247, .78); }
+.tl-dark .tl-phase-n { color: var(--steel); }
+.tl-dark .tl .y { color: var(--white); }
+.tl-dark .tl p { color: rgba(244, 245, 247, .74); }
+.tl-dark .tl-img { background: rgba(244, 245, 247, .06); }
+.tl-dark .tl-line, .tl-dark.tl-live .tl-line, .tl-live .tl-dark .tl-line, .tl-dark .tl-live .tl-line { background: rgba(244, 245, 247, .22); }
+.tl-dark .tl-line::after { background: repeating-linear-gradient(90deg, rgba(244, 245, 247, .22) 0 1px, transparent 1px 16px) !important; }
+.tl-dark .tl-fill { background: var(--yellow) !important; }
+.tl-dark .tl::after { color: var(--steel) !important; }
+.tl-dark .tl.on::after { color: var(--white) !important; }
+.tl-dark .tl::before { background: rgba(244, 245, 247, .3) !important; }
+.tl-dark .tl.done::before, .tl-dark .tl.on::before { background: var(--yellow) !important; }
+.tl-dark .tl-cursor { box-shadow: 0 0 0 4px rgba(255, 209, 0, .18), 0 0 18px 4px rgba(255, 209, 0, .5); }
+
+/* LG Chem enxuta: três fotos numa faixa e menos respiro */
+.lgc-mosaic.lgc-lean { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: auto; }
+.lgc-mosaic.lgc-lean .lgc-ph { grid-column: auto; grid-row: auto; aspect-ratio: 16 / 10; }
+.lgc-head { margin: clamp(28px, 3vw, 44px) 0 clamp(24px, 2.6vw, 36px); }
+@media (max-width: 900px) {
+  .lgc-mosaic.lgc-lean { grid-template-columns: 1fr 1fr; }
+  .lgc-mosaic.lgc-lean .lgc-ph { aspect-ratio: 1 / 1; }
+  .lgc-mosaic.lgc-lean .lgc-ph.t1 { grid-column: 1 / -1; aspect-ratio: 16 / 9; }
+}
+
+/* ---------- v6.04 (mescla): "A Remo em resumo" e a linha do tempo numa seção só, escura, contada por marcos ---------- */
+.rsm-dark { background: var(--night); color: var(--white); position: relative; overflow: hidden; }
+.rsm-dark > .wrap { position: relative; z-index: 1; }
+.rsm-dark .rsm-h { color: var(--white); }
+.rsm-anchor { position: absolute; top: -120px; }
+.rsm-dark .rsm-body { max-width: none; gap: clamp(48px, 6vw, 96px); }
+/* Cada marco: ano e fase | texto | foto */
+.rsm-dark .rsm-p { grid-template-columns: 200px minmax(0, 1fr) clamp(200px, 22vw, 320px); gap: 12px clamp(24px, 3.4vw, 56px); }
+.rsm-when { display: grid; gap: 10px; align-content: start; }
+.rsm-y { font: 600 clamp(40px, 4.2vw, 68px)/.95 var(--f-sans); font-stretch: 125%; letter-spacing: -.03em; color: rgba(244, 245, 247, .26); transition: color .6s var(--ease); }
+.rsm-p.on .rsm-y { color: var(--white); }
+.rsm-dark .rsm-tag { padding-top: 0; color: rgba(163, 171, 188, .55); }
+.rsm-dark .rsm-p.on .rsm-tag { color: var(--yellow); }
+.rsm-dark .rsm-p p { max-width: 30em; font-size: clamp(19px, 1.6vw, 26px); padding-top: 4px; }
+.rsm-dark .rsm-s { color: rgba(244, 245, 247, .24); }
+.rsm-dark .rsm-s.on { color: rgba(244, 245, 247, .78); }
+.rsm-dark .rsm-s.on b, .rsm-dark .rsm-s.on .rsm-term { color: var(--white); }
+.rsm-dark .rsm-term { text-decoration-color: rgba(244, 245, 247, .14); }
+.rsm-dark .rsm-s.on .rsm-term { text-decoration-color: rgba(255, 209, 0, .7); }
+.rsm-dark .rsm-term:hover, .rsm-dark .rsm-term:focus-visible { box-shadow: inset 0 -.5em 0 rgba(255, 209, 0, .28); }
+/* Foto do marco: apagada até a leitura chegar */
+.rsm-ph { margin: 0; position: relative; aspect-ratio: 4 / 3; border-radius: 10px; overflow: hidden; background: rgba(244, 245, 247, .06); }
+.rsm-ph i { position: absolute; inset: 0; background: center / cover no-repeat; filter: grayscale(.9) brightness(.6); scale: 1.06; transition: filter .9s var(--ease), scale 1.2s var(--ease); }
+.rsm-p.on .rsm-ph i { filter: none; scale: 1; }
+.rsm-ph::after { content: ""; position: absolute; right: 12px; top: 12px; width: 12px; height: 12px; border-right: 2px solid var(--yellow); border-top: 2px solid var(--yellow); border-top-right-radius: 3px; opacity: 0; transition: opacity .6s var(--ease); }
+.rsm-p.on .rsm-ph::after { opacity: 1; }
+/* Faixa lateral = linha do tempo */
+.rsm-dark .rsm-rail { background: rgba(244, 245, 247, .14); bottom: 120px; top: 20px; }
+.rsm-dark .rsm-rail i { background: linear-gradient(180deg, rgba(244, 245, 247, .15), rgba(255, 209, 0, .9)); }
+.rsm-dark .rsm-p::before { top: 20px; background: rgba(244, 245, 247, .3); box-shadow: 0 0 0 4px var(--night); }
+.rsm-dark .rsm-p.on::before { background: var(--yellow); box-shadow: 0 0 0 4px var(--night), 0 0 14px 2px rgba(255, 209, 0, .45); }
+.rsm-dark .rsm-end { padding-left: calc(200px + clamp(24px, 3.4vw, 56px)); }
+@media (max-width: 900px) {
+  .rsm-dark .rsm-p { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .rsm-dark .rsm-p::before { top: 14px; }
+  .rsm-dark .rsm-end { padding-left: 0; }
+  .rsm-ph { aspect-ratio: 16 / 10; }
+}
+@media (prefers-reduced-motion: reduce) { .rsm-dark .rsm-s { color: rgba(244, 245, 247, .78); } .rsm-dark .rsm-s b, .rsm-dark .rsm-term, .rsm-y { color: var(--white); } .rsm-ph i { filter: none; scale: 1; } }
