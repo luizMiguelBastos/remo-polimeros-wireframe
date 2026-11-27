@@ -3486,3 +3486,73 @@ ol.fm-ctl { list-style: none; margin: 0; }
 @media (max-width: 900px) {
   .rsm-years { border-bottom: 0; padding-bottom: 5px; background: linear-gradient(rgba(244, 245, 247, .16), rgba(244, 245, 247, .16)) 0 calc(100% - 4px) / 100% 1px no-repeat; }
 }
+
+/* ---------- v6.06: História. Duas esteiras presas à rolagem em sentidos opostos: resumo (para a direita) e linha do tempo (para a esquerda) ---------- */
+.hx { position: relative; background: var(--night); color: var(--white); overflow: hidden; }
+.hx-b { border-top: 1px solid rgba(244, 245, 247, .1); }
+.hx-pin { padding: clamp(56px, 6vw, 92px) 0 clamp(48px, 5vw, 80px); }
+.hx-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px 48px; flex-wrap: wrap; margin-bottom: clamp(24px, 3.4vh, 40px); }
+.hx-head .eyebrow { margin-bottom: 16px; }
+.hx-head h2 { margin: 0; color: var(--white); font-size: clamp(28px, 3.5vw, 52px); line-height: 1.04; }
+/* Contador e barra de progresso da esteira */
+.hx-meter { display: flex; align-items: center; gap: 16px; padding-bottom: 8px; }
+.hx-count { font-size: 11px; letter-spacing: .12em; color: var(--steel); white-space: nowrap; }
+.hx-bar { position: relative; width: clamp(120px, 14vw, 220px); height: 1px; background: rgba(244, 245, 247, .2); }
+.hx-bar i { position: absolute; left: 0; top: -1px; height: 3px; width: 100%; border-radius: 2px; background: var(--yellow); transform: scaleX(var(--hx-k, 0)); transform-origin: left; }
+.hx-a .hx-bar i { transform-origin: right; }
+/* Trilho: sem rolagem presa (celular ou sem movimento) ele rola de lado com o dedo */
+.hx-view { overflow-x: auto; scrollbar-width: none; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; }
+.hx-view::-webkit-scrollbar { display: none; }
+.hx-track { display: flex; gap: clamp(14px, 1.6vw, 24px); width: max-content; padding: 0 var(--side, 24px); }
+.hx-card { position: relative; flex: none; scroll-snap-align: center; }
+.hx-live .hx-view { overflow: hidden; scroll-snap-type: none; }
+/* No resumo a ordem é invertida: o primeiro painel fica na ponta direita e os seguintes entram pela esquerda */
+.hx-live .hx-track[data-dir="right"] { flex-direction: row-reverse; }
+
+/* Painel do resumo: o texto por cima da foto */
+.hx-rs { width: min(76vw, 1040px); height: clamp(340px, 54vh, 540px); border-radius: 16px; overflow: hidden; background: #0B1220; display: flex; align-items: flex-end; }
+.hx-bg { position: absolute; inset: 0; background: center / cover no-repeat; filter: saturate(.85); scale: 1.04; transition: scale 1.4s var(--ease); }
+.hx-rs.on .hx-bg { scale: 1; }
+.hx-rs::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, rgba(11, 18, 32, .92) 0%, rgba(11, 18, 32, .78) 38%, rgba(11, 18, 32, .3) 72%, rgba(11, 18, 32, .12) 100%), linear-gradient(0deg, rgba(11, 18, 32, .55), rgba(11, 18, 32, 0) 50%); }
+.hx-rs::after { content: ""; position: absolute; right: 20px; top: 20px; z-index: 2; width: 16px; height: 16px; border-right: 2px solid var(--yellow); border-top: 2px solid var(--yellow); border-top-right-radius: 4px; }
+.hx-in { position: relative; z-index: 2; max-width: 620px; padding: clamp(24px, 3.4vw, 52px); }
+.hx-tag { display: inline-flex; align-items: center; gap: 10px; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--yellow); }
+.hx-tag b { font-weight: 500; }
+.hx-tag b::after { content: " ·"; }
+.hx-rs h3 { margin: 16px 0 14px; font: 600 clamp(24px, 2.5vw, 40px)/1.08 var(--f-sans); font-stretch: 125%; letter-spacing: -.02em; color: var(--white); }
+.hx-rs p { margin: 0; font-size: clamp(15px, 1.2vw, 19px); line-height: 1.55; color: rgba(244, 245, 247, .82); }
+.hx-term { color: var(--white); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .22em; text-decoration-color: rgba(255, 209, 0, .75); border-radius: 3px; transition: box-shadow .35s var(--ease), text-decoration-color .3s; }
+.hx-term:hover, .hx-term:focus-visible { outline: none; text-decoration-color: transparent; box-shadow: inset 0 -.5em 0 rgba(255, 209, 0, .3); }
+/* Painéis fora do foco ficam apagados */
+.hx-live .hx-card { opacity: .42; transition: opacity .6s var(--ease); }
+.hx-live .hx-card.on { opacity: 1; }
+
+/* Marco da linha do tempo */
+.hx-tl { width: clamp(280px, 26vw, 400px); display: grid; align-content: start; gap: 12px; }
+.hx-ph { margin: 0 0 8px; position: relative; aspect-ratio: 4 / 3; max-height: 34vh; width: 100%; border-radius: 12px; overflow: hidden; background: rgba(244, 245, 247, .06); }
+.hx-ph i { position: absolute; inset: 0; background: center / cover no-repeat; filter: grayscale(.85) brightness(.7); transition: filter .8s var(--ease), scale 1.2s var(--ease); }
+.hx-tl.on .hx-ph i, .hx:not(.hx-live) .hx-ph i { filter: none; }
+.hx-y { font: 600 clamp(40px, 4.6vw, 76px)/.95 var(--f-sans); font-stretch: 125%; letter-spacing: -.03em; color: var(--white); }
+.hx-tl p { margin: 0; font-size: 15px; line-height: 1.55; color: rgba(244, 245, 247, .74); max-width: 34ch; }
+.hx-tl .hx-tag { color: var(--steel); transition: color .5s var(--ease); }
+.hx-tl.on .hx-tag { color: var(--yellow); }
+
+/* Prévia dos termos (segue o cursor) */
+.hx-prev { position: fixed; left: 0; top: 0; z-index: 40; width: 240px; padding: 6px 6px 10px; border-radius: 12px; background: var(--white); box-shadow: 0 24px 50px -28px rgba(0, 0, 0, .8); pointer-events: none; opacity: 0; transform: translate3d(var(--px, 0), var(--py, 0), 0) scale(.96); transition: opacity .25s var(--ease), transform .12s linear; }
+.hx-prev.show { opacity: 1; transform: translate3d(var(--px, 0), var(--py, 0), 0) scale(1); }
+.hx-prev i { display: block; aspect-ratio: 16 / 10; border-radius: 8px; background: var(--night) center / cover no-repeat; }
+.hx-prev span { display: block; margin: 9px 6px 0; font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: var(--slate); }
+
+@media (max-width: 900px) {
+  .hx-track { padding: 0 var(--gutter, 24px); }
+  .hx-rs { width: 84vw; height: auto; min-height: 420px; }
+  .hx-rs::before { background: linear-gradient(0deg, rgba(11, 18, 32, .94) 0%, rgba(11, 18, 32, .8) 55%, rgba(11, 18, 32, .3) 100%); }
+  .hx-in { padding: 24px 20px; }
+  .hx-tl { width: 74vw; }
+  .hx-ph { max-height: none; }
+  .hx-meter, .hx-prev { display: none; }
+}
+/* Linha do tempo: os marcos fora do foco ficam só um pouco apagados (há vários na tela ao mesmo tempo) */
+.hx-live .hx-tl { opacity: .62; }
+/* Sobra à direita para o último marco chegar ao ponto de foco */
+.hx-live .hx-track[data-dir="left"] { padding-right: 52vw; }

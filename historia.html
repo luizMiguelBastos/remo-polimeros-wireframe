@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>História · Remo Polímeros · Wireframe v6.05</title>
+  <title>História · Remo Polímeros · Wireframe v6.06</title>
   <meta name="description" content="Manifesto, números e a linha do tempo da Remo Polímeros desde 1989.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -11,8 +11,8 @@
   <script>try{if(sessionStorage.getItem("remo-nav")==="1")document.documentElement.classList.add("tx-in")}catch(e){}</script>
   <link rel="preload" as="image" href="assets/img/sec-institucional-2k.webp" media="(min-width: 901px)">
   <link rel="preload" as="image" href="assets/img/sec-institucional.jpg" media="(max-width: 900px)">
-  <link rel="icon" type="image/svg+xml" href="assets/logo/remo-simbolo.svg?v=6.05">
-  <link rel="stylesheet" href="assets/wireframe.css?v=6.05">
+  <link rel="icon" type="image/svg+xml" href="assets/logo/remo-simbolo.svg?v=6.06">
+  <link rel="stylesheet" href="assets/wireframe.css?v=6.06">
 </head>
 <body>
 
@@ -21,18 +21,18 @@
 <div class="sheet" id="sheet" aria-hidden="true">
   <canvas class="sheet-mol" id="sheet-mol"></canvas>
   <div class="sheet-inner sheet-lockup">
-    <img src="assets/logo/remo-simbolo.svg?v=6.05" alt="" class="sheet-mark">
+    <img src="assets/logo/remo-simbolo.svg?v=6.06" alt="" class="sheet-mark">
     <div class="word sheet-big"><span class="wm"></span></div>
     <div class="sheet-meta"><span class="sheet-dest mono" id="sheet-dest"></span></div>
   </div>
 </div>
 <div class="cursor" id="cursor" aria-hidden="true"><span id="cursor-label"></span></div>
 
-<!-- WIREFRAME v6.05 -->
+<!-- WIREFRAME v6.06 -->
 
 <header class="site-header" id="header">
   <div class="wrap">
-    <a href="index.html" class="logo" aria-label="Remo Polímeros, início"><img src="assets/logo/remo-simbolo-branco.svg?v=6.05" alt="" class="logo-mark" width="40" height="36"><span class="wm" aria-hidden="true"></span>
+    <a href="index.html" class="logo" aria-label="Remo Polímeros, início"><img src="assets/logo/remo-simbolo-branco.svg?v=6.06" alt="" class="logo-mark" width="40" height="36"><span class="wm" aria-hidden="true"></span>
     </a>
     <span class="hdr-sec" id="hdr-sec" aria-hidden="true"></span>
     <nav class="nav" id="nav" aria-label="Principal">
@@ -61,7 +61,7 @@
       <span class="h-sep" aria-hidden="true"></span>
       <div class="ph-side">
         <p class="lead" data-reveal>De origem familiar e capital 100% nacional, a Remo cresceu junto com a indústria brasileira.</p>
-        <nav class="ph-jump" aria-label="Atalhos desta página" data-reveal><a href="#a-remo" class="pj on" data-cursor="Ir">A Remo em resumo <span class="arr">→</span></a><a href="#lg-chem" class="pj" data-cursor="Ir">Parceria LG Chem <span class="arr">→</span></a></nav>
+        <nav class="ph-jump" aria-label="Atalhos desta página" data-reveal><a href="#a-remo" class="pj on" data-cursor="Ir">A Remo em resumo <span class="arr">→</span></a><a href="#historia" class="pj" data-cursor="Ir">Linha do tempo <span class="arr">→</span></a><a href="#lg-chem" class="pj" data-cursor="Ir">Parceria LG Chem <span class="arr">→</span></a></nav>
       </div>
     </div>
   </div>
@@ -77,67 +77,121 @@
   </div>
 </section>
 
-<!-- A REMO EM RESUMO + LINHA DO TEMPO (v6.05): palco com anos. A barra de anos troca o marco (foto grande e texto); sem clique, avança sozinho.
-     Cabe em uma tela e não depende da rolagem; os termos sublinhados mostram uma foto e levam à página do assunto -->
-<section class="rsm rsm-dark" id="a-remo" aria-labelledby="a-remo-t" data-mol data-mol-density=".4">
-  <div class="wrap">
-    <div class="eyebrow">A Remo em resumo · Linha do tempo</div>
-    <h2 id="a-remo-t" class="rsm-h" data-lines>
-      <span class="line"><span>Uma indústria brasileira</span></span>
-      <span class="line"><span>que está <span class="hl">em todo lugar.</span></span></span>
-    </h2>
-    <div class="rsm-body rsm-tabs" id="rsm">
-      <span id="historia" class="rsm-anchor" aria-hidden="true"></span>
-      <div class="rsm-years" role="tablist" aria-label="Marcos da Remo"><button type="button" class="rsm-yr on" role="tab" aria-selected="true" aria-controls="rsm-m1" id="rsm-t1">1989<i aria-hidden="true"></i></button><button type="button" class="rsm-yr" role="tab" aria-selected="false" aria-controls="rsm-m2" id="rsm-t2">2001<i aria-hidden="true"></i></button><button type="button" class="rsm-yr" role="tab" aria-selected="false" aria-controls="rsm-m3" id="rsm-t3">2004<i aria-hidden="true"></i></button><button type="button" class="rsm-yr" role="tab" aria-selected="false" aria-controls="rsm-m4" id="rsm-t4">2007<i aria-hidden="true"></i></button><button type="button" class="rsm-yr" role="tab" aria-selected="false" aria-controls="rsm-m5" id="rsm-t5">2016<i aria-hidden="true"></i></button><button type="button" class="rsm-yr" role="tab" aria-selected="false" aria-controls="rsm-m6" id="rsm-t6">2025<i aria-hidden="true"></i></button><button type="button" class="rsm-yr" role="tab" aria-selected="false" aria-controls="rsm-m7" id="rsm-t7">Hoje<i aria-hidden="true"></i></button></div>
-      <div class="rsm-stage">
-      <article class="rsm-p on" role="tabpanel" id="rsm-m1" aria-labelledby="rsm-t1">
-        <div class="rsm-when"><b class="rsm-y">1989</b><span class="rsm-tag mono" aria-hidden="true"><b>01</b>Fundação</span></div>
-        <p><span class="rsm-s"><b>A Remo nasceu em 1989, de origem familiar e com capital 100% nacional.</b></span> <span class="rsm-s">Começamos industrializando e comercializando plásticos de engenharia, e nunca saímos da indústria brasileira.</span></p>
-        <figure class="rsm-ph" role="img" aria-label="Fundação da Remo, em 1989"><i style="background-image:url(assets/img/tl-1989.jpg)"></i></figure>
-      </article>
-      <article class="rsm-p" role="tabpanel" id="rsm-m2" aria-labelledby="rsm-t2" hidden>
-        <div class="rsm-when"><b class="rsm-y">2001</b><span class="rsm-tag mono" aria-hidden="true"><b>02</b>Parceria</span></div>
-        <p><span class="rsm-s"><b>Em 2001 começa a parceria tecnológica com a <a class="rsm-term" href="#lg-chem" data-img="assets/img/lg-capa.jpg" data-cap="Parceria tecnológica · desde 2001">LG Chem</a>.</b></span> <span class="rsm-s">Com ela, passamos a atender mercados mais complexos, com um portfólio de padrão global.</span></p>
-        <figure class="rsm-ph" role="img" aria-label="Início da parceria com a LG Chem"><i style="background-image:url(assets/img/tl-2001.jpg)"></i></figure>
-      </article>
-      <article class="rsm-p" role="tabpanel" id="rsm-m3" aria-labelledby="rsm-t3" hidden>
-        <div class="rsm-when"><b class="rsm-y">2004</b><span class="rsm-tag mono" aria-hidden="true"><b>03</b>Guarulhos</span></div>
-        <p><span class="rsm-s"><b>A operação ganha novas instalações industriais em Guarulhos/SP.</b></span> <span class="rsm-s">É a cidade onde a Remo está até hoje.</span></p>
-        <figure class="rsm-ph" role="img" aria-label="Instalações industriais em Guarulhos"><i style="background-image:url(assets/img/tl-2004.jpg)"></i></figure>
-      </article>
-      <article class="rsm-p" role="tabpanel" id="rsm-m4" aria-labelledby="rsm-t4" hidden>
-        <div class="rsm-when"><b class="rsm-y">2007</b><span class="rsm-tag mono" aria-hidden="true"><b>04</b>Rio de Janeiro</span></div>
-        <p><span class="rsm-s"><b>Passamos a contar também com instalações industriais no Rio de Janeiro.</b></span></p>
-        <figure class="rsm-ph" role="img" aria-label="Instalações industriais no Rio de Janeiro"><i style="background-image:url(assets/img/tl-2007.jpg)"></i></figure>
-      </article>
-      <article class="rsm-p" role="tabpanel" id="rsm-m5" aria-labelledby="rsm-t5" hidden>
-        <div class="rsm-when"><b class="rsm-y">2016</b><span class="rsm-tag mono" aria-hidden="true"><b>05</b>Distribuição</span></div>
-        <p><span class="rsm-s"><b>Entra em operação um novo centro de distribuição.</b></span></p>
-        <figure class="rsm-ph" role="img" aria-label="Novo centro de distribuição"><i style="background-image:url(assets/img/tl-2016.jpg)"></i></figure>
-      </article>
-      <article class="rsm-p" role="tabpanel" id="rsm-m6" aria-labelledby="rsm-t6" hidden>
-        <div class="rsm-when"><b class="rsm-y">2025</b><span class="rsm-tag mono" aria-hidden="true"><b>06</b>Qualidade</span></div>
-        <p><span class="rsm-s"><b>Quando o material está em todo lugar, um lote errado também chega a todo lugar.</b></span> <span class="rsm-s">Por isso a qualidade não é negociável: cada produção tem <a class="rsm-term" href="valores.html#qualidade" data-img="assets/img/vr-07.webp" data-cap="Amostra retida de cada lote">rastreabilidade e amostra retida</a>, e o erro não segue adiante.</span> <span class="rsm-s">Em 2025, nosso sistema de gestão é certificado na <a class="rsm-term" href="valores.html#qualidade" data-img="assets/img/vr-09.webp" data-cap="Certificado RINA · válido até 2028">ISO 9001:2015</a>.</span></p>
-        <figure class="rsm-ph" role="img" aria-label="Certificação ISO 9001:2015"><i style="background-image:url(assets/img/tl-iso.jpg)"></i></figure>
-      </article>
-      <article class="rsm-p" role="tabpanel" id="rsm-m7" aria-labelledby="rsm-t7" hidden>
-        <div class="rsm-when"><b class="rsm-y">Hoje</b><span class="rsm-tag mono" aria-hidden="true"><b>07</b>Em todo lugar</span></div>
-        <p><span class="rsm-s"><b>Você provavelmente tocou em algo nosso hoje.</b></span> <span class="rsm-s">O <a class="rsm-term" href="onde-atuamos.html" data-img="assets/img/seg-automotivo.jpg" data-cap="Automotivo">painel do carro</a>, a <a class="rsm-term" href="onde-atuamos.html" data-img="assets/img/pd-san-a1.webp" data-cap="Linha branca">prateleira da geladeira</a>, o <a class="rsm-term" href="onde-atuamos.html" data-img="assets/img/seg-eletro.jpg" data-cap="Eletroeletrônicos">interruptor da parede</a>, a <a class="rsm-term" href="onde-atuamos.html" data-img="assets/img/pd-pmma-a1.webp" data-cap="Lanternas automotivas">lanterna</a> que acende na sua frente no trânsito.</span> <span class="rsm-s">Desenvolvemos o material de cada cliente, com <a class="rsm-term" href="tecnologias.html" data-img="assets/img/sec-laboratorio.jpg" data-cap="Laboratório de cores">cor, aditivação e formulação</a> ajustadas ao projeto.</span> <span class="rsm-s">E fazemos isso com responsabilidade: licenças em dia e <a class="rsm-term" href="valores.html#meio-ambiente" data-img="assets/img/val-reciclagem.jpg" data-cap="Resíduos com destino certo">destino certo ao que sobra</a>.</span> <span class="rsm-s">Criar, transformar e evoluir: é assim que seguimos.</span></p>
-        <figure class="rsm-ph" role="img" aria-label="A Remo hoje"><i style="background-image:url(assets/img/tl-2026.jpg)"></i></figure>
-      </article>
+<!-- A REMO EM RESUMO (v6.06): esteira de cinco painéis, o texto por cima da foto. Presa à rolagem, anda para a DIREITA -->
+<section class="hx hx-a" id="a-remo" aria-labelledby="a-remo-t">
+  <div class="hx-pin">
+    <div class="wrap hx-head">
+      <div>
+        <div class="eyebrow">A Remo em resumo</div>
+        <h2 id="a-remo-t" data-lines><span class="line"><span>Uma indústria brasileira</span></span><span class="line"><span>que está <span class="hl">em todo lugar.</span></span></span></h2>
       </div>
-      <div class="rsm-ctl">
-        <button type="button" class="rsm-nav" id="rsm-prev-b" aria-label="Marco anterior"><span aria-hidden="true">←</span> Anterior</button>
-        <span class="rsm-count mono" id="rsm-count" aria-hidden="true">01 / 07</span>
-        <button type="button" class="rsm-nav" id="rsm-next-b" aria-label="Próximo marco">Próximo <span aria-hidden="true">→</span></button>
-      </div>
-      <div class="rsm-end">
-        <a href="produtos.html" class="btn">Conhecer os produtos <span class="arr">→</span></a>
-        <a href="contato.html" class="btn ghost">Falar com um especialista</a>
+      <div class="hx-meter" aria-hidden="true"><span class="hx-count mono">01 / 05</span><span class="hx-bar"><i></i></span></div>
+    </div>
+    <div class="hx-view">
+      <div class="hx-track" data-dir="right">
+        <article class="hx-card hx-rs">
+          <i class="hx-bg" style="background-image:url(assets/img/tl-1989.jpg)" aria-hidden="true"></i>
+          <div class="hx-in">
+            <span class="hx-tag mono" aria-hidden="true"><b>01</b>Origem</span>
+            <h3>A Remo nasceu em 1989, de origem familiar e com capital 100% nacional.</h3>
+            <p>Começamos industrializando plásticos de engenharia e nunca saímos da indústria brasileira: produzimos em Guarulhos há mais de 37 anos.</p>
+          </div>
+        </article>
+        <article class="hx-card hx-rs">
+          <i class="hx-bg" style="background-image:url(assets/img/seg-automotivo.jpg)" aria-hidden="true"></i>
+          <div class="hx-in">
+            <span class="hx-tag mono" aria-hidden="true"><b>02</b>Presença</span>
+            <h3>Você provavelmente tocou em algo nosso hoje.</h3>
+            <p>O <a class="hx-term" href="onde-atuamos.html" data-img="assets/img/seg-automotivo.jpg" data-cap="Automotivo">painel do carro</a>, a <a class="hx-term" href="onde-atuamos.html" data-img="assets/img/pd-san-a1.webp" data-cap="Linha branca">prateleira da geladeira</a>, o <a class="hx-term" href="onde-atuamos.html" data-img="assets/img/seg-eletro.jpg" data-cap="Eletroeletrônicos">interruptor da parede</a>. Nossos polímeros estão em todos os momentos da vida, quase sempre sem ninguém perceber.</p>
+          </div>
+        </article>
+        <article class="hx-card hx-rs">
+          <i class="hx-bg" style="background-image:url(assets/img/vr-09.webp)" aria-hidden="true"></i>
+          <div class="hx-in">
+            <span class="hx-tag mono" aria-hidden="true"><b>03</b>Qualidade</span>
+            <h3>É por isso que a qualidade não é negociável.</h3>
+            <p>Quando o material está em todo lugar, um lote errado também chega a todo lugar. Cada produção tem <a class="hx-term" href="valores.html#qualidade" data-img="assets/img/vr-07.webp" data-cap="Amostra retida de cada lote">rastreabilidade e amostra retida</a>, e o sistema de gestão é certificado na <a class="hx-term" href="valores.html#qualidade" data-img="assets/img/vr-09.webp" data-cap="Certificado RINA · válido até 2028">ISO 9001:2015</a>.</p>
+          </div>
+        </article>
+        <article class="hx-card hx-rs">
+          <i class="hx-bg" style="background-image:url(assets/img/sec-laboratorio-2k.webp)" aria-hidden="true"></i>
+          <div class="hx-in">
+            <span class="hx-tag mono" aria-hidden="true"><b>04</b>Sob medida</span>
+            <h3>Desenvolvemos o material de cada cliente.</h3>
+            <p><a class="hx-term" href="tecnologias.html" data-img="assets/img/sec-laboratorio.jpg" data-cap="Laboratório de cores">Cor, aditivação e formulação</a> são ajustadas ao projeto, com atendimento direto da equipe técnica. Desde 2001, somos parceiros tecnológicos da <a class="hx-term" href="#lg-chem" data-img="assets/img/lg-capa.jpg" data-cap="Parceria tecnológica · desde 2001">LG Chem</a>.</p>
+          </div>
+        </article>
+        <article class="hx-card hx-rs">
+          <i class="hx-bg" style="background-image:url(assets/img/val-parceria-2k.webp)" aria-hidden="true"></i>
+          <div class="hx-in">
+            <span class="hx-tag mono" aria-hidden="true"><b>05</b>Responsabilidade</span>
+            <h3>E fazemos isso com responsabilidade.</h3>
+            <p>Somos íntegros com todos, operamos com as licenças em dia e damos <a class="hx-term" href="valores.html#meio-ambiente" data-img="assets/img/val-reciclagem.jpg" data-cap="Resíduos com destino certo">destino certo ao que sobra</a>. Criar, transformar e evoluir: é assim que seguimos.</p>
+          </div>
+        </article>
       </div>
     </div>
   </div>
-  <div class="rsm-prev" id="rsm-prev" aria-hidden="true"><i></i><span class="mono"></span></div>
+  <div class="hx-prev" id="hx-prev" aria-hidden="true"><i></i><span class="mono"></span></div>
+</section>
+
+<!-- LINHA DO TEMPO (v6.06): esteira de sete marcos. Presa à rolagem, anda para a ESQUERDA (sentido oposto ao do resumo) -->
+<section class="hx hx-b" id="historia" aria-labelledby="historia-t">
+  <div class="hx-pin">
+    <div class="wrap hx-head">
+      <div>
+        <div class="eyebrow">Linha do tempo</div>
+        <h2 id="historia-t" data-lines><span class="line"><span>De origem familiar</span></span><span class="line"><span>a <span class="hl">referência do setor.</span></span></span></h2>
+      </div>
+      <div class="hx-meter" aria-hidden="true"><span class="hx-count mono">01 / 07</span><span class="hx-bar"><i></i></span></div>
+    </div>
+    <div class="hx-view">
+      <div class="hx-track" data-dir="left">
+        <article class="hx-card hx-tl">
+          <figure class="hx-ph" role="img" aria-label="Fundação, 1989"><i style="background-image:url(assets/img/tl-1989.jpg)"></i></figure>
+          <span class="hx-tag mono" aria-hidden="true"><b>01</b>Fundação</span>
+          <b class="hx-y">1989</b>
+          <p>De origem familiar e capital 100% nacional, a Remo começa industrializando e comercializando plásticos de engenharia.</p>
+        </article>
+        <article class="hx-card hx-tl">
+          <figure class="hx-ph" role="img" aria-label="Parceria, 2001"><i style="background-image:url(assets/img/tl-2001.jpg)"></i></figure>
+          <span class="hx-tag mono" aria-hidden="true"><b>02</b>Parceria</span>
+          <b class="hx-y">2001</b>
+          <p>Começa a parceria com a LG Chem, fundada em 1947 na Coreia. A empresa passa a atender mercados mais complexos.</p>
+        </article>
+        <article class="hx-card hx-tl">
+          <figure class="hx-ph" role="img" aria-label="Guarulhos, 2004"><i style="background-image:url(assets/img/tl-2004.jpg)"></i></figure>
+          <span class="hx-tag mono" aria-hidden="true"><b>03</b>Guarulhos</span>
+          <b class="hx-y">2004</b>
+          <p>A operação ganha novas instalações industriais em Guarulhos/SP, cidade onde a Remo está até hoje.</p>
+        </article>
+        <article class="hx-card hx-tl">
+          <figure class="hx-ph" role="img" aria-label="Rio de Janeiro, 2007"><i style="background-image:url(assets/img/tl-2007.jpg)"></i></figure>
+          <span class="hx-tag mono" aria-hidden="true"><b>04</b>Rio de Janeiro</span>
+          <b class="hx-y">2007</b>
+          <p>A Remo passa a contar também com instalações industriais no Rio de Janeiro.</p>
+        </article>
+        <article class="hx-card hx-tl">
+          <figure class="hx-ph" role="img" aria-label="Distribuição, 2016"><i style="background-image:url(assets/img/tl-2016.jpg)"></i></figure>
+          <span class="hx-tag mono" aria-hidden="true"><b>05</b>Distribuição</span>
+          <b class="hx-y">2016</b>
+          <p>Entra em operação um novo centro de distribuição.</p>
+        </article>
+        <article class="hx-card hx-tl">
+          <figure class="hx-ph" role="img" aria-label="Qualidade, 2025"><i style="background-image:url(assets/img/tl-iso.jpg)"></i></figure>
+          <span class="hx-tag mono" aria-hidden="true"><b>06</b>Qualidade</span>
+          <b class="hx-y">2025</b>
+          <p>O sistema de gestão da qualidade é certificado na ISO 9001:2015 pela RINA, com validade até 2028.</p>
+        </article>
+        <article class="hx-card hx-tl">
+          <figure class="hx-ph" role="img" aria-label="Hoje, 2026"><i style="background-image:url(assets/img/tl-2026.jpg)"></i></figure>
+          <span class="hx-tag mono" aria-hidden="true"><b>07</b>Hoje</span>
+          <b class="hx-y">2026</b>
+          <p>Linhas de resinas de engenharia, laboratório de cores e ensaios de qualidade para desenvolver o material de cada aplicação.</p>
+        </article>
+      </div>
+    </div>
+  </div>
 </section>
 
 <!-- PARCERIA LG CHEM: identidade da LG (branco, vermelho, fonte própria da seção) -->
@@ -146,7 +200,7 @@
     <div class="lgc-top" data-reveal>
       <img class="lgc-logo" src="assets/img/lg-logo.png" alt="LG Chem" width="180" height="39">
       <span class="lgc-x" aria-hidden="true">×</span>
-      <span class="lgc-remo" role="img" aria-label="Remo Polímeros"><img src="assets/logo/remo-simbolo.svg?v=6.05" alt="" width="36" height="32"><span class="wm" aria-hidden="true"></span></span>
+      <span class="lgc-remo" role="img" aria-label="Remo Polímeros"><img src="assets/logo/remo-simbolo.svg?v=6.06" alt="" width="36" height="32"><span class="wm" aria-hidden="true"></span></span>
     </div>
     <div class="lgc-head">
       <h2 data-reveal>Tecnologia <em>LG Chem</em>, aplicada no Brasil pela Remo.</h2>
@@ -303,7 +357,7 @@
 <footer class="footer" data-mol="ink">
   <div class="wrap">
     <div class="f-top">
-      <a href="index.html" class="f-logo" aria-label="Remo Polímeros, início"><img src="assets/logo/remo-simbolo.svg?v=6.05" alt="" class="f-mark"><span class="wm" aria-hidden="true"></span></a>
+      <a href="index.html" class="f-logo" aria-label="Remo Polímeros, início"><img src="assets/logo/remo-simbolo.svg?v=6.06" alt="" class="f-mark"><span class="wm" aria-hidden="true"></span></a>
       <p class="f-tag">Polímeros de engenharia,<br>feitos sob medida.</p>
       <a href="contato.html" class="btn f-cta">Fale com um especialista <span class="arr">→</span></a>
     </div>
@@ -332,7 +386,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
-<script src="assets/data.js?v=6.05"></script>
-<script src="assets/wireframe.js?v=6.05"></script>
+<script src="assets/data.js?v=6.06"></script>
+<script src="assets/wireframe.js?v=6.06"></script>
 </body>
 </html>

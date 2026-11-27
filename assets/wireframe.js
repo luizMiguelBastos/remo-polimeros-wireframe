@@ -1628,6 +1628,63 @@
   const tbGrid = $("#tb-grid");
   if (tbGrid && !reduced) new IntersectionObserver(([en]) => tbGrid.classList.toggle("live", en.isIntersecting), { threshold: .08 }).observe(tbGrid);
 
+  // ---------- História (v6.06): duas esteiras presas à rolagem em sentidos opostos ----------
+  // "A Remo em resumo" anda para a direita (os painéis entram pela esquerda); a linha do tempo anda para a esquerda.
+  // Só no desktop e com movimento; no celular cada esteira rola de lado com o dedo.
+  const hxAll = $$(".hx");
+  if (hxAll.length && motion) {
+    const hxMM = gsap.matchMedia();
+    hxMM.add("(min-width: 901px)", () => {
+      const hdrEl = $(".site-header"), pinTop = () => (hdrEl ? hdrEl.offsetHeight : 64), undoHx = [];
+      hxAll.forEach(sec => {
+        const pin = $(".hx-pin", sec), view = $(".hx-view", sec), track = $(".hx-track", sec), cards = $$(".hx-card", track);
+        const right = track.dataset.dir === "right", bar = $(".hx-bar i", sec), count = $(".hx-count", sec);
+        sec.classList.add("hx-live");
+        view.scrollLeft = 0;
+        const dist = () => Math.max(0, track.scrollWidth - view.clientWidth);
+        // o painel em foco é o mais próximo do centro da tela
+        const focus = () => {
+          const mid = innerWidth * (right ? .5 : .3); // na linha do tempo o foco fica no terço esquerdo, onde o marco "chega"
+          let best = 0, bd = Infinity;
+          cards.forEach((c, i) => { const r = c.getBoundingClientRect(), d = Math.abs(r.left + r.width / 2 - mid); if (d < bd) { bd = d; best = i; } });
+          cards.forEach((c, i) => c.classList.toggle("on", i === best));
+          if (count) count.textContent = String(best + 1).padStart(2, "0") + " / " + String(cards.length).padStart(2, "0");
+        };
+        const tw = gsap.fromTo(track, { x: () => (right ? -dist() : 0) }, {
+          x: () => (right ? 0 : -dist()), ease: "none",
+          // o foco e a barra seguem a posição real do trilho (a rolagem tem suavização, então o trilho chega depois)
+          onUpdate() { if (bar) bar.style.setProperty("--hx-k", this.progress().toFixed(3)); focus(); },
+          scrollTrigger: {
+            trigger: pin, start: () => "top " + pinTop(), end: () => "+=" + dist() * (right ? .7 : 1), pin: true, scrub: 1, invalidateOnRefresh: true,
+            onRefresh: focus
+          }
+        });
+        focus();
+        undoHx.push(() => { tw.scrollTrigger && tw.scrollTrigger.kill(); tw.kill(); gsap.set(track, { clearProps: "transform" }); sec.classList.remove("hx-live"); cards.forEach(c => c.classList.remove("on")); });
+      });
+      // Estas esteiras são criadas depois das outras seções presas (a esteira "Continue explorando" vem abaixo na página):
+      // reordena pela posição na página e recalcula, senão a seção de baixo prende no lugar errado e fica por cima
+      ScrollTrigger.sort(); ScrollTrigger.refresh();
+      return () => undoHx.forEach(f => f());
+    });
+  }
+  // Prévia dos termos do resumo: foto e legenda seguindo o cursor (só com mouse)
+  const hxPrev = $("#hx-prev");
+  if (hxPrev && finePointer) {
+    const pic = $("i", hxPrev), cap = $("span", hxPrev);
+    const move = e => {
+      const x = Math.min(e.clientX + 22, innerWidth - 262), y = e.clientY + 26 + 200 > innerHeight ? e.clientY - 210 : e.clientY + 26;
+      hxPrev.style.setProperty("--px", x + "px"); hxPrev.style.setProperty("--py", y + "px");
+    };
+    $$(".hx-term").forEach(a => {
+      new Image().src = a.dataset.img;
+      a.addEventListener("pointerenter", e => { pic.style.backgroundImage = `url(${a.dataset.img})`; cap.textContent = a.dataset.cap; move(e); hxPrev.classList.add("show"); });
+      a.addEventListener("pointermove", move);
+      a.addEventListener("pointerleave", () => hxPrev.classList.remove("show"));
+    });
+    addEventListener("scroll", () => hxPrev.classList.remove("show"), { passive: true });
+  }
+
   // ---------- História, "A Remo em resumo" (v6.03): frases que acendem com a rolagem, molécula na margem e prévia dos termos ----------
   const rsm = $("#rsm");
   if (rsm) {
@@ -1775,7 +1832,7 @@
   if (pp) {
     const id = new URLSearchParams(location.search).get("linha") || "abs";
     const m = M.find(x => x.id === id) || M[0];
-    document.title = `${m.name} · Remo Polímeros · Wireframe v6.05`;
+    document.title = `${m.name} · Remo Polímeros · Wireframe v6.06`;
     // Nome sempre em uma linha: a fonte diminui até caber e a altura do título não muda entre as linhas
     const nameEl = $(".p-hero .big");
     const fitName = () => {
@@ -1896,7 +1953,7 @@
   // Usa as propriedades CSS `translate` e `opacity` por classe, que não brigam com o `transform` do GSAP; quem já é
   // animado pelo GSAP (estilo em linha), está em bloco travado ou dentro de um elemento já revelado fica de fora.
   if (motion && window.IntersectionObserver) {
-    const SKIP = "[data-reveal],[data-lines],.mat-body,.manifesto,#mf2,.hscroll,.rail,.vr-card,.vr-sw,.env3-card,.env3-bg,.day2,.rs-grid,.rsm-body,.lgc-mosaic,.lgc-bridge,.hub-grid,.seg-grid,.env-grid,.seal,.site-header,canvas,.rv";
+    const SKIP = "[data-reveal],[data-lines],.mat-body,.manifesto,#mf2,.hscroll,.rail,.vr-card,.vr-sw,.env3-card,.env3-bg,.day2,.rs-grid,.rsm-body,.hx-track,.lgc-mosaic,.lgc-bridge,.hub-grid,.seg-grid,.env-grid,.seal,.site-header,canvas,.rv";
     const io = new IntersectionObserver(es => es.forEach(e => {
       if (!e.isIntersecting) return;
       io.unobserve(e.target);
