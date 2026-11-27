@@ -3214,3 +3214,7 @@ ol.fm-ctl { list-style: none; margin: 0; }
 .step .ph.st-img { border: 0; border-radius: 6px; background: var(--line-l) center / cover no-repeat; filter: grayscale(.5); transition: filter .7s var(--ease); }
 .step.active .ph.st-img, .step:hover .ph.st-img, .no-motion .step .ph.st-img { filter: none; }
 @media (max-width: 900px) { .step .ph.st-img { filter: none; min-height: 190px; } }
+
+/* ---------- v5.92: Tecnologias. Desenho do quinto card centralizado; foto de produção enquadrada no leitor e na etiqueta ---------- */
+.step .ph.st-art svg { margin: 0 auto; }
+.step-cta .st-art .y { stroke-width: 4; }
