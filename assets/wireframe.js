@@ -1628,6 +1628,44 @@
   const tbGrid = $("#tb-grid");
   if (tbGrid && !reduced) new IntersectionObserver(([en]) => tbGrid.classList.toggle("live", en.isIntersecting), { threshold: .08 }).observe(tbGrid);
 
+  // ---------- História, "A Remo em resumo" (v6.03): frases que acendem com a rolagem, molécula na margem e prévia dos termos ----------
+  const rsm = $("#rsm");
+  if (rsm) {
+    const sents = $$(".rsm-s", rsm), paras = $$(".rsm-p", rsm), rail = $(".rsm-rail", rsm);
+    if (reduced) { sents.forEach(s => s.classList.add("on")); paras.forEach(p => p.classList.add("on")); rail.style.setProperty("--rsm-k", 1); }
+    else {
+      let raf = 0;
+      const read = () => {
+        raf = 0;
+        const line = innerHeight * .68; // a "linha de leitura": o que passou dela está lido
+        sents.forEach(s => s.classList.toggle("on", s.getBoundingClientRect().top < line));
+        paras.forEach(p => p.classList.toggle("on", p.getBoundingClientRect().top < line));
+        const r = rail.getBoundingClientRect();
+        rail.style.setProperty("--rsm-k", Math.max(0, Math.min(1, (line - r.top) / r.height)).toFixed(3));
+      };
+      const ask = () => { if (!raf) raf = requestAnimationFrame(read); };
+      addEventListener("scroll", ask, { passive: true }); addEventListener("resize", ask);
+      if (lenis) lenis.on("scroll", ask);
+      read();
+    }
+    // Prévia: foto e legenda do termo, seguindo o cursor (só com mouse)
+    const prev = $("#rsm-prev");
+    if (prev && finePointer) {
+      const pic = $("i", prev), cap = $("span", prev);
+      const move = e => {
+        const x = Math.min(e.clientX + 22, innerWidth - 262), y = e.clientY + 26 + 200 > innerHeight ? e.clientY - 210 : e.clientY + 26;
+        prev.style.setProperty("--px", x + "px"); prev.style.setProperty("--py", y + "px");
+      };
+      $$(".rsm-term", rsm).forEach(a => {
+        new Image().src = a.dataset.img;
+        a.addEventListener("pointerenter", e => { pic.style.backgroundImage = `url(${a.dataset.img})`; cap.textContent = a.dataset.cap; move(e); prev.classList.add("show"); });
+        a.addEventListener("pointermove", move);
+        a.addEventListener("pointerleave", () => prev.classList.remove("show"));
+      });
+      addEventListener("scroll", () => prev.classList.remove("show"), { passive: true });
+    }
+  }
+
   const rsGrid = $("#rs-grid");
   if (rsGrid) {
     const SY = [["In", "Integridade"], ["Ib", "Indústria brasileira"], ["Ét", "Ética"], ["Co", "Compromisso"], ["Ag", "Agilidade"], ["Ef", "Eficiência"], ["Cf", "Confiança"], ["Fl", "Flexibilidade"], ["Qu", "Qualidade"], ["Pe", "Persistência"]];
@@ -1689,7 +1727,7 @@
   if (pp) {
     const id = new URLSearchParams(location.search).get("linha") || "abs";
     const m = M.find(x => x.id === id) || M[0];
-    document.title = `${m.name} · Remo Polímeros · Wireframe v6.02`;
+    document.title = `${m.name} · Remo Polímeros · Wireframe v6.03`;
     // Nome sempre em uma linha: a fonte diminui até caber e a altura do título não muda entre as linhas
     const nameEl = $(".p-hero .big");
     const fitName = () => {
