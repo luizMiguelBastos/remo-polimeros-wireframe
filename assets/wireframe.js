@@ -1683,7 +1683,7 @@
   if (pp) {
     const id = new URLSearchParams(location.search).get("linha") || "abs";
     const m = M.find(x => x.id === id) || M[0];
-    document.title = `${m.name} · Remo Polímeros · Wireframe v5.96`;
+    document.title = `${m.name} · Remo Polímeros · Wireframe v5.97`;
     // Nome sempre em uma linha: a fonte diminui até caber e a altura do título não muda entre as linhas
     const nameEl = $(".p-hero .big");
     const fitName = () => {
@@ -1726,6 +1726,22 @@
     $("#p-prev b").textContent = prev.name;
     $("#p-next").href = `produto.html?linha=${next.id}`;
     $("#p-next b").textContent = next.name;
+    // v5.97: fotos da linha (Flow). Topo: grânulos e uma peça (pd-<id>); "Onde é usado": duas aplicações (pd-<id>-a1 e -a2)
+    const PD_ALT = {
+      "abs": ["Interior de automóvel", "Compartimento de geladeira"],
+      "abs-pc": ["Peças de interior automotivo", "Celulares e eletroeletrônicos"],
+      "asa": ["Retrovisor automotivo", "Telhas e perfis de janela"],
+      "pbt": ["Conectores", "Moldura de farol"],
+      "pc": ["Caixa de energia", "Registro com tampa transparente"],
+      "pc-compostos": ["Saída de ar-condicionado de automóvel", "Eletroeletrônicos"],
+      "pmma": ["Lanterna automotiva", "Janela de inspeção"],
+      "pom": ["Engrenagens", "Peças de máquina de lavar"],
+      "san": ["Prateleiras de geladeira", "Potes e embalagens"]
+    };
+    const setImg = (el, src, alt) => { el.textContent = ""; el.classList.add("has-img"); el.setAttribute("role", "img"); el.setAttribute("aria-label", alt); el.style.backgroundImage = `url(${src})`; };
+    const pMedia = $(".p-media");
+    if (pMedia) setImg(pMedia, `assets/img/pd-${m.id}.webp`, `Grânulos e peça de ${m.name}`);
+    $$(".pa-photos .ph").forEach((ph, i) => setImg(ph, `assets/img/pd-${m.id}-a${i + 1}.webp`, (PD_ALT[m.id] || [])[i] || m.name));
     if (motion) {
       gsap.from("#grades .grade", { y: 20, opacity: 0, duration: 0.7, ease: "expo.out", stagger: 0.06, scrollTrigger: { trigger: "#grades", start: "top 85%" } });
       gsap.from(".p-info > *", { y: 30, opacity: 0, duration: 1, ease: "expo.out", stagger: 0.08, delay: 0.2 });
