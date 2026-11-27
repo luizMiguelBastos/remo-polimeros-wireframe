@@ -3203,3 +3203,14 @@ ol.fm-ctl { list-style: none; margin: 0; }
 .sm-sec .sm-fig { background-color: rgba(244, 245, 247, .04); }
 .sm-sec .sm-head .lead { color: rgba(244, 245, 247, .88); }
 @media (max-width: 700px) { .icr-top { flex-direction: column; align-items: flex-start; } .icr-nav { display: none; } .icr-track { margin: 0 -16px; padding: 4px 16px 6px; -webkit-mask-image: none; mask-image: none; } .icr-track .ic { width: 236px; } }
+
+/* ---------- v5.91: Tecnologias. Na vitrine, o separador, o aviso e o botão sobem para perto das aplicações ---------- */
+.fxs-info { grid-template-rows: auto auto; align-content: start; gap: 10px; }
+.fxs-foot { padding-top: 16px; gap: 12px; }
+/* fotos (ambientes e gestos, sem rostos) no lugar dos desenhos: cards de sob medida e etapas de Como trabalhamos */
+.sm-fig.sm-ph { height: clamp(150px, 14vw, 220px); padding: 0; background: var(--night) center / cover no-repeat; transition: scale 1.2s var(--ease); }
+.sm-card:hover .sm-ph { scale: 1.04; }
+.sm-sec .sm-card { background: rgba(15, 22, 38, .82); }
+.step .ph.st-img { border: 0; border-radius: 6px; background: var(--line-l) center / cover no-repeat; filter: grayscale(.5); transition: filter .7s var(--ease); }
+.step.active .ph.st-img, .step:hover .ph.st-img, .no-motion .step .ph.st-img { filter: none; }
+@media (max-width: 900px) { .step .ph.st-img { filter: none; min-height: 190px; } }
