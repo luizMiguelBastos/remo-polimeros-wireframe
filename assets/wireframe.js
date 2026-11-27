@@ -1632,7 +1632,55 @@
   const rsm = $("#rsm");
   if (rsm) {
     const sents = $$(".rsm-s", rsm), paras = $$(".rsm-p", rsm), rail = $(".rsm-rail", rsm);
-    if (reduced) { sents.forEach(s => s.classList.add("on")); paras.forEach(p => p.classList.add("on")); rail.style.setProperty("--rsm-k", 1); }
+    // v6.05: palco com anos. A barra de anos troca o marco; sem interação, avança sozinho a cada 7 s
+    if (rsm.classList.contains("rsm-tabs")) {
+      sents.forEach(s => s.classList.add("on"));
+      const tabs = $$(".rsm-yr", rsm), count = $("#rsm-count"), DUR = 7;
+      let cur = 0, seen = false, hold = false, tw = null;
+      const bar = n => $("i", tabs[n]);
+      const run = () => {
+        if (tw) tw.kill();
+        tabs.forEach((_, n) => { if (hasGsap) gsap.set(bar(n), { scaleX: 0 }); });
+        if (!motion || !hasGsap) return;
+        if (!seen || hold) { gsap.set(bar(cur), { scaleX: 1 }); return; }
+        tw = gsap.to(bar(cur), { scaleX: 1, duration: DUR, ease: "none", onComplete: () => go((cur + 1) % paras.length) });
+      };
+      const go = (n, focus) => {
+        cur = n;
+        paras.forEach((p, k) => { p.classList.toggle("on", k === n); p.hidden = k !== n; });
+        tabs.forEach((b, k) => { b.classList.toggle("on", k === n); b.classList.toggle("done", k < n); b.setAttribute("aria-selected", String(k === n)); b.tabIndex = k === n ? 0 : -1; });
+        if (count) count.textContent = String(n + 1).padStart(2, "0") + " / " + String(paras.length).padStart(2, "0");
+        if (motion && hasGsap) {
+          const p = paras[n];
+          gsap.fromTo($(".rsm-ph i", p), { scale: 1.12 }, { scale: 1, duration: 1.4, ease: "expo.out" });
+          gsap.fromTo($(".rsm-ph", p), { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 1, ease: "expo.inOut" });
+          gsap.fromTo([$(".rsm-when", p), $("p", p)], { y: 22, opacity: 0 }, { y: 0, opacity: 1, duration: .8, ease: "expo.out", stagger: .08, delay: .15 });
+        }
+        // no celular a barra de anos rola de lado: mantém o ano ativo à vista
+        const tb = tabs[n], box = tb.parentElement;
+        if (box.scrollWidth > box.clientWidth) box.scrollTo({ left: tb.offsetLeft - (box.clientWidth - tb.offsetWidth) / 2, behavior: motion ? "smooth" : "auto" });
+        if (focus) tb.focus({ preventScroll: true });
+        run();
+      };
+      tabs.forEach((b, n) => {
+        b.addEventListener("click", () => { hold = true; go(n); });
+        b.addEventListener("keydown", e => {
+          if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+          e.preventDefault(); hold = true; go((cur + (e.key === "ArrowRight" ? 1 : paras.length - 1)) % paras.length, true);
+        });
+      });
+      const prevB = $("#rsm-prev-b"), nextB = $("#rsm-next-b");
+      if (prevB) prevB.addEventListener("click", () => { hold = true; go((cur + paras.length - 1) % paras.length); });
+      if (nextB) nextB.addEventListener("click", () => { hold = true; go((cur + 1) % paras.length); });
+      // Pausa com o mouse em cima; volta a andar quando o mouse sai (a menos que o visitante tenha escolhido um ano)
+      let picked = false;
+      rsm.addEventListener("click", e => { if (e.target.closest(".rsm-yr, .rsm-nav")) picked = true; });
+      rsm.addEventListener("pointerenter", () => { hold = true; run(); });
+      rsm.addEventListener("pointerleave", () => { hold = picked; run(); });
+      new IntersectionObserver(([en]) => { seen = en.isIntersecting; run(); }, { threshold: .35 }).observe(rsm);
+      go(0);
+    }
+    else if (reduced) { sents.forEach(s => s.classList.add("on")); paras.forEach(p => p.classList.add("on")); rail.style.setProperty("--rsm-k", 1); }
     else {
       let raf = 0;
       const read = () => {
@@ -1727,7 +1775,7 @@
   if (pp) {
     const id = new URLSearchParams(location.search).get("linha") || "abs";
     const m = M.find(x => x.id === id) || M[0];
-    document.title = `${m.name} · Remo Polímeros · Wireframe v6.04`;
+    document.title = `${m.name} · Remo Polímeros · Wireframe v6.05`;
     // Nome sempre em uma linha: a fonte diminui até caber e a altura do título não muda entre as linhas
     const nameEl = $(".p-hero .big");
     const fitName = () => {

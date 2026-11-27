@@ -3434,3 +3434,55 @@ ol.fm-ctl { list-style: none; margin: 0; }
   .rsm-ph { aspect-ratio: 16 / 10; }
 }
 @media (prefers-reduced-motion: reduce) { .rsm-dark .rsm-s { color: rgba(244, 245, 247, .78); } .rsm-dark .rsm-s b, .rsm-dark .rsm-term, .rsm-y { color: var(--white); } .rsm-ph i { filter: none; scale: 1; } }
+
+/* ---------- v6.05: História. "A Remo em resumo" como palco com anos (sem leitura em rolagem vertical) ---------- */
+.rsm-dark .rsm-h { margin-bottom: clamp(32px, 4vw, 56px); }
+.rsm-dark .rsm-tabs { display: block; padding-left: 0; }
+/* Barra de anos: um fio com os anos em cima; o ano ativo enche em amarelo no tempo do avanço automático */
+.rsm-years { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 0; margin-bottom: clamp(28px, 3.4vw, 48px); border-bottom: 1px solid rgba(244, 245, 247, .16); }
+.rsm-yr { position: relative; padding: 0 0 16px; border: 0; background: none; text-align: left; cursor: pointer; font: 600 clamp(15px, 1.5vw, 22px)/1 var(--f-sans); font-stretch: 125%; letter-spacing: -.02em; color: rgba(244, 245, 247, .34); transition: color .4s var(--ease); }
+.rsm-yr::before { content: ""; position: absolute; left: 0; bottom: -4px; width: 7px; height: 7px; border-radius: 50%; background: rgba(244, 245, 247, .3); box-shadow: 0 0 0 4px var(--night); transition: background .4s var(--ease), box-shadow .4s var(--ease); }
+.rsm-yr i { position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; background: var(--yellow); transform: scaleX(0); transform-origin: left; }
+.rsm-yr.done i { transform: scaleX(1) !important; opacity: .45; }
+.rsm-yr:hover, .rsm-yr.done { color: rgba(244, 245, 247, .7); }
+.rsm-yr.on { color: var(--white); }
+.rsm-yr.on::before, .rsm-yr.done::before { background: var(--yellow); }
+.rsm-yr.on::before { box-shadow: 0 0 0 4px var(--night), 0 0 14px 3px rgba(255, 209, 0, .5); }
+.rsm-yr:focus-visible { outline: 2px solid var(--yellow); outline-offset: 6px; border-radius: 2px; }
+/* Palco: os marcos ocupam a mesma célula; só o ativo aparece. Foto grande à esquerda, ano e texto à direita */
+.rsm-stage { display: grid; }
+.rsm-dark .rsm-tabs .rsm-p { grid-area: 1 / 1; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); grid-template-areas: "ph when" "ph txt"; grid-template-rows: auto 1fr; gap: 18px clamp(32px, 4.4vw, 72px); align-items: start; }
+.rsm-dark .rsm-tabs .rsm-p[hidden] { display: none; }
+.rsm-dark .rsm-tabs .rsm-p::before { display: none; }
+.rsm-tabs .rsm-ph { grid-area: ph; aspect-ratio: 16 / 10; border-radius: 14px; }
+.rsm-tabs .rsm-ph i { filter: none; scale: 1; }
+.rsm-tabs .rsm-ph::after { opacity: 1; right: 16px; top: 16px; width: 14px; height: 14px; }
+.rsm-tabs .rsm-when { grid-area: when; grid-template-columns: 1fr; gap: 14px; padding-top: 6px; }
+.rsm-tabs .rsm-tag { order: -1; color: var(--yellow) !important; }
+.rsm-tabs .rsm-y { font-size: clamp(56px, 6.4vw, 108px); color: var(--white); }
+.rsm-dark .rsm-tabs .rsm-p p { grid-area: txt; max-width: 32em; padding-top: 0; font-size: clamp(17px, 1.35vw, 22px); line-height: 1.55; }
+/* Controles */
+.rsm-ctl { display: flex; align-items: center; justify-content: flex-end; gap: 18px; margin-top: clamp(24px, 3vw, 40px); }
+.rsm-nav { display: inline-flex; align-items: center; gap: 10px; padding: 11px 18px; border: 1px solid rgba(244, 245, 247, .2); border-radius: 8px; background: rgba(244, 245, 247, .04); color: rgba(244, 245, 247, .82); font: 600 13px/1 var(--f-sans); cursor: pointer; transition: border-color .4s var(--ease), background .4s var(--ease), color .3s; }
+.rsm-nav:hover { border-color: rgba(255, 209, 0, .7); background: rgba(255, 209, 0, .07); color: var(--white); }
+.rsm-nav:focus-visible { outline: 2px solid var(--yellow); outline-offset: 3px; }
+.rsm-count { font-size: 11px; letter-spacing: .12em; color: var(--steel); min-width: 62px; text-align: center; }
+.rsm-dark .rsm-tabs .rsm-end { padding-left: 0; margin-top: clamp(32px, 4vw, 56px); }
+@media (max-width: 900px) {
+  .rsm-years { display: flex; gap: 26px; overflow-x: auto; scrollbar-width: none; margin-left: calc(-1 * var(--gutter, 24px)); margin-right: calc(-1 * var(--gutter, 24px)); padding: 0 var(--gutter, 24px); }
+  .rsm-years::-webkit-scrollbar { display: none; }
+  .rsm-yr { flex: none; font-size: 17px; padding-bottom: 14px; }
+  .rsm-dark .rsm-tabs .rsm-p { grid-template-columns: minmax(0, 1fr); grid-template-areas: "ph" "when" "txt"; grid-template-rows: auto; gap: 16px; }
+  .rsm-tabs .rsm-y { font-size: clamp(48px, 15vw, 64px); }
+  .rsm-ctl { justify-content: space-between; }
+}
+/* Palco em uma tela: menos respiro na seção e os botões finais na mesma linha dos controles */
+.rsm.rsm-dark { padding-top: clamp(64px, 6.5vw, 100px); padding-bottom: clamp(64px, 6.5vw, 100px); }
+@media (min-width: 901px) {
+  .rsm-dark .rsm-tabs .rsm-end { margin-top: -42px; width: fit-content; }
+  .rsm-tabs .rsm-ctl { min-height: 42px; }
+}
+/* No celular a barra de anos rola de lado: o fio vira fundo para os pontos não serem cortados pela rolagem */
+@media (max-width: 900px) {
+  .rsm-years { border-bottom: 0; padding-bottom: 5px; background: linear-gradient(rgba(244, 245, 247, .16), rgba(244, 245, 247, .16)) 0 calc(100% - 4px) / 100% 1px no-repeat; }
+}
