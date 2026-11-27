@@ -1180,7 +1180,7 @@
           </div>
           <div>
             <div class="mono" style="color:var(--slate);margin-bottom:8px">GRADES EM DESTAQUE</div>
-            <div class="grade-list">${m.grades.slice(0, 5).map(g => `<div class="grade"><div><b>${g[0]}</b><small>${g[1]}</small></div><a href="#">Ficha PDF ↓</a></div>`).join("")}</div>
+            <div class="grade-list">${m.grades.slice(0, 5).map(g => `<div class="grade"><div><b>${g[0]}</b><small>${g[1]}</small></div><a href="${(window.REMO_TDS || "") + g[2]}" target="_blank" rel="noopener">Ficha PDF ↓</a></div>`).join("")}</div>${m.grades.length > 5 ? `<a class="grade-more mono" href="produto.html?linha=${m.id}#grades-t">+ ${m.grades.length - 5} grades na página da linha →</a>` : ""}
           </div>
         </div></div>
       </li>`).join("");
@@ -1693,7 +1693,7 @@
   if (pp) {
     const id = new URLSearchParams(location.search).get("linha") || "abs";
     const m = M.find(x => x.id === id) || M[0];
-    document.title = `${m.name} · Remo Polímeros · Wireframe v5.92`;
+    document.title = `${m.name} · Remo Polímeros · Wireframe v5.93`;
     // Nome sempre em uma linha: a fonte diminui até caber e a altura do título não muda entre as linhas
     const nameEl = $(".p-hero .big");
     const fitName = () => {
@@ -1729,7 +1729,7 @@
       else el.textContent = m[k];
     });
     $("#grades").innerHTML = m.grades.map(g =>
-      `<div class="grade"><div><b>${g[0]}</b><small>${g[1]}</small></div><div style="display:flex;gap:16px"><a href="#">Ficha técnica PDF ↓</a><a href="contato.html?tipo=amostra">Pedir amostra</a></div></div>`).join("");
+      `<div class="grade"><div><b>${g[0]}</b><small>${g[1]}</small></div><div style="display:flex;gap:16px"><a href="${(window.REMO_TDS || "") + g[2]}" target="_blank" rel="noopener">Ficha técnica PDF ↓</a><a href="contato.html?tipo=amostra">Pedir amostra</a></div></div>`).join("");
     // Base do topo: volta para o índice e próxima resina
     const at = M.indexOf(m), prev = M[(at - 1 + M.length) % M.length], next = M[(at + 1) % M.length];
     $("#p-prev").href = `produto.html?linha=${prev.id}`;

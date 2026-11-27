@@ -3218,3 +3218,7 @@ ol.fm-ctl { list-style: none; margin: 0; }
 /* ---------- v5.92: Tecnologias. Desenho do quinto card centralizado; foto de produção enquadrada no leitor e na etiqueta ---------- */
 .step .ph.st-art svg { margin: 0 auto; }
 .step-cta .st-art .y { stroke-width: 4; }
+
+/* ---------- v5.93: Produtos. Link para os grades que não cabem entre os cinco em destaque ---------- */
+.grade-more { display: inline-block; margin-top: 14px; font-size: 12px; letter-spacing: .06em; color: var(--ink); text-decoration: none; border-bottom: 1px solid currentColor; }
+.grade-more:hover { color: var(--slate); }

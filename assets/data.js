@@ -1,4 +1,5 @@
-// Conteúdo extraído do site atual (remopolimeros.com.br): linhas de produto
+// Conteúdo extraído do site atual (remopolimeros.com.br): linhas de produto. Grades e textos conferidos com o site oficial em 27/11/2026.
+// Cada grade: [nome, descrição curta, arquivo da ficha técnica no site oficial]. O ABS RM 121 V0 ficou de fora a pedido do marketing da Remo.
 // "props" alimenta os filtros do guia de seleção.
 window.REMO_MATERIALS = [
   {
@@ -9,85 +10,96 @@ window.REMO_MATERIALS = [
     segments: ["automotivo", "linha-branca", "eletro"],
     props: ["impacto", "chama", "uv", "temperatura"],
     grades: [
-      ["ABS RM 324 HF", "Alto fluxo, retardante de chama. Atende à Diretiva RoHS."],
-      ["ABS RM 380", "Alto fluxo. Elétricos e eletrônicos, brinquedos e diversos."],
-      ["ABS RM 404", "Alta temperatura. Peças internas e externas automotivas."],
-      ["ABS RM 749 LG", "Baixo brilho / alta temperatura. Interior de automóveis."],
-      ["ABS RM 221", "Alto impacto, baixo brilho. Chapas, automotivo."],
-      ["ABS RM 350UV", "Alto fluxo, alto brilho, resistente a intempéries."]
-    ],
-    sheets: 13
+      ["ABS RM 100", "Alto impacto. Capacetes, tubos e acessórios diversos.", "ABS-RM-100.pdf"],
+      ["ABS RM 121", "Bom equilíbrio de propriedades mecânicas, impacto excelente. Elétricos e eletrônicos, diversos.", "ABS-RM-121.pdf"],
+      ["ABS RM 312", "Propósitos gerais, retardante de chama. Atende à Diretiva RoHS. Elétricos e eletrônicos, diversos.", "ABS-RM-312.pdf"],
+      ["ABS RM 324 HF", "Alto fluxo, retardante de chama. Atende à Diretiva RoHS. Elétricos e eletrônicos, diversos.", "ABS-RM-324-HF.pdf"],
+      ["ABS RM 380", "Alto fluxo. Elétricos e eletrônicos, brinquedos e diversos.", "ABS-RM-380.pdf"],
+      ["ABS RM 404", "Alta temperatura. Peças internas e externas automotivas, elétricos e eletrônicos.", "ABS-RM-404.pdf"],
+      ["ABS RM 749 LG", "Baixo brilho, alta temperatura. Interior de automóveis (porta-luvas, portas laterais).", "ABS-RM-749-LG.pdf"],
+      ["ABS RM 221", "Alto impacto, baixo brilho. Chapas para diversas aplicações, automotivo.", "ABS-RM-221.pdf"],
+      ["ABS RM 324", "Propósitos gerais, retardante de chama. Atende à Diretiva RoHS. Elétricos e eletrônicos, diversos.", "ABS-RM-324.pdf"],
+      ["ABS RM 350UV", "Alto fluxo, alto brilho, aditivado para resistência a intempéries. Elétricos e eletrônicos (monitores).", "ABS-RM-350UV.pdf"],
+      ["ABS RM 401", "Alta temperatura. Peças internas e externas automotivas, elétricos e eletrônicos.", "ABS-RM-401.pdf"],
+      ["ABS RM 558AI", "Propósitos gerais, transparente. Elétricos e eletrônicos, visores, copiadoras.", "ABS-RM-558AI.pdf"],
+      ["ABS RM 800", "Extrusão e injeção, alto impacto. Chapas e perfis; peças que exigem alta resistência à fadiga.", "ABS-RM-800.pdf"]
+    ]
   },
   {
     id: "abs-pc", name: "ABS-PC", full: "Composto de ABS e Policarbonato",
     desc: "Plástico de engenharia que combina alto impacto, alta rigidez e excelente resistência à temperatura. Fabricado em diversos teores de PC e ABS, com resistência a intempéries, anti-chama, reforçado e outros.",
     apps: ["Interior e exterior de automóveis", "Eletroeletrônicos", "Celulares"],
-    traits: ["Excelente propriedade mecânica", "Excelente propriedade térmica", "Cores diversas", "Excelente resistência ao impacto"],
+    traits: ["Excelente propriedade mecânica", "Excelente propriedade térmica", "Cores diversas", "Excelente resistência ao impacto", "Boa resistência à temperatura"],
     segments: ["automotivo", "eletro"],
     props: ["impacto", "chama", "temperatura"],
     grades: [
-      ["ABS-PC RM 500 MP", "Injeção e cromação. Peças internas e externas de automóveis."],
-      ["ABS-PC RM5001 FR", "Retardante de chama, halogênio free. Elétricos e eletrônicos."],
-      ["ABS-PC RM5007FM V0", "Retardante de chama, halogênio free. Peças técnicas."]
-    ],
-    sheets: 4
+      ["ABS-PC RM 500 MP", "Composto de PC e ABS para injeção e cromação. Peças internas e externas de automóveis.", "ABS-PC-RM-500-MP.pdf"],
+      ["ABS-PC RM5001 FR", "Composto de PC e ABS para injeção, retardante de chama, livre de halogênio. Elétricos e eletrônicos, peças técnicas.", "ABS-PC-RM5001-FR-1.pdf"],
+      ["ABS-PC RM5007FM V0", "Composto de PC e ABS para injeção, retardante de chama, livre de halogênio. Elétricos e eletrônicos, peças técnicas.", "ABS-PC-RM5007FM-V0-1.pdf"],
+      ["ABS-PC RMT50", "Composto de ABS e PC para injeção. Peças internas e externas de automóveis, elétricos e eletrônicos.", "ABS-PC-RMT50.pdf"],
+      ["ABS-PC RMT70", "Composto de ABS e PC para injeção. Peças internas e externas de automóveis, elétricos e eletrônicos.", "ABS-PC-RMT70.pdf"],
+      ["ABS-PC RM 5007A", "Composto de PC e ABS para injeção. Peças internas e externas de automóveis.", "ABS-PC-RM-5007A.pdf"],
+      ["ABS-PC RM5007 FR", "Composto de PC e ABS para injeção, retardante de chama, livre de halogênio. Elétricos e eletrônicos, peças técnicas.", "ABS-PC-RM5007-FR-1.pdf"],
+      ["ABS-PC RMT45", "Composto de ABS e PC para injeção. Peças internas e externas de automóveis, elétricos e eletrônicos.", "ABS-PC-RMT45.pdf"],
+      ["ABS-PC RMT65", "Composto de ABS e PC para injeção. Peças internas e externas de automóveis, elétricos e eletrônicos.", "ABS-PC-RMT65.pdf"]
+    ]
   },
   {
     id: "asa", name: "ASA", full: "Acrilonitrila Estireno Acrilato",
     desc: "Copolímero com excelente resistência às intempéries, mantendo a maioria das vantagens do ABS. Ótima retenção de propriedades físicas ao ar livre.",
     apps: ["Retrovisores automotivos", "Grade de radiador", "Perfil de janelas", "Pisos", "Telhas"],
-    traits: ["Excelente resistência às intempéries", "Excelente processabilidade", "Resistência química", "Boa resistência ao impacto"],
+    traits: ["Excelente resistência às intempéries", "Excelente processabilidade", "Resistência química", "Boa resistência ao impacto", "Boa resistência à temperatura"],
     segments: ["automotivo", "construcao"],
-    props: ["uv", "impacto", "quimica"],
+    props: ["uv", "impacto", "quimica", "temperatura"],
     grades: [
-      ["ASA RM 913 UV", "Boa resistência ao impacto e a intempéries. Peças elétricas, molduras."],
-      ["RECOEX RM 913 HF UV", "Extrusão, resistente a intempéries. Chapas, perfis, telhas."],
-      ["ASA RM 941 UV", "Alta temperatura, resistente a intempéries. Automotivo."]
-    ],
-    sheets: 3
+      ["ASA RM 913 UV", "Boa resistência ao impacto e a intempéries. Peças elétricas, eletrônicas, molduras e outros.", "ASA-RM-913-UV.pdf"],
+      ["RECOEX RM 913 HF UV", "Extrusão, aditivado para resistência a intempéries. Coextrusão de chapas, perfis, telhas.", "RECOEX-RM-913-HF-UV.pdf"],
+      ["ASA RM 941 UV", "Alta temperatura, resistente a intempéries. Peças automotivas, exterior e interior.", "ASA-RM-941-UV.pdf"]
+    ]
   },
   {
     id: "pbt", name: "PBT e Compostos", full: "Polibutileno Tereftalato",
-    desc: "Resistência à fadiga, propriedades elétricas, boa rigidez e tração. Pode ser composto com ABS, PET, PC e outros, reforçado com fibra de vidro e aditivado para chama e intempéries.",
+    desc: "Resistência à fadiga, propriedades elétricas, boa rigidez e tração. Pode ser composto com ABS, PET, PC e outros, reforçado com fibra de vidro e aditivado para chama e intempéries. As blendas PC/PBT estão em PC e Compostos.",
     apps: ["Conectores", "Maçaneta automotiva", "Moldura de farol", "Interruptores"],
     traits: ["Excelentes propriedades térmicas e mecânicas", "Excelente propriedade elétrica", "Boa resistência ao impacto e temperatura"],
     segments: ["automotivo", "eletro"],
     props: ["temperatura", "chama", "rigidez", "uv"],
     grades: [
-      ["PBT RM 300 FV30", "Alta temperatura, 30% fibra de vidro. Peças automotivas."],
-      ["PBT-PET RM 5000 UV FV30", "Fibra de vidro, resistente a intempéries."],
-      ["PBT RM 2306F V0", "Reforçado, retardante de chama. Elétricos e eletrônicos."]
-    ],
-    sheets: 5
+      ["PBT RM 300 FV30", "Injeção, alta temperatura, reforçado com 30% de fibra de vidro. Peças automotivas, diversos.", "PBT-RM-300-FV30.pdf"],
+      ["PBT RM 2306F V0", "Reforçado com fibra, aditivado para resistência a chama. Elétricos e eletrônicos.", "PBT-RM-2306F-V0.pdf"],
+      ["PBT-PET RM 5000 UV FV30", "Blenda de PBT/PET, reforçada com fibra de vidro e aditivada para resistência a intempéries. Peças automotivas, diversos.", "PBT-PET-RM-5000-UV-FV30.pdf"]
+    ]
   },
   {
     id: "pc", name: "PC", full: "Policarbonato",
     desc: "Polímero rígido e transparente, com excelente equilíbrio entre impacto, alta resistência térmica, transparência e estabilidade dimensional.",
     apps: ["Peças automotivas", "Eletroeletrônicos e celulares", "Registros", "Caixas de energia"],
-    traits: ["Excelente propriedade mecânica", "Excelente propriedade térmica", "Cores diversas", "Excelente resistência ao impacto"],
+    traits: ["Excelente propriedade mecânica", "Excelente propriedade térmica", "Cores diversas", "Excelente resistência ao impacto", "Boa resistência à temperatura"],
     segments: ["automotivo", "eletro", "construcao"],
     props: ["transparencia", "impacto", "temperatura", "uv"],
     grades: [
-      ["PC RM 106U", "Propósitos gerais, resistência a UV. Elétricos e eletrônicos."],
-      ["PC RM 122U", "Ficha técnica disponível."],
-      ["PC RM 110U", "Ficha técnica disponível."],
-      ["PC RM 1006F-UV", "Ficha técnica disponível."]
-    ],
-    sheets: 4
+      ["PC RM 106U", "Propósitos gerais, resistência a UV. Elétricos e eletrônicos, perfis, diversos.", "PC-RM-106U.pdf"],
+      ["PC RM 110U", "Propósitos gerais, resistência a UV. Elétricos e eletrônicos, perfis, diversos.", "PC-RM-110U.pdf"],
+      ["PC RM 122U", "Alto fluxo, resistência a UV. Elétricos e eletrônicos, diversos.", "PC-RM-122U.pdf"],
+      ["PC RM 1006F UV", "Propósitos gerais, retardante de chama e resistente a intempéries, isento de cloro e bromo. Elétricos e eletrônicos, diversos.", "PC-RM-1006F-UV.pdf"]
+    ]
   },
   {
     id: "pc-compostos", name: "PC e Compostos", full: "Blendas de Policarbonato",
     desc: "Blendas PC/PBT, PC/PET, PC/ASA e PC/ABS em diversas concentrações, reforçadas com fibra de vidro, anti-chama ou resistentes a intempéries.",
-    apps: ["Peças automotivas", "Eletroeletrônicos e celulares", "Saída de ar-condicionado automotiva"],
+    apps: ["Peças automotivas", "Eletroeletrônicos e celulares", "Saída de ar-condicionado de automóveis"],
     traits: ["Excelente propriedade mecânica", "Excelente propriedade térmica", "Cores diversas", "Excelente resistência ao impacto"],
-    segments: ["automotivo", "eletro"],
+    segments: ["automotivo", "eletro", "construcao"],
     props: ["temperatura", "impacto", "uv", "chama"],
     grades: [
-      ["ASA-PC RM 615", "Alta temperatura, alto impacto, intempéries. Automotivo externo."],
-      ["ASA-PC RM 720", "Alta temperatura, alto impacto. Uso externo e interno."],
-      ["PC-PBT RM 50 FV10", "10% fibra de vidro. Peças internas e externas automotivas."]
-    ],
-    sheets: 4
+      ["ASA-PC RM 615", "Alta temperatura, alto impacto, resistente a intempéries. Peças automotivas, uso externo.", "ASA-PC-RM-615.pdf"],
+      ["ASA-PC RM 715", "Alta temperatura, alto impacto. Peças automotivas.", "ASA-PC-RM-715.pdf"],
+      ["ASA-PC RM 720", "Alta temperatura, alto impacto, resistente a intempéries. Eletroeletrônicos e peças automotivas, uso externo e interno.", "ASA-PC-RM-720.pdf"],
+      ["ASA-PC RM T50", "Alta temperatura, alto impacto, resistente a intempéries. Peças automotivas, uso externo.", "ASA-PC-RM-T50.pdf"],
+      ["PC-PBT RM 50 FV10", "Composto de PC/PBT com 10% de fibra de vidro, para injeção. Peças internas e externas de automóveis.", "PC-PBT-RM-50-FV10.pdf"],
+      ["PC-PBT RM 200", "Alto impacto, excelente processabilidade e resistência química. Elétricos e eletrônicos, partes automotivas.", "PC-PBT-RM-200.pdf"],
+      ["PC-PBT RM 5000 UV", "Blenda de PC/PBT com boa resistência ao impacto, aditivada para resistência a intempéries. Peças automotivas, diversos.", "PC-PBT-RM-5000-UV.pdf"]
+    ]
   },
   {
     id: "pmma", name: "PMMA", full: "Polimetilmetacrilato (acrílico)",
@@ -97,11 +109,12 @@ window.REMO_MATERIALS = [
     segments: ["automotivo", "eletro", "embalagens"],
     props: ["transparencia", "uv", "risco", "dureza"],
     grades: [
-      ["PMMA RM 830", "Alta temperatura, injeção. Lentes automotivas."],
-      ["PMMA RM 844M", "Alto fluxo. Embalagens, eletroeletrônicos, automotivo."],
-      ["PMMA RM 855HI", "Alto fluxo. Automotivo, eletroeletrônicos."]
-    ],
-    sheets: 5
+      ["PMMA RM 830", "Alta temperatura, injeção. Lentes automotivas, eletroeletrônicos, diversos.", "PMMA-RM-830.pdf"],
+      ["PMMA RM 844M", "Alto fluxo, injeção. Embalagens, eletroeletrônicos, automotivo, diversos.", "PMMA-RM-844M.pdf"],
+      ["PMMA RM 834M", "Alta temperatura, injeção. Lentes automotivas, eletroeletrônicos, diversos.", "PMMA-RM-834M.pdf"],
+      ["PMMA RM 835", "Alta temperatura, injeção. Lentes automotivas, eletroeletrônicos, diversos.", "PMMA-RM-835.pdf"],
+      ["PMMA RM 855HI", "Alto fluxo, injeção, modificado ao impacto. Automotivo, eletroeletrônicos, diversos.", "PMMA-RM-855HI.pdf"]
+    ]
   },
   {
     id: "pom", name: "POM", full: "Polioximetileno (acetal)",
@@ -111,22 +124,24 @@ window.REMO_MATERIALS = [
     segments: ["automotivo", "linha-branca"],
     props: ["rigidez", "abrasao", "quimica"],
     grades: [
-      ["POM RM 102", "Resistência química, propósitos gerais."],
-      ["POM RM 109 LD", "Resistência química, propósitos gerais."]
-    ],
-    sheets: 2
+      ["POM RM 102", "Resistência química, propósitos gerais. Elétricos e eletrônicos, automotivo.", "POM-RM-102.pdf"],
+      ["POM RM 109 LD", "Resistência química, propósitos gerais. Elétricos e eletrônicos, automotivo.", "POM-RM-109-LD.pdf"]
+    ]
   },
   {
     id: "san", name: "SAN", full: "Estireno Acrilonitrila",
     desc: "Excelente transparência e brilho, resistente a impacto e a produtos químicos.",
-    apps: ["Prateleiras de geladeira", "Ventiladores", "Potes de alimentos", "Embalagens cosméticas"],
-    traits: ["Excelente transparência", "Excelente processabilidade", "Cores diversas", "Excelente resistência química"],
+    apps: ["Prateleiras de geladeira", "Ventiladores", "Potes de alimentos", "Embalagens cosméticas", "Eletrodomésticos"],
+    traits: ["Excelente transparência", "Excelente processabilidade", "Cores diversas", "Boa resistência ao impacto", "Excelente resistência química"],
     segments: ["linha-branca", "embalagens"],
     props: ["transparencia", "quimica"],
     grades: [
-      ["SAN RM 250", "Alta transparência e rigidez, levemente azulado."],
-      ["SAN RM 550", "Alta transparência e rigidez, transparente."]
-    ],
-    sheets: 2
+      ["SAN RM 250", "Alta transparência e rigidez, levemente azulado. Copos, jarras, eletrodomésticos e aplicações diversas.", "SAN-RM-250.pdf"],
+      ["SAN RM 550", "Alta transparência e rigidez. Utilidades domésticas não elétricas, embalagens cosméticas, outros.", "SAN-RM-550.pdf"]
+    ]
   }
 ];
+
+// Fichas técnicas: por enquanto, os PDFs publicados no site oficial. A contagem de fichas é o número de grades da linha.
+window.REMO_TDS = "https://www.remopolimeros.com.br/wp-content/uploads/2018/04/";
+window.REMO_MATERIALS.forEach(m => { m.sheets = m.grades.length; });
