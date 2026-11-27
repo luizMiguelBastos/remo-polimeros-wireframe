@@ -648,21 +648,6 @@
     trail();
   }
 
-  // ---------- Seções brancas: cotas técnicas em Navy ----------
-  const COTAS = ["Ø 3,0 mm", "± 0,02 mm", "UL 94 V0", "MFI 12 g/10 min", "ΔE < 0,5", "23 °C · 50% UR", "ISO 527", "1,05 g/cm³"];
-  $$("section.light").forEach((sec, k) => {
-    const h = document.createElement("div"); h.className = "cota h"; h.setAttribute("aria-hidden", "true");
-    h.innerHTML = `<i></i><span>${COTAS[k % COTAS.length]}</span>`;
-    const v = document.createElement("div"); v.className = "cota v"; v.setAttribute("aria-hidden", "true");
-    v.innerHTML = `<i></i><span>${COTAS[(k + 3) % COTAS.length]}</span>`;
-    sec.prepend(h, v);
-    if (motion) {
-      gsap.from($("i", h), { scaleX: 0, duration: 1.4, ease: "expo.inOut", scrollTrigger: { trigger: sec, start: "top 80%" } });
-      gsap.from($("i", v), { scaleY: 0, duration: 1.4, ease: "expo.inOut", delay: .2, scrollTrigger: { trigger: sec, start: "top 80%" } });
-      gsap.from($$("span", h).concat($$("span", v)), { opacity: 0, duration: .8, delay: .9, scrollTrigger: { trigger: sec, start: "top 80%" } });
-    }
-  });
-
   // ---------- Hero: parallax em camadas seguindo o mouse ----------
   const heroBox = $(".hero");
   if (heroBox && motion && finePointer) {
@@ -1693,7 +1678,7 @@
   if (pp) {
     const id = new URLSearchParams(location.search).get("linha") || "abs";
     const m = M.find(x => x.id === id) || M[0];
-    document.title = `${m.name} · Remo Polímeros · Wireframe v5.94`;
+    document.title = `${m.name} · Remo Polímeros · Wireframe v5.95`;
     // Nome sempre em uma linha: a fonte diminui até caber e a altura do título não muda entre as linhas
     const nameEl = $(".p-hero .big");
     const fitName = () => {
