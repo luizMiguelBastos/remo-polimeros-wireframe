@@ -280,7 +280,7 @@
       const short = sessionStorage.getItem("remo-intro") === "1";
       try { sessionStorage.setItem("remo-intro", "1"); } catch (e) {}
       const d = short ? 0.5 : 1;
-      // Abertura igual à folha de transição: marca empilhada, destino, pontilhado e moléculas
+      // Abertura igual à folha de transição: marca empilhada, destino e pontilhado (v6.10: sem moléculas, o canvas saiu do HTML)
       const pm = $(".sheet-mol", pre), mol = pm ? molSheet(pm) : null;
       if (mol) mol.start();
       const tl = gsap.timeline({ onComplete: () => { if (mol) mol.stop(); pre.remove(); endIntro(); } });
@@ -735,6 +735,8 @@
         ScrollTrigger.create({ trigger: lgBridge, start: "top bottom", end: "bottom top", onToggle: sT => lgBridge.classList.toggle("live", sT.isActive) });
       }
     }
+    // Sobre, Quem faz a Remo: a foto de fundo desliza de leve com a rolagem (v6.10)
+    $$(".vis .vis-media").forEach(m => gsap.fromTo(m, { yPercent: -5 }, { yPercent: 5, ease: "none", scrollTrigger: { trigger: m.parentElement, start: "top bottom", end: "bottom top", scrub: true } }));
     $$(".px-band .px-media").forEach(m => {
       gsap.fromTo(m, { yPercent: -10 }, { yPercent: 10, ease: "none", scrollTrigger: { trigger: m.parentElement, start: "top bottom", end: "bottom top", scrub: true } });
     });
@@ -794,7 +796,7 @@
     setTimeout(() => setInterval(() => {
       if (busy || document.hidden) return;
       busy = true;
-      const sep = swap.closest(".ph-home, .ph-txt") && $(".h-sep", swap.closest(".ph-home, .ph-txt"));
+      const sep = swap.closest(".ph-home, .ph-txt, .vis-in") && $(".h-sep", swap.closest(".ph-home, .ph-txt, .vis-in"));
       if (sep) gsap.to(sep, { width: 96, duration: 0.35, ease: "power2.out", yoyo: true, repeat: 1 });
       $$(".sw-word", swap).slice(0, -1).forEach(w => w.remove());
       wi = (wi + 1) % WORDS.length;
@@ -1832,7 +1834,7 @@
   if (pp) {
     const id = new URLSearchParams(location.search).get("linha") || "abs";
     const m = M.find(x => x.id === id) || M[0];
-    document.title = `${m.name} · Remo Polímeros · Wireframe v6.09`;
+    document.title = `${m.name} · Remo Polímeros · Wireframe v6.10`;
     // Nome sempre em uma linha: a fonte diminui até caber e a altura do título não muda entre as linhas
     const nameEl = $(".p-hero .big");
     const fitName = () => {

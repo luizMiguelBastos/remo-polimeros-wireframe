@@ -3605,3 +3605,75 @@ ol.fm-ctl { list-style: none; margin: 0; }
 @media (max-width: 900px) {
   .lgc-about { grid-template-columns: 1fr; }
 }
+
+/* ---------- v6.10: tela de loading (abertura e folha de transição) ---------- */
+/* O símbolo é azul da marca (#13185A) e o nome estava em azul noite, quase preto: agora os dois usam o mesmo azul.
+   As moléculas do fundo saíram (o canvas .sheet-mol foi retirado do HTML). */
+.sheet .sheet-lockup .sheet-big, .preloader .sheet-lockup .word { color: #13185A; }
+
+/* ---------- v6.10: Sobre sem a linha do tempo; botões no resumo; Quem faz a Remo; LG Chem com ponte reta ---------- */
+.hx-go { margin-top: 22px; }
+@media (min-width: 901px) and (max-height: 760px) { .hx-go { margin-top: 14px; } .hx-rs h3 { margin: 12px 0 10px; } }
+
+.vis { position: relative; isolation: isolate; overflow: hidden; display: flex; align-items: flex-end; min-height: min(94svh, 880px); padding: clamp(140px, 22vh, 260px) 0 clamp(72px, 10vh, 120px); background: #0B1220; }
+.vis-media { position: absolute; inset: -7% 0; z-index: -2; background: url(img/sobre-equipe.webp) center 58% / cover no-repeat; }
+.vis::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(0deg, rgba(11, 18, 32, .96) 0%, rgba(11, 18, 32, .8) 34%, rgba(11, 18, 32, .28) 70%, rgba(11, 18, 32, .5) 100%), linear-gradient(90deg, rgba(11, 18, 32, .62), rgba(11, 18, 32, 0) 68%); }
+.vis-in { width: 100%; }
+.vis h2 { color: var(--white); }
+.vis-text { display: grid; gap: 14px; max-width: 660px; margin-top: clamp(22px, 2.6vw, 34px); }
+.vis-text p { margin: 0; font-size: clamp(16px, 1.25vw, 20px); line-height: 1.6; color: rgba(244, 245, 247, .86); }
+.vis-sign { display: flex; align-items: center; gap: 12px; margin: clamp(24px, 3vw, 38px) 0 0; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: rgba(244, 245, 247, .62); }
+.vis-sign::before { content: ""; flex: none; width: 28px; height: 2px; background: var(--yellow); }
+.vis .note { margin-top: 26px; }
+@media (max-width: 700px) {
+  .vis { min-height: 0; padding: 200px 0 64px; }
+  .vis-media { background-position: 50% 30%; background-size: auto 62%; background-color: #0B1220; }
+  .vis::before { background: linear-gradient(0deg, rgba(11, 18, 32, 1) 0%, rgba(11, 18, 32, .96) 46%, rgba(11, 18, 32, .3) 80%, rgba(11, 18, 32, .55) 100%); }
+}
+
+/* LG Chem: a ponte Coreia-Brasil fica reta (antes um arco de 96 px de altura) */
+.lgc-bridge { margin-top: clamp(4px, 1vw, 14px); }
+.lgc-node { top: 50%; }
+.lgc-arc .run.r2, .lgc-arc .run.r3 { stroke-width: 6; }
+.lgc.anim .lgc-bridge.in.live .run.r2 { animation-delay: 4.2s; }
+.lgc.anim .lgc-bridge.in.live .run.r3 { animation-delay: 6s; }
+.lgc-arc::after { content: ""; position: absolute; left: .8%; right: .8%; top: calc(50% + 9px); height: 6px; background: repeating-linear-gradient(90deg, rgba(165, 0, 52, .5) 0 1px, transparent 1px 5%); -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 40%, transparent 80%); mask-image: linear-gradient(90deg, #000 0%, #000 40%, transparent 80%); }
+@media (max-width: 700px) { .lgc-arc .run.r2, .lgc-arc .run.r3 { stroke-width: 14; } .lgc-arc::after { top: calc(50% + 7px); height: 4px; } }
+/* Faixa de termos em movimento lento, com pontos vermelhos */
+.lgc-tick { overflow: hidden; margin: 0 0 clamp(24px, 3vw, 40px); padding: 13px 0; border-top: 1px solid var(--lg-line); border-bottom: 1px solid var(--lg-line); -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.lgc-tick-in { display: flex; width: max-content; animation: lg-tick 46s linear infinite; }
+.lgc-tick-in > div { display: flex; flex: none; }
+.lgc-tick span { display: inline-flex; align-items: center; gap: 22px; padding-right: 22px; font: 600 14px/1 "Catamaran", sans-serif; letter-spacing: .14em; text-transform: uppercase; white-space: nowrap; color: var(--lg-mid); }
+.lgc-tick span::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--lg-red); }
+.lgc-tick span:nth-child(3n + 1) { color: var(--lg-red); }
+.lgc-tick:hover .lgc-tick-in { animation-play-state: paused; }
+@keyframes lg-tick { to { transform: translateX(-50%); } }
+/* Cantoneira vermelha nas fotos */
+.lgc-ph::before { content: ""; position: absolute; left: 14px; top: 14px; z-index: 1; width: 16px; height: 16px; border-left: 2px solid var(--lg-red); border-top: 2px solid var(--lg-red); border-top-left-radius: 4px; opacity: .55; transition: opacity .6s var(--ease), translate .6s var(--ease); translate: 4px 4px; }
+.lgc-ph.hi::before, .lgc-ph:hover::before { opacity: 1; translate: 0 0; }
+@media (max-width: 700px) { .lgc-tick span { font-size: 12px; gap: 16px; padding-right: 16px; } }
+@media (prefers-reduced-motion: reduce) { .lgc-tick-in { animation: none; } }
+
+/* v6.10 (segunda rodada): título de Quem faz a Remo com a parte amarela que alterna; LG Chem vira o painel 06 do resumo e uma faixa fina em Produtos */
+.vis h2 { font-size: clamp(30px, 4vw, 62px); }
+.vis h2 .line, .vis h2 .swap { padding-bottom: .18em; margin-bottom: -.18em; }
+.hx-lglogo { position: absolute; left: clamp(24px, 3.4vw, 52px); top: clamp(22px, 3vw, 36px); z-index: 2; box-sizing: content-box; height: 20px; width: auto; padding: 10px 14px; border-radius: 8px; background: #fff; }
+.hx-lg .hx-in { padding-top: calc(clamp(22px, 3vw, 36px) + 56px); }
+@media (min-width: 901px) and (max-height: 800px) { .hx-lglogo { left: auto; right: 56px; top: 14px; height: 16px; padding: 8px 11px; } .hx-lg .hx-in { padding-top: clamp(24px, 3.4vw, 52px); } }
+@media (max-width: 900px) {
+  .hx-lg .hx-in { padding-top: 76px; }
+  .vis .swap { display: block; min-height: 2.2em; }
+  .vis .swap, .vis .swap .sw-word { white-space: normal; }
+  .hx-lglogo { left: 20px; top: 20px; height: 16px; padding: 8px 11px; }
+}
+.lg-strip { gap: 14px 16px; margin-top: 32px; padding: 12px 18px; border-left-color: #A50034; }
+.lg-strip img { display: block; height: 18px; width: auto; }
+.lg-strip i { width: 1px; height: 18px; background: var(--line-l); }
+.lg-strip p { font-size: 15px; }
+.lg-strip .mono { margin-left: auto; font-size: 11px; color: #A50034; }
+@media (max-width: 700px) { .lg-strip i { display: none; } .lg-strip .mono { margin-left: 0; flex-basis: 100%; } }
+/* v6.10: um toque de vermelho da LG Chem no painel 06 (cantoneira, ponto do rótulo e fio na base) */
+.hx-lg { --lg-r: #D81B4A; }
+.hx-lg::after { border-color: var(--lg-r); }
+.hx-lg .hx-tag::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--lg-r); }
+.hx-lg .hx-in::after { content: ""; position: absolute; left: 0; bottom: 0; width: 100%; height: 3px; background: linear-gradient(90deg, var(--lg-r), rgba(216, 27, 74, 0)); }
