@@ -3677,3 +3677,13 @@ ol.fm-ctl { list-style: none; margin: 0; }
 .hx-lg::after { border-color: var(--lg-r); }
 .hx-lg .hx-tag::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--lg-r); }
 .hx-lg .hx-in::after { content: ""; position: absolute; left: 0; bottom: 0; width: 100%; height: 3px; background: linear-gradient(90deg, var(--lg-r), rgba(216, 27, 74, 0)); }
+
+/* ---------- v6.11: tela de loading e folha de transição no azul noite, como o manifesto de Valores; só branco e amarelo ---------- */
+.sheet, .preloader { background-color: var(--night); color: var(--white);
+  background-image: radial-gradient(rgba(244, 245, 247, .085) 1px, transparent 1.3px), radial-gradient(ellipse 58% 62% at 50% 46%, rgba(82, 110, 182, .24), rgba(82, 110, 182, 0) 70%), linear-gradient(180deg, rgba(4, 7, 14, .3) 0%, rgba(4, 7, 14, 0) 26%, rgba(4, 7, 14, 0) 60%, rgba(4, 7, 14, .6) 100%);
+  background-size: 22px 22px, 100% 100%, 100% 100%; background-repeat: repeat, no-repeat, no-repeat; }
+.sheet .sheet-lockup .sheet-big, .preloader .sheet-lockup .word { color: var(--white); }
+.sheet .sheet-lockup .sheet-dest, .preloader .sheet-lockup .sheet-dest { color: rgba(244, 245, 247, .72); }
+.sheet .sheet-lockup .sheet-dest::before, .preloader .sheet-lockup .sheet-dest::before { background: var(--yellow); }
+.preloader .count, .sheet-count { color: rgba(244, 245, 247, .72); }
+html.tx-in, html.tx-in body { background: var(--night); }
