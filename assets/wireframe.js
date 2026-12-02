@@ -1526,7 +1526,7 @@
       if (stage) stage.classList.add("live");
       const hud = document.createElement("div");
       hud.className = "wrap d2-hud";
-      hud.innerHTML = `<div class="eyebrow">Um dia com a Remo</div><div class="d2-clock" aria-hidden="true"><b id="d2-clock">${scenes[0].dataset.time}</b></div>
+      hud.innerHTML = `<div class="eyebrow">Aplicações por segmento</div><div class="d2-clock" aria-hidden="true"><b id="d2-clock">${scenes[0].dataset.time}</b></div>
         <ol class="d2-rail">${scenes.map((sc, i) => `<li><button type="button" data-i="${i}" aria-label="Cena das ${sc.dataset.time}: ${$(".d2-title", sc).textContent}"><i></i>${sc.dataset.time}</button></li>`).join("")}</ol>
         <div class="d2-prog" aria-hidden="true"><i id="d2-prog"></i></div>`;
       pinEl.append(hud);
@@ -1834,7 +1834,7 @@
   if (pp) {
     const id = new URLSearchParams(location.search).get("linha") || "abs";
     const m = M.find(x => x.id === id) || M[0];
-    document.title = `${m.name} · Remo Polímeros · Wireframe v6.11`;
+    document.title = `${m.name} · Remo Polímeros · Wireframe v6.12`;
     // Nome sempre em uma linha: a fonte diminui até caber e a altura do título não muda entre as linhas
     const nameEl = $(".p-hero .big");
     const fitName = () => {

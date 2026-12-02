@@ -3687,3 +3687,10 @@ ol.fm-ctl { list-style: none; margin: 0; }
 .sheet .sheet-lockup .sheet-dest::before, .preloader .sheet-lockup .sheet-dest::before { background: var(--yellow); }
 .preloader .count, .sheet-count { color: rgba(244, 245, 247, .72); }
 html.tx-in, html.tx-in body { background: var(--night); }
+
+/* ---------- v6.12: textos B2B; no celular a palavra que alterna no hero da home quebra em duas linhas, sem sair da tela ---------- */
+@media (max-width: 600px) {
+  .hero .ph-home h1 .h-big { font-size: min(44px, 10.6vw); }
+  .hero .ph-home h1 .swap, .hero .ph-home h1 .swap .sw-word { white-space: normal; }
+  .hero .ph-home h1 .swap { min-height: 2.1em; }
+}

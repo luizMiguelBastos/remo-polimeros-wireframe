@@ -4,7 +4,7 @@
 window.REMO_MATERIALS = [
   {
     id: "abs", name: "ABS", full: "Acrilonitrila Butadieno Estireno",
-    desc: "Plástico altamente funcional, conhecido pela resistência ao impacto e resistência térmica. Fácil processabilidade, fabricado em várias cores, com aditivação para intempéries, anti-chama, reforço com fibra de vidro e outros.",
+    desc: "Plástico de engenharia versátil, conhecido pela resistência ao impacto e resistência térmica. Fácil processabilidade, fabricado em várias cores, com aditivação para intempéries, anti-chama, reforço com fibra de vidro e outros.",
     apps: ["Interior/exterior de automóveis", "Compartimento de geladeira", "Fotocopiadora", "Aspirador de pó"],
     traits: ["Durabilidade", "Excelente processabilidade", "Cores diversas", "Excelente resistência ao impacto", "Boa resistência à temperatura"],
     segments: ["automotivo", "linha-branca", "eletro"],
@@ -103,7 +103,7 @@ window.REMO_MATERIALS = [
   },
   {
     id: "pmma", name: "PMMA", full: "Polimetilmetacrilato (acrílico)",
-    desc: "Material de alta dureza, rígido e transparente, com excelente resistência às intempéries em relação à maioria dos termoplásticos.",
+    desc: "Material rígido, transparente e resistente a riscos, com excelente resistência às intempéries em relação à maioria dos termoplásticos.",
     apps: ["Lanternas automotivas", "Giroflex", "Painéis e chapas de proteção", "Janelas de inspeção"],
     traits: ["Excelente resistência a intempéries", "Boa resistência térmica", "Cores diversas", "Resistência química e ao risco"],
     segments: ["automotivo", "eletro", "embalagens"],
