@@ -17,7 +17,6 @@ User-agent: Perplexity-User
 User-agent: Applebot
 User-agent: Applebot-Extended
 Allow: /
-Disallow: /enviar.php
 Disallow: /*.md$
 Disallow: /capturas-
 

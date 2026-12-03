@@ -1537,7 +1537,7 @@
     // Envio pelo e-mail da própria pessoa (v6.16): o site monta a mensagem e abre o e-mail dela já preenchido
     // (Gmail, Outlook ou o programa de e-mail do computador). Nada passa pelo servidor do site.
     const ok = $("#form-ok"), btn = $('button[type="submit"]', form);
-    const MAIL = "remo@remopolimeros.com.br";
+    const MAIL = "extern.miguelbastos@remopolimeros.com.br"; // TESTE (v6.17): voltar para "remo@remopolimeros.com.br" antes de subir na Locaweb
     // Validação própria: campo só com espaços não vale; e-mail precisa de domínio com ponto (nome@empresa.com.br)
     const EMAIL = /^[^\s@]+@[^\s@.]+(\.[^\s@.]+)+$/;
     const box = el => el.type === "checkbox" ? el.parentElement : el.closest(".field");
