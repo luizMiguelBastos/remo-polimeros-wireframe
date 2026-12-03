@@ -1534,26 +1534,10 @@
       if (pre) { $("#prefill-txt").textContent = "Assunto já escolhido: " + (t === "documentacao" && has(docSel, d) ? docSel.selectedOptions[0].textContent : tipo.selectedOptions[0].textContent); pre.classList.add("show"); }
     }
     if (tipo) { tipo.addEventListener("change", () => { if (pre) pre.classList.remove("show"); syncTipo(); }); syncTipo(); }
-    // Envio para enviar.php (resposta JSON {ok, erro}); t0 marca quando a página abriu (proteção contra robôs)
-    const ok = $("#form-ok"), btn = $('button[type="submit"]', form), t0 = form.elements.t0, opened = Date.now();
-    const MAIL = "remo@remopolimeros.com.br", FALHA = `Não foi possível enviar agora. Escreva para ${MAIL}.`;
-    if (t0) t0.value = String(opened);
-    let err = $("#form-err");
-    if (!err) {
-      err = document.createElement("div");
-      err.id = "form-err"; err.className = "form-err"; err.setAttribute("role", "alert"); err.setAttribute("aria-live", "assertive");
-      (ok || btn).insertAdjacentElement("afterend", err);
-    }
-    const showErr = txt => {
-      // Texto vindo do servidor entra como texto; só o e-mail da Remo vira link
-      err.textContent = "";
-      txt.split(MAIL).forEach((part, i) => {
-        if (i) { const a = document.createElement("a"); a.href = "mailto:" + MAIL; a.textContent = MAIL; err.appendChild(a); }
-        err.appendChild(document.createTextNode(part));
-      });
-      err.classList.add("show");
-    };
-    const hideErr = () => { err.classList.remove("show"); err.textContent = ""; };
+    // Envio pelo e-mail da própria pessoa (v6.16): o site monta a mensagem e abre o e-mail dela já preenchido
+    // (Gmail, Outlook ou o programa de e-mail do computador). Nada passa pelo servidor do site.
+    const ok = $("#form-ok"), btn = $('button[type="submit"]', form);
+    const MAIL = "remo@remopolimeros.com.br";
     // Validação própria: campo só com espaços não vale; e-mail precisa de domínio com ponto (nome@empresa.com.br)
     const EMAIL = /^[^\s@]+@[^\s@.]+(\.[^\s@.]+)+$/;
     const box = el => el.type === "checkbox" ? el.parentElement : el.closest(".field");
@@ -1571,38 +1555,71 @@
     fields.forEach(el => el.addEventListener(el.type === "checkbox" ? "change" : "input", () => {
       if (el.getAttribute("aria-invalid") === "true") check(el);
     }));
-    let sending = false;
-    form.addEventListener("submit", async e => {
-      e.preventDefault();
-      if (sending) return;
-      if (ok) ok.classList.remove("show");
-      hideErr();
-      const bad = fields.filter(el => !check(el));
-      if (bad.length) { bad[0].focus(); return; }
-      sending = true;
-      const label = btn.innerHTML;
-      btn.disabled = true; btn.setAttribute("aria-busy", "true"); btn.textContent = "Enviando...";
-      try {
-        const fd = new FormData(form);
-        fd.set("dt", String(Date.now() - opened));
-        fd.set("pagina", location.href);
-        const r = await fetch(form.action, { method: "POST", body: fd, headers: { Accept: "application/json" } });
-        let data = r;
-        if (r && typeof r.json === "function") { try { data = await r.json(); } catch (_) { data = null; } }
-        if (r && r.ok && data && data.ok === true) {
-          form.reset();
-          if (t0) t0.value = String(opened);
-          if (pre) pre.classList.remove("show");
-          if (tipo) syncTipo();
-          fields.forEach(el => { el.setCustomValidity(""); el.removeAttribute("aria-invalid"); box(el).classList.remove("bad"); });
-          if (ok) ok.classList.add("show");
-        } else showErr(data && typeof data.erro === "string" && data.erro ? data.erro : FALHA);
-      } catch (_) {
-        showErr(FALHA);
-      } finally {
-        sending = false;
-        btn.disabled = false; btn.removeAttribute("aria-busy"); btn.innerHTML = label;
+    // Painel com as opções de envio, logo abaixo do botão
+    const pane = document.createElement("div");
+    pane.className = "form-mail"; pane.id = "form-mail"; pane.hidden = true;
+    pane.setAttribute("role", "region"); pane.setAttribute("aria-label", "Enviar pelo seu e-mail");
+    pane.innerHTML = `<p class="fm-t">Sua mensagem está pronta. Escolha onde você usa e-mail para enviar à Remo:</p>
+      <div class="fm-btns">
+        <a class="btn sm" data-via="gmail" target="_blank" rel="noopener">Gmail <span class="arr">↗</span></a>
+        <a class="btn sm" data-via="outlook" target="_blank" rel="noopener">Outlook <span class="arr">↗</span></a>
+        <a class="btn ghost sm" data-via="app">Programa de e-mail</a>
+        <button class="btn ghost sm" type="button" data-via="copy">Copiar mensagem</button>
+      </div>
+      <p class="fm-note">Confira e clique em <b>Enviar</b> no seu e-mail. Se preferir, escreva para <a href="mailto:${MAIL}">${MAIL}</a>.</p>`;
+    (ok || btn).insertAdjacentElement("afterend", pane);
+    const label = el => { const l = el.id && form.querySelector(`label[for="${el.id}"]`); return l ? l.textContent.replace(/\s*\*$/, "").trim() : el.name; };
+    const value = el => el.tagName === "SELECT" ? el.selectedOptions[0].textContent.trim() : el.value.trim();
+    const compose = () => {
+      const assunto = value(tipo), empresa = form.elements.empresa.value.trim(), nome = form.elements.nome.value.trim();
+      const linhas = [`Olá, equipe Remo Polímeros.`, ``, `Assunto: ${assunto}`];
+      $$(".field-set:not([hidden]) input, .field-set:not([hidden]) select", form).forEach(el => { if (value(el)) linhas.push(`${label(el)}: ${value(el)}`); });
+      linhas.push(``, `Nome: ${nome}`, `Empresa: ${empresa}`, `E-mail: ${form.elements.email.value.trim()}`);
+      ["tel", "cidade", "uf"].forEach(n => { const el = form.elements[n]; if (el && el.value.trim()) linhas.push(`${label(el)}: ${el.value.trim()}`); });
+      const m = form.elements.msg.value.trim();
+      if (m) linhas.push(``, `Mensagem:`, m);
+      linhas.push(``, `Enviado a partir do formulário do site www.remopolimeros.com.br (${location.pathname.split("/").pop() || "início"}).`);
+      return { su: `[Site] ${assunto} · ${empresa || nome}`, body: linhas.join("\r\n") };
+    };
+    const enc = encodeURIComponent;
+    const links = c => ({
+      gmail: `https://mail.google.com/mail/?view=cm&fs=1&to=${enc(MAIL)}&su=${enc(c.su)}&body=${enc(c.body)}`,
+      outlook: `https://outlook.office.com/mail/deeplink/compose?to=${enc(MAIL)}&subject=${enc(c.su)}&body=${enc(c.body)}`,
+      app: `mailto:${MAIL}?subject=${enc(c.su)}&body=${enc(c.body)}`
+    });
+    const done = () => {
+      if (ok) {
+        ok.textContent = "Mensagem aberta no seu e-mail. Confira e clique em Enviar; nossa equipe técnica responde em até 1 dia útil.";
+        ok.classList.add("show");
       }
+    };
+    let last = null;
+    pane.addEventListener("click", e => {
+      const a = e.target.closest("[data-via]");
+      if (!a || !last) return;
+      if (a.dataset.via === "copy") {
+        const txt = `Para: ${MAIL}\r\nAssunto: ${last.su}\r\n\r\n${last.body}`;
+        const fim = () => { a.textContent = "Mensagem copiada"; setTimeout(() => { a.textContent = "Copiar mensagem"; }, 2600); done(); };
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(fim, () => { window.prompt("Copie a mensagem:", txt); done(); });
+        else { window.prompt("Copie a mensagem:", txt); done(); }
+        return;
+      }
+      done();
+    });
+    // Qualquer mudança no formulário depois de montar a mensagem refaz os links na hora do clique seguinte
+    form.addEventListener("input", () => { if (!pane.hidden) { last = compose(); const L = links(last); $$("a[data-via]", pane).forEach(a => { a.href = L[a.dataset.via]; }); } });
+    form.addEventListener("submit", e => {
+      e.preventDefault();
+      if (ok) ok.classList.remove("show");
+      const bad = fields.filter(el => !check(el));
+      if (bad.length) { pane.hidden = true; bad[0].focus(); return; }
+      last = compose();
+      const L = links(last);
+      $$("a[data-via]", pane).forEach(a => { a.href = L[a.dataset.via]; });
+      pane.hidden = false;
+      const first = $("a[data-via]", pane);
+      pane.scrollIntoView({ block: "nearest", behavior: motion ? "smooth" : "auto" });
+      if (first) first.focus({ preventScroll: true });
     });
   }
 

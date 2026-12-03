@@ -2729,3 +2729,13 @@ html.lzb main > section ~ section:not(.lz-in), html.lzb main > section ~ section
 html.lzb main > section ~ section:not(.lz-in) *, html.lzb main > section ~ section:not(.lz-in) *::before, html.lzb main > section ~ section:not(.lz-in) *::after,
 html.lzb .contact-band:not(.lz-in), html.lzb .contact-band:not(.lz-in)::before, html.lzb .contact-band:not(.lz-in)::after,
 html.lzb .contact-band:not(.lz-in) *, html.lzb .contact-band:not(.lz-in) *::before, html.lzb .contact-band:not(.lz-in) *::after { background-image: none !important; }
+
+/* ---------- v6.16: formulário envia pelo e-mail da própria pessoa (Gmail, Outlook ou programa de e-mail) ---------- */
+.form-mail { margin-top: 16px; padding: 18px 18px 16px; border: 1px solid var(--yellow); border-radius: var(--radius); }
+.form-mail[hidden] { display: none; }
+.form-mail .fm-t { margin: 0 0 14px; font: 600 15px/1.45 var(--f-sans); }
+.form-mail .fm-btns { display: flex; flex-wrap: wrap; gap: 10px; }
+.form-mail .fm-note { margin: 14px 0 0; font: 13px/1.5 var(--f-mono); opacity: .8; }
+.form-mail .fm-note a { color: inherit; text-decoration: underline; text-underline-offset: 2px; overflow-wrap: anywhere; }
+.cb-panel .form-mail { border-color: var(--night); background: rgba(255, 255, 255, .6); color: var(--ink); }
+@media (max-width: 600px) { .form-mail .fm-btns .btn { flex: 1 1 calc(50% - 5px); justify-content: center; } }
