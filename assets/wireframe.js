@@ -2,6 +2,19 @@
 (function () {
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+  // v6.14 desempenho: as fotos de fundo das seções abaixo da primeira tela só carregam quando a seção chega perto
+  // (o script do <head> põe html.lzb; o CSS zera background-image até a seção ganhar .lz-in)
+  (() => {
+    const root = document.documentElement;
+    window.remoLz = true;
+    if (!root.classList.contains("lzb")) return;
+    if (!("IntersectionObserver" in window)) { root.classList.remove("lzb"); return; }
+    const io = new IntersectionObserver(ens => ens.forEach(en => {
+      if (en.isIntersecting) { en.target.classList.add("lz-in"); io.unobserve(en.target); }
+    }), { rootMargin: "150% 0px 150% 0px" });
+    $$("main > section ~ section, .contact-band").forEach(el => io.observe(el));
+    addEventListener("beforeprint", () => root.classList.remove("lzb"));
+  })();
   const M = window.REMO_MATERIALS || [];
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const finePointer = matchMedia("(hover: hover) and (pointer: fine)").matches;
@@ -11,9 +24,7 @@
   // Sem animação (movimento reduzido no sistema ou GSAP ausente): as esteiras presas à rolagem viram rolagem lateral comum
   if (!motion) {
     document.documentElement.classList.add("no-motion");
-    const tlEl = $("#timeline");
-    if (tlEl) { const sc = document.createElement("div"); sc.className = "tl-scroll"; tlEl.before(sc); sc.append(tlEl); }
-    [[$(".tl-scroll"), "Linha do tempo"], [$("#steps"), "Como trabalhamos"]].forEach(([el, name]) => {
+    [[$("#steps"), "Como trabalhamos"]].forEach(([el, name]) => {
       if (el) { el.tabIndex = 0; el.setAttribute("role", "region"); el.setAttribute("aria-label", name + ", role para o lado"); }
     });
   }
@@ -32,7 +43,11 @@
       const open = nav.classList.toggle("open");
       mt.setAttribute("aria-expanded", String(open));
     });
-    $$("a", nav).forEach(a => a.addEventListener("click", () => { nav.classList.remove("open"); mt.setAttribute("aria-expanded", "false"); }));
+    const closeNav = () => { nav.classList.remove("open"); mt.setAttribute("aria-expanded", "false"); };
+    $$("a", nav).forEach(a => a.addEventListener("click", closeNav));
+    // Menu do celular fecha com Esc e com toque fora dele
+    document.addEventListener("keydown", e => { if (e.key === "Escape" && nav.classList.contains("open")) { closeNav(); mt.focus(); } });
+    document.addEventListener("click", e => { if (nav.classList.contains("open") && !nav.contains(e.target) && !mt.contains(e.target)) closeNav(); });
   }
 
   // ---------- Rolagem suave (Lenis) ----------
@@ -58,6 +73,8 @@
       if (!el) return;
       e.preventDefault();
       scrollToEl(el);
+      // "Pular para o conteúdo": o foco do teclado vai junto para o conteúdo principal
+      if (a.classList.contains("skip-link")) el.focus({ preventScroll: true });
       return;
     }
     // Links para outras páginas do site passam pela transição com a logo
@@ -92,7 +109,7 @@
     last.nodeValue = txt.slice(0, -1);
     last.parentNode.insertBefore(sp, last.nextSibling);
   };
-  $$("main h1, main h2, .contact-band h2, .rail h2").forEach(h => { if (!h.closest(".lgc") && !h.classList.contains("ph-big")) pt(h); });
+  $$("main h1, main h2, .contact-band h2, .rail h2").forEach(h => pt(h));
 
   // ---------- Passar o mouse com intenção ----------
   // Quando a página rola, os itens passam por baixo do cursor parado e o navegador dispara "mouse entrou". Aqui o item só
@@ -118,7 +135,7 @@
     if (!header) return;
     const hit = document.elementsFromPoint(innerWidth / 2, header.offsetHeight / 2).find(e => !header.contains(e) && e.closest("section, footer"));
     const sec = hit && hit.closest("section, footer");
-    header.classList.toggle("on-dark", !!sec && !sec.matches(".light, .lgc, .footer, .hero, .page-hero, .px-band") && !hit.closest(".env3-stage"));
+    header.classList.toggle("on-dark", !!sec && !sec.matches(".light, .footer, .hero, .page-hero") && !hit.closest(".env3-stage"));
   };
   const onScroll = y => {
     if (header) header.classList.toggle("scrolled", y > 60);
@@ -277,7 +294,9 @@
     if (!motion || arrived) { pre.remove(); endIntro(); heroIn(); }
     else {
       if (lenis) lenis.stop();
-      const short = sessionStorage.getItem("remo-intro") === "1";
+      // sessionStorage pode estar bloqueado: a abertura não pode travar por isso
+      let short = false;
+      try { short = sessionStorage.getItem("remo-intro") === "1"; } catch (e) {}
       try { sessionStorage.setItem("remo-intro", "1"); } catch (e) {}
       const d = short ? 0.5 : 1;
       // Abertura igual à folha de transição: marca empilhada, destino e pontilhado (v6.10: sem moléculas, o canvas saiu do HTML)
@@ -342,14 +361,20 @@
     // Só entram as fotos que existem; sem fotos, fica o campo de grânulos
     // v5.96: no desktop entra a versão 2K (data-hd); no celular, a de 1376 px (data-src)
     const slideHD = matchMedia("(min-width: 901px)").matches;
-    Promise.all(all.map(sl => new Promise(ok => {
+    // v6.14: as outras fotos só começam a baixar depois da primeira, que vem pré-carregada no <head>
+    const loadSlide = sl => new Promise(ok => {
       const img = new Image();
       const url = (slideHD && sl.dataset.hd) || sl.dataset.src;
       // A primeira foto aparece assim que carrega, sem esperar as outras quatro
       img.onload = () => { sl.style.backgroundImage = `url(${url})`; if (sl === all[0]) sl.classList.add("on"); ok(sl); };
       img.onerror = () => { sl.remove(); ok(null); };
       img.src = url;
-    }))).then(list => {
+    });
+    const first = loadSlide(all[0]);
+    // v6.14: as outras quatro só começam depois do load da página (a primeira troca é aos 8 s), para não atrasar o resto
+    const loaded = new Promise(ok => document.readyState === "complete" ? ok() : addEventListener("load", ok, { once: true }));
+    const rest = Promise.all([first, loaded]);
+    Promise.all([first, ...all.slice(1).map(sl => rest.then(() => loadSlide(sl)))]).then(list => {
       const slides = list.filter(Boolean);
       if (!slides.length) { sector.remove(); startField(); return; }
       document.querySelector(".hero").classList.add("has-photos");
@@ -493,7 +518,7 @@
     if (reduced) { on = true; if (avoid) { scan(); for (let k = 0; k < 40; k++) draw(); } else draw(); } else loop();
   };
   // Toda seção azul-escura sem foto de fundo ganha a rede de moléculas em negativo, com nós em hexágono
-  $$("main section:not(.light):not(.hero):not(.page-hero):not(.px-band):not(.lgc):not(.day2):not([data-mol])").forEach(sec => sec.setAttribute("data-mol", ""));
+  $$("main section:not(.light):not(.hero):not(.page-hero):not(.day2):not([data-mol])").forEach(sec => sec.setAttribute("data-mol", ""));
   $$("[data-mol]").forEach(host => molField(host));
 
   // ---------- Molécula fixa dos manifestos (feita da textura: hexágonos pequenos e ligações) ----------
@@ -710,46 +735,11 @@
         }
       });
     }
-    // História, seção LG Chem: fotos do mosaico entram em cortina e têm leve paralaxe
-    const lgm = $(".lgc-mosaic");
-    if (lgm) {
-      const tiles = $$(".lgc-ph", lgm);
-      gsap.set(tiles, { clipPath: "inset(100% 0 0 0)" });
-      ScrollTrigger.batch(tiles, { start: "top 92%", once: true, onEnter: b => gsap.to(b, { clipPath: "inset(0% 0 0 0)", duration: 1.3, ease: "expo.inOut", stagger: 0.1 }) });
-      tiles.forEach(tile => gsap.fromTo($("i", tile), { yPercent: -6 }, { yPercent: 6, ease: "none", scrollTrigger: { trigger: tile, start: "top bottom", end: "bottom top", scrub: true } }));
-      // Destaque que percorre o mosaico: uma foto por vez em cor, as outras apagadas; o mouse fixa a foto
-      let hi = 0, hold = false, lgT = null;
-      const setHi = i => tiles.forEach((t, k) => t.classList.toggle("hi", k === i));
-      lgm.classList.add("cycle"); setHi(0);
-      tiles.forEach((t, i) => { t.addEventListener("mouseenter", () => { hold = true; hi = i; setHi(i); }); t.addEventListener("mouseleave", () => { hold = false; }); });
-      ScrollTrigger.create({ trigger: lgm, start: "top 85%", end: "bottom 15%", onToggle: sT => { clearInterval(lgT); if (sT.isActive) lgT = setInterval(() => { if (!hold && !document.hidden) { hi = (hi + 1) % tiles.length; setHi(hi); } }, 2600); } });
-      // Título sublinhado em vermelho e linha dos fatos que se desenha da esquerda para a direita
-      const lgSec = lgm.closest(".lgc"), lgFacts = $(".lgc-facts", lgSec);
-      lgSec.classList.add("anim");
-      ScrollTrigger.create({ trigger: lgSec, start: "top 70%", once: true, onEnter: () => lgSec.classList.add("in") });
-      if (lgFacts) ScrollTrigger.create({ trigger: lgFacts, start: "top 88%", once: true, onEnter: () => lgFacts.classList.add("in") });
-      // Ponte Coreia-Brasil: o arco se desenha uma vez; o ponto só corre com a ponte na tela
-      const lgBridge = $(".lgc-bridge", lgSec);
-      if (lgBridge) {
-        ScrollTrigger.create({ trigger: lgBridge, start: "top 85%", once: true, onEnter: () => lgBridge.classList.add("in") });
-        ScrollTrigger.create({ trigger: lgBridge, start: "top bottom", end: "bottom top", onToggle: sT => lgBridge.classList.toggle("live", sT.isActive) });
-      }
-    }
     // Sobre, Quem faz a Remo: a foto de fundo desliza de leve com a rolagem (v6.10)
     $$(".vis .vis-media").forEach(m => gsap.fromTo(m, { yPercent: -5 }, { yPercent: 5, ease: "none", scrollTrigger: { trigger: m.parentElement, start: "top bottom", end: "bottom top", scrub: true } }));
-    $$(".px-band .px-media").forEach(m => {
-      gsap.fromTo(m, { yPercent: -10 }, { yPercent: 10, ease: "none", scrollTrigger: { trigger: m.parentElement, start: "top bottom", end: "bottom top", scrub: true } });
-    });
     $$(".contact-band .cb-media").forEach(m => {
       gsap.fromTo(m, { scale: 1.15 }, { scale: 1, ease: "none", scrollTrigger: { trigger: m.parentElement, start: "top bottom", end: "bottom bottom", scrub: true } });
     });
-  }
-
-  // ---------- Onde atuamos: as horas do dia acendem no centro da tela ----------
-  const dayRows = $$("#day li");
-  if (dayRows.length) {
-    if (motion) dayRows.forEach(li => ScrollTrigger.create({ trigger: li, start: "top 56%", end: "bottom 44%", toggleClass: "on" }));
-    else dayRows.forEach(li => li.classList.add("on"));
   }
 
   // ---------- Cards de segmentos e do meio ambiente entram em cascata ----------
@@ -769,12 +759,6 @@
     gsap.from($$(".eyebrow, .crumbs", ph), { y: 20, opacity: 0, duration: 0.9, ease: "expo.out", stagger: 0.08 });
     if ($(".h-sep", ph)) gsap.from($(".h-sep", ph), { scaleX: 0, duration: 1, ease: "expo.inOut", delay: 0.5 });
     if ($(".page-cue", ph)) gsap.fromTo($(".page-cue", ph), { y: 20, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 1, ease: "expo.out", delay: 0.9, clearProps: "opacity,visibility,transform" });
-  });
-
-  // ---------- Palavra grande das aberturas: letras sobem ----------
-  $$(".ph-big").forEach(big => {
-    big.innerHTML = [...big.textContent].map(c => c === " " ? " " : `<span class="ch">${c}</span>`).join("");
-    if (motion) gsap.from($$(".ch", big), { yPercent: 115, rotate: 6, duration: 1.1, ease: "expo.out", stagger: 0.05, delay: big.closest(".hero") ? 0.2 : 0.1 });
   });
 
   // ---------- Hero e aberturas: subtítulo com a mesma largura da linha grande do título ----------
@@ -944,47 +928,6 @@
     const mm = gsap.matchMedia();
     mm.add("(min-width: 901px)", () => {
       const undo = [];
-      const tlEl = $("#timeline");
-      if (tlEl) {
-        const dist = () => Math.max(0, tlEl.scrollWidth - innerWidth);
-        // O bloco prende logo abaixo do menu fixo (antes prendia no topo e o título ficava atrás do menu),
-        // e as fotos encolhem o que for preciso para o marco inteiro caber na altura da tela
-        const hdrEl = $(".site-header"), pinTop = () => (hdrEl ? hdrEl.offsetHeight : 64) + 22;
-        const fit = () => {
-          tlEl.style.removeProperty("--tl-img");
-          const img = $(".tl-img", tlEl);
-          if (!img) return;
-          const over = tlEl.offsetTop + tlEl.offsetHeight - (innerHeight - pinTop() - 18);
-          if (over > 0) tlEl.style.setProperty("--tl-img", Math.max(64, Math.round(img.offsetHeight - over)) + "px");
-        };
-        const st = { trigger: "#tl-pin", start: () => "top " + pinTop(), end: () => "+=" + dist(), pin: true, scrub: 1, invalidateOnRefresh: true };
-        // Foco: o marco da vez fica em tamanho cheio e nítido, os vizinhos encolhem e perdem contraste;
-        // o ano do marco ativo aparece grande e discreto ao fundo
-        // A linha é o elemento vivo: o preenchimento e o ponto com brilho andam de marco em marco com a rolagem,
-        // e o texto ao lado do título conta a fase da empresa no ano da vez
-        const tls = $$(".tl", tlEl), fill = $("#tl-fill"), cur = $("#tl-cursor"), n = tls.length;
-        const phase = $("#tl-phase"), phL = $("#tl-phase-l"), phT = $("#tl-phase-t"), phN = $("#tl-phase-n");
-        let last = -1, swapT;
-        const focus = p => {
-          const c = p * (n - 1), on = Math.round(c), i0 = Math.floor(c), i1 = Math.min(n - 1, i0 + 1);
-          tls.forEach((el, i) => { el.style.setProperty("--f", Math.max(0, 1 - Math.abs(i - c) / 1.7).toFixed(3)); el.classList.toggle("on", i === on); el.classList.toggle("done", i < on); });
-          const x = tls[i0].offsetLeft + (tls[i1].offsetLeft - tls[i0].offsetLeft) * (c - i0) + 6;
-          if (cur) cur.style.transform = `translate3d(${x}px, 0, 0)`;
-          if (fill) fill.style.transform = `scaleX(${(x / tlEl.scrollWidth).toFixed(5)})`;
-          if (phase && on !== last) {
-            last = on;
-            const el = tls[on], set = () => { phL.textContent = $(".y", el).textContent + " · " + el.dataset.phase; phT.textContent = $(".tl-more", el).textContent; phN.textContent = `Marco ${String(on + 1).padStart(2, "0")} / ${String(n).padStart(2, "0")}`; phase.classList.remove("out"); };
-            clearTimeout(swapT);
-            if (phase.classList.contains("ready")) { phase.classList.add("out"); swapT = setTimeout(set, 240); } else { set(); phase.classList.add("ready"); }
-          }
-        };
-        tlEl.classList.add("tl-focus"); tlEl.closest("section").classList.add("tl-live");
-        fit();
-        ScrollTrigger.addEventListener("refreshInit", fit);
-        undo.push(() => { ScrollTrigger.removeEventListener("refreshInit", fit); tlEl.style.removeProperty("--tl-img"); tlEl.classList.remove("tl-focus"); tlEl.closest("section").classList.remove("tl-live"); });
-        gsap.to(tlEl, { x: () => -dist(), ease: "none", scrollTrigger: { ...st, onUpdate: sT => focus(sT.progress), onRefresh: sT => focus(sT.progress) } });
-        focus(0);
-      }
       const steps = $("#steps");
       if (steps) {
         const dist = () => steps.scrollWidth - innerWidth;
@@ -1040,93 +983,6 @@
   }
 
 
-  // ---------- Grânulo 3D (Three.js): card flutuante do índice de materiais ----------
-  // Devolve null sem WebGL; quem chama mantém o fallback.
-  function makePellet3D(box, cvs, opts = {}) {
-    if (!box || !cvs || !window.THREE) return null;
-    let renderer;
-    try { renderer = new THREE.WebGLRenderer({ canvas: cvs, antialias: true, alpha: true }); } catch (e) { return null; }
-    renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
-    renderer.outputEncoding = THREE.sRGBEncoding;
-    const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 50);
-    camera.position.set(0, 0.4, opts.distance || 7);
-
-    // Perfil de um pellet cilíndrico com bordas arredondadas, girado em torno do eixo
-    const R = 1, Hh = 0.62, e = 0.34, pts = [new THREE.Vector2(0, -Hh)];
-    for (let i = 0; i <= 8; i++) { const t = (i / 8) * Math.PI / 2; pts.push(new THREE.Vector2(R - e + Math.sin(t) * e, -Hh + e - Math.cos(t) * e)); }
-    for (let i = 0; i <= 8; i++) { const t = (i / 8) * Math.PI / 2; pts.push(new THREE.Vector2(R - e + Math.cos(t) * e, Hh - e + Math.sin(t) * e)); }
-    pts.push(new THREE.Vector2(0, Hh));
-    const geo = new THREE.LatheGeometry(pts, 64);
-    geo.computeVertexNormals();
-
-    const mat = new THREE.MeshPhysicalMaterial({ color: new THREE.Color(0xe8e4d8).convertSRGBToLinear(), roughness: 0.28, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.15, transparent: true, opacity: 1 });
-    const main = new THREE.Mesh(geo, mat);
-    main.rotation.set(0.9, 0, 0.35);
-    const group = new THREE.Group();
-    group.add(main);
-
-    const small = [];
-    if (opts.orbit) for (let i = 0; i < 7; i++) {
-      const m = new THREE.Mesh(geo, mat);
-      m.scale.setScalar(0.14 + Math.random() * 0.12);
-      m.userData = { a: (i / 7) * Math.PI * 2, r: 1.9 + Math.random() * 0.5, y: (Math.random() - 0.5) * 1.6, sp: 0.15 + Math.random() * 0.2, rx: Math.random() * 3, ry: Math.random() * 3 };
-      group.add(m); small.push(m);
-    }
-    scene.add(group);
-
-    scene.add(new THREE.HemisphereLight(0xf4f5f7, opts.light ? 0x9aa3b5 : 0x050b1a, 0.55));
-    const key = new THREE.DirectionalLight(0xffffff, 1.05); key.position.set(3, 4, 5); scene.add(key);
-    const rim = new THREE.PointLight(0xffd100, opts.light ? 0.5 : 1.2, 20); rim.position.set(-4, -1.5, -2); scene.add(rim);
-    const fillL = new THREE.PointLight(0x7fa8ff, 0.5, 20); fillL.position.set(-3, 3, 4); scene.add(fillL);
-
-    const target = { color: new THREE.Color(0xe8e4d8).convertSRGBToLinear(), a: 1 };
-    let dragging = false, lx = 0, ly = 0, vx = 0.004, vy = 0, rotY = 0, rotX = 0.15, spin = 0, hx = 0, hy = 0;
-    box.addEventListener("pointerdown", ev => { dragging = true; lx = ev.clientX; ly = ev.clientY; box.setPointerCapture(ev.pointerId); });
-    box.addEventListener("pointermove", ev => {
-      const r = box.getBoundingClientRect();
-      hx = (ev.clientX - r.left) / r.width - 0.5; hy = (ev.clientY - r.top) / r.height - 0.5;
-      if (!dragging) return;
-      vx = (ev.clientX - lx) * 0.006; vy = (ev.clientY - ly) * 0.006; lx = ev.clientX; ly = ev.clientY;
-      rotY += vx; rotX = Math.max(-1, Math.min(1, rotX + vy));
-    });
-    const up = () => { dragging = false; };
-    box.addEventListener("pointerup", up); box.addEventListener("pointercancel", up);
-    box.addEventListener("pointerleave", () => { hx = hy = 0; });
-
-    const resize = () => {
-      const w = box.clientWidth, h = box.clientHeight;
-      if (!w || !h) return;
-      renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
-    };
-    resize(); addEventListener("resize", resize);
-
-    let visible = false, t0 = performance.now();
-    const api = { mat, target, onFrame: null, spin: () => { spin += 2.4; } };
-    new IntersectionObserver(([en]) => { visible = en.isIntersecting; if (visible) resize(); }).observe(box);
-    const frame = now => {
-      requestAnimationFrame(frame);
-      if (!visible || api.paused) return;
-      const dt = Math.min(0.05, (now - t0) / 1000); t0 = now;
-      if (!dragging && !reduced) { vx += (0.004 - vx) * 0.04; vy *= 0.92; rotY += vx; }
-      if (spin > 0.001) { const d = spin * 0.08; rotY += d; spin -= d; }
-      group.rotation.y = rotY + hx * 0.4;
-      group.rotation.x = rotX + hy * 0.3;
-      main.position.y = reduced ? 0 : Math.sin(now / 900) * 0.08;
-      small.forEach(m => {
-        const u = m.userData; if (!reduced) u.a += u.sp * dt;
-        m.position.set(Math.cos(u.a) * u.r, u.y + Math.sin(u.a * 2) * 0.15, Math.sin(u.a) * u.r * 0.6);
-        m.rotation.set(u.rx + u.a, u.ry + u.a * 0.7, 0);
-      });
-      mat.color.lerp(target.color, 0.12);
-      mat.opacity += (target.a - mat.opacity) * 0.12;
-      mat.depthWrite = mat.opacity > 0.9;
-      if (api.onFrame) api.onFrame(now);
-      renderer.render(scene, camera);
-    };
-    requestAnimationFrame(frame);
-    return api;
-  }
 
   // ---------- Índice que abre ao clicar (Produtos e Tecnologias) ----------
   // Uma linha aberta por vez; altura animada; a foto (.mi-media) entra como cortina.
@@ -1185,8 +1041,6 @@
 
     matAccordion(idx);
   }
-  // Tecnologias: efeitos de cor e faixas de dureza usam o mesmo índice (HTML estático)
-  $$(".fx-index, .hard-index").forEach(matAccordion);
 
   // ---------- Valores: visão centralizada no topo da seção escura ----------
   const vmi = $(".vm-intro");
@@ -1338,6 +1192,7 @@
     const title = $("#vr-title"), proof = $("#vr-proof"), cota = $("#vr-cota"), cur = $("#vr-cur");
     const media = $("#vr-media"), card = $(".vr-card", vr), inner = $(".vr-in", vr), wipe = $(".vr-wipe", vr), ind = $(".vr-ind", vr), list = $(".vr-list", vr);
     let i = 0, tl = null;
+    const live = card && card.hasAttribute("aria-live") ? card : null;
     // O separador sob o título cresce a cada valor, como uma barra de progresso (mesma ideia do compromisso ambiental)
     const vsep = $("#vr-sep");
     // Troca automática a cada 6 s (barra de progresso no card); pausa no hover/foco e fora da tela
@@ -1347,14 +1202,16 @@
       if (!motion || !bar) return;
       if (tw) tw.kill();
       gsap.set(bar, { scaleX: 0 });
-      tw = gsap.to(bar, { scaleX: 1, duration: 6, ease: "none", paused: !visible || paused || !desk.matches, onComplete: () => show((i + 1) % items.length) });
+      tw = gsap.to(bar, { scaleX: 1, duration: 6, ease: "none", paused: !visible || paused || !desk.matches, onComplete: () => { if (live) live.setAttribute("aria-live", "off"); show((i + 1) % items.length); } });
     };
     const sync = () => { if (tw) (visible && !paused && desk.matches) ? tw.resume() : tw.pause(); };
     // Indicador que desliza até o valor ativo na lista
     const moveInd = (anim = true) => {
       const li = items[i].parentElement;
       const v = { y: li.offsetTop, height: li.offsetHeight };
-      if (anim && motion) gsap.to(ind, { ...v, duration: 0.7, ease: "expo.out", overwrite: true }); else gsap.set(ind, v);
+      if (anim && motion) gsap.to(ind, { ...v, duration: 0.7, ease: "expo.out", overwrite: true });
+      else if (hasGsap) gsap.set(ind, v);
+      else { ind.style.transform = `translateY(${v.y}px)`; ind.style.height = v.height + "px"; }
     };
     const show = n => {
       if (n === i) return;
@@ -1384,7 +1241,8 @@
     addEventListener("resize", () => moveInd(false));
     // O usuário escolhe: clique, ou passar o mouse com intenção (rolar a página com o cursor parado em cima não troca)
     items.forEach((b, n) => {
-      b.addEventListener("click", () => show(n));
+      // Troca pedida pela pessoa é anunciada ao leitor de tela; a troca automática, não
+      b.addEventListener("click", () => { if (live) live.setAttribute("aria-live", "polite"); show(n); });
       if (finePointer) hoverIntent(b, () => show(n));
     });
     const grid = $(".vr-grid", vr);
@@ -1415,18 +1273,6 @@
         .fromTo(card, { clipPath: "inset(100% 0 0 0 round 10px)", y: 60 }, { clipPath: "inset(0% 0 0 0 round 10px)", y: 0, duration: 1.3, ease: "expo.inOut" }, 0.2)
         .from($$(".vr-cota, .vr-title, .vr-lbl, .vr-proof, .vr-foot", card), { y: 30, opacity: 0, duration: 0.9, ease: "expo.out", stagger: 0.07 }, 0.8);
     }
-  }
-
-  // ---------- Guia de seleção: tabela segmento x exigência ----------
-  const mx = $("#matrix");
-  if (mx) {
-    const SEG = [["automotivo", "Automotivo"], ["eletro", "Eletroeletrônicos"], ["linha-branca", "Linha branca"], ["construcao", "Construção civil"], ["embalagens", "Embalagens e cosméticos"]];
-    const REQ = [["impacto", "Impacto"], ["chama", "Anti-chama"], ["transparencia", "Transparência"], ["temperatura", "Alta temperatura"], ["rigidez", "Rigidez"], ["uv", "Externo (UV)"]];
-    const cell = (seg, req) => M.filter(m => m.segments.includes(seg) && m.props.includes(req))
-      .map(m => `<a href="produto.html?linha=${m.id}" data-cursor="Ver">${m.name}</a>`).join("") || '<span class="none">Consulte</span>';
-    mx.innerHTML = `<thead><tr><th scope="col"><span class="mono">Segmento / exigência</span></th>${REQ.map(r => `<th scope="col">${r[1]}</th>`).join("")}</tr></thead>
-      <tbody>${SEG.map(s => `<tr><th scope="row">${s[1]}</th>${REQ.map(r => `<td>${cell(s[0], r[0])}</td>`).join("")}</tr>`).join("")}</tbody>`;
-    if (motion) gsap.from($$("tbody tr", mx), { y: 30, opacity: 0, duration: 0.8, ease: "expo.out", stagger: 0.08, scrollTrigger: { trigger: mx, start: "top 85%" } });
   }
 
   // ---------- Produtos: comparar até 3 linhas a partir do índice ----------
@@ -1670,132 +1516,6 @@
       return () => undoHx.forEach(f => f());
     });
   }
-  // Prévia dos termos do resumo: foto e legenda seguindo o cursor (só com mouse)
-  const hxPrev = $("#hx-prev");
-  if (hxPrev && finePointer) {
-    const pic = $("i", hxPrev), cap = $("span", hxPrev);
-    const move = e => {
-      const x = Math.min(e.clientX + 22, innerWidth - 262), y = e.clientY + 26 + 200 > innerHeight ? e.clientY - 210 : e.clientY + 26;
-      hxPrev.style.setProperty("--px", x + "px"); hxPrev.style.setProperty("--py", y + "px");
-    };
-    $$(".hx-term").forEach(a => {
-      new Image().src = a.dataset.img;
-      a.addEventListener("pointerenter", e => { pic.style.backgroundImage = `url(${a.dataset.img})`; cap.textContent = a.dataset.cap; move(e); hxPrev.classList.add("show"); });
-      a.addEventListener("pointermove", move);
-      a.addEventListener("pointerleave", () => hxPrev.classList.remove("show"));
-    });
-    addEventListener("scroll", () => hxPrev.classList.remove("show"), { passive: true });
-  }
-
-  // ---------- História, "A Remo em resumo" (v6.03): frases que acendem com a rolagem, molécula na margem e prévia dos termos ----------
-  const rsm = $("#rsm");
-  if (rsm) {
-    const sents = $$(".rsm-s", rsm), paras = $$(".rsm-p", rsm), rail = $(".rsm-rail", rsm);
-    // v6.05: palco com anos. A barra de anos troca o marco; sem interação, avança sozinho a cada 7 s
-    if (rsm.classList.contains("rsm-tabs")) {
-      sents.forEach(s => s.classList.add("on"));
-      const tabs = $$(".rsm-yr", rsm), count = $("#rsm-count"), DUR = 7;
-      let cur = 0, seen = false, hold = false, tw = null;
-      const bar = n => $("i", tabs[n]);
-      const run = () => {
-        if (tw) tw.kill();
-        tabs.forEach((_, n) => { if (hasGsap) gsap.set(bar(n), { scaleX: 0 }); });
-        if (!motion || !hasGsap) return;
-        if (!seen || hold) { gsap.set(bar(cur), { scaleX: 1 }); return; }
-        tw = gsap.to(bar(cur), { scaleX: 1, duration: DUR, ease: "none", onComplete: () => go((cur + 1) % paras.length) });
-      };
-      const go = (n, focus) => {
-        cur = n;
-        paras.forEach((p, k) => { p.classList.toggle("on", k === n); p.hidden = k !== n; });
-        tabs.forEach((b, k) => { b.classList.toggle("on", k === n); b.classList.toggle("done", k < n); b.setAttribute("aria-selected", String(k === n)); b.tabIndex = k === n ? 0 : -1; });
-        if (count) count.textContent = String(n + 1).padStart(2, "0") + " / " + String(paras.length).padStart(2, "0");
-        if (motion && hasGsap) {
-          const p = paras[n];
-          gsap.fromTo($(".rsm-ph i", p), { scale: 1.12 }, { scale: 1, duration: 1.4, ease: "expo.out" });
-          gsap.fromTo($(".rsm-ph", p), { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 1, ease: "expo.inOut" });
-          gsap.fromTo([$(".rsm-when", p), $("p", p)], { y: 22, opacity: 0 }, { y: 0, opacity: 1, duration: .8, ease: "expo.out", stagger: .08, delay: .15 });
-        }
-        // no celular a barra de anos rola de lado: mantém o ano ativo à vista
-        const tb = tabs[n], box = tb.parentElement;
-        if (box.scrollWidth > box.clientWidth) box.scrollTo({ left: tb.offsetLeft - (box.clientWidth - tb.offsetWidth) / 2, behavior: motion ? "smooth" : "auto" });
-        if (focus) tb.focus({ preventScroll: true });
-        run();
-      };
-      tabs.forEach((b, n) => {
-        b.addEventListener("click", () => { hold = true; go(n); });
-        b.addEventListener("keydown", e => {
-          if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
-          e.preventDefault(); hold = true; go((cur + (e.key === "ArrowRight" ? 1 : paras.length - 1)) % paras.length, true);
-        });
-      });
-      const prevB = $("#rsm-prev-b"), nextB = $("#rsm-next-b");
-      if (prevB) prevB.addEventListener("click", () => { hold = true; go((cur + paras.length - 1) % paras.length); });
-      if (nextB) nextB.addEventListener("click", () => { hold = true; go((cur + 1) % paras.length); });
-      // Pausa com o mouse em cima; volta a andar quando o mouse sai (a menos que o visitante tenha escolhido um ano)
-      let picked = false;
-      rsm.addEventListener("click", e => { if (e.target.closest(".rsm-yr, .rsm-nav")) picked = true; });
-      rsm.addEventListener("pointerenter", () => { hold = true; run(); });
-      rsm.addEventListener("pointerleave", () => { hold = picked; run(); });
-      new IntersectionObserver(([en]) => { seen = en.isIntersecting; run(); }, { threshold: .35 }).observe(rsm);
-      go(0);
-    }
-    else if (reduced) { sents.forEach(s => s.classList.add("on")); paras.forEach(p => p.classList.add("on")); rail.style.setProperty("--rsm-k", 1); }
-    else {
-      let raf = 0;
-      const read = () => {
-        raf = 0;
-        const line = innerHeight * .68; // a "linha de leitura": o que passou dela está lido
-        sents.forEach(s => s.classList.toggle("on", s.getBoundingClientRect().top < line));
-        paras.forEach(p => p.classList.toggle("on", p.getBoundingClientRect().top < line));
-        const r = rail.getBoundingClientRect();
-        rail.style.setProperty("--rsm-k", Math.max(0, Math.min(1, (line - r.top) / r.height)).toFixed(3));
-      };
-      const ask = () => { if (!raf) raf = requestAnimationFrame(read); };
-      addEventListener("scroll", ask, { passive: true }); addEventListener("resize", ask);
-      if (lenis) lenis.on("scroll", ask);
-      read();
-    }
-    // Prévia: foto e legenda do termo, seguindo o cursor (só com mouse)
-    const prev = $("#rsm-prev");
-    if (prev && finePointer) {
-      const pic = $("i", prev), cap = $("span", prev);
-      const move = e => {
-        const x = Math.min(e.clientX + 22, innerWidth - 262), y = e.clientY + 26 + 200 > innerHeight ? e.clientY - 210 : e.clientY + 26;
-        prev.style.setProperty("--px", x + "px"); prev.style.setProperty("--py", y + "px");
-      };
-      $$(".rsm-term", rsm).forEach(a => {
-        new Image().src = a.dataset.img;
-        a.addEventListener("pointerenter", e => { pic.style.backgroundImage = `url(${a.dataset.img})`; cap.textContent = a.dataset.cap; move(e); prev.classList.add("show"); });
-        a.addEventListener("pointermove", move);
-        a.addEventListener("pointerleave", () => prev.classList.remove("show"));
-      });
-      addEventListener("scroll", () => prev.classList.remove("show"), { passive: true });
-    }
-  }
-
-  const rsGrid = $("#rs-grid");
-  if (rsGrid) {
-    const SY = [["In", "Integridade"], ["Ib", "Indústria brasileira"], ["Ét", "Ética"], ["Co", "Compromisso"], ["Ag", "Agilidade"], ["Ef", "Eficiência"], ["Cf", "Confiança"], ["Fl", "Flexibilidade"], ["Qu", "Qualidade"], ["Pe", "Persistência"]];
-    const sym = $("#rs-sym"), symn = $("#rs-symn"), tests = $$(".rs-tests i", rsGrid), v = $("video", rsGrid), box = sym.parentElement;
-    const lite = reduced || !!(navigator.connection && navigator.connection.saveData);
-    let k = 0, timer = null;
-    const tick = () => {
-      k++;
-      box.classList.add("out");
-      setTimeout(() => { const s2 = SY[k % SY.length]; sym.textContent = s2[0]; symn.textContent = s2[1]; box.classList.remove("out"); }, 320);
-      tests.forEach((el, i) => el.classList.toggle("on", i === k % tests.length));
-    };
-    new IntersectionObserver(([en]) => {
-      rsGrid.classList.toggle("live", en.isIntersecting && !reduced);
-      clearInterval(timer); timer = null;
-      if (en.isIntersecting && !reduced) timer = setInterval(tick, 2400);
-      if (v && !lite) {
-        if (en.isIntersecting) { if (!v.getAttribute("src")) { v.addEventListener("playing", () => v.classList.add("ready"), { once: true }); v.src = v.dataset.src; } const p = v.play(); if (p) p.catch(() => {}); }
-        else v.pause();
-      }
-    }, { threshold: .15 }).observe(rsGrid);
-  }
-
   // ---------- Formulário ----------
   const form = $("#contact-form");
   if (form) {
@@ -1814,18 +1534,75 @@
       if (pre) { $("#prefill-txt").textContent = "Assunto já escolhido: " + (t === "documentacao" && has(docSel, d) ? docSel.selectedOptions[0].textContent : tipo.selectedOptions[0].textContent); pre.classList.add("show"); }
     }
     if (tipo) { tipo.addEventListener("change", () => { if (pre) pre.classList.remove("show"); syncTipo(); }); syncTipo(); }
-    const lgpd = $("#lgpd");
-    form.addEventListener("submit", e => {
+    // Envio para enviar.php (resposta JSON {ok, erro}); t0 marca quando a página abriu (proteção contra robôs)
+    const ok = $("#form-ok"), btn = $('button[type="submit"]', form), t0 = form.elements.t0, opened = Date.now();
+    const MAIL = "remo@remopolimeros.com.br", FALHA = `Não foi possível enviar agora. Escreva para ${MAIL}.`;
+    if (t0) t0.value = String(opened);
+    let err = $("#form-err");
+    if (!err) {
+      err = document.createElement("div");
+      err.id = "form-err"; err.className = "form-err"; err.setAttribute("role", "alert"); err.setAttribute("aria-live", "assertive");
+      (ok || btn).insertAdjacentElement("afterend", err);
+    }
+    const showErr = txt => {
+      // Texto vindo do servidor entra como texto; só o e-mail da Remo vira link
+      err.textContent = "";
+      txt.split(MAIL).forEach((part, i) => {
+        if (i) { const a = document.createElement("a"); a.href = "mailto:" + MAIL; a.textContent = MAIL; err.appendChild(a); }
+        err.appendChild(document.createTextNode(part));
+      });
+      err.classList.add("show");
+    };
+    const hideErr = () => { err.classList.remove("show"); err.textContent = ""; };
+    // Validação própria: campo só com espaços não vale; e-mail precisa de domínio com ponto (nome@empresa.com.br)
+    const EMAIL = /^[^\s@]+@[^\s@.]+(\.[^\s@.]+)+$/;
+    const box = el => el.type === "checkbox" ? el.parentElement : el.closest(".field");
+    const check = el => {
+      let bad = false;
+      if (el.type === "checkbox") bad = !el.checked;
+      else if (!el.value.trim()) bad = true;
+      else if (el.type === "email") bad = !EMAIL.test(el.value.trim());
+      el.setCustomValidity(bad ? "invalido" : "");
+      el.setAttribute("aria-invalid", String(bad));
+      box(el).classList.toggle("bad", bad);
+      return !bad;
+    };
+    const fields = $$("[required]", form).filter(el => el.tagName !== "SELECT");
+    fields.forEach(el => el.addEventListener(el.type === "checkbox" ? "change" : "input", () => {
+      if (el.getAttribute("aria-invalid") === "true") check(el);
+    }));
+    let sending = false;
+    form.addEventListener("submit", async e => {
       e.preventDefault();
-      const bad = $$("[required]", form).filter(el => !el.checkValidity());
-      lgpd.parentElement.classList.toggle("bad", !lgpd.checked);
-      lgpd.setAttribute("aria-invalid", String(!lgpd.checked));
-      if (bad.length) {
-        bad.forEach(el => { el.focus(); el.blur(); });
-        bad[0].focus();
-        return;
+      if (sending) return;
+      if (ok) ok.classList.remove("show");
+      hideErr();
+      const bad = fields.filter(el => !check(el));
+      if (bad.length) { bad[0].focus(); return; }
+      sending = true;
+      const label = btn.innerHTML;
+      btn.disabled = true; btn.setAttribute("aria-busy", "true"); btn.textContent = "Enviando...";
+      try {
+        const fd = new FormData(form);
+        fd.set("dt", String(Date.now() - opened));
+        fd.set("pagina", location.href);
+        const r = await fetch(form.action, { method: "POST", body: fd, headers: { Accept: "application/json" } });
+        let data = r;
+        if (r && typeof r.json === "function") { try { data = await r.json(); } catch (_) { data = null; } }
+        if (r && r.ok && data && data.ok === true) {
+          form.reset();
+          if (t0) t0.value = String(opened);
+          if (pre) pre.classList.remove("show");
+          if (tipo) syncTipo();
+          fields.forEach(el => { el.setCustomValidity(""); el.removeAttribute("aria-invalid"); box(el).classList.remove("bad"); });
+          if (ok) ok.classList.add("show");
+        } else showErr(data && typeof data.erro === "string" && data.erro ? data.erro : FALHA);
+      } catch (_) {
+        showErr(FALHA);
+      } finally {
+        sending = false;
+        btn.disabled = false; btn.removeAttribute("aria-busy"); btn.innerHTML = label;
       }
-      $("#form-ok").classList.add("show");
     });
   }
 
@@ -1834,7 +1611,54 @@
   if (pp) {
     const id = new URLSearchParams(location.search).get("linha") || "abs";
     const m = M.find(x => x.id === id) || M[0];
-    document.title = `${m.name} · Remo Polímeros · Wireframe v6.13`;
+    document.title = `${m.name} | Remo Polímeros`;
+    // SEO da linha aberta: descrição, endereço canônico, Open Graph e dados estruturados (Product, BreadcrumbList e WebPage)
+    (() => {
+      const SITE = "https://www.remopolimeros.com.br/", url = `${SITE}produto.html?linha=${m.id}`, img = `${SITE}assets/img/pd-${m.id}.webp`;
+      // Descrição de até 160 caracteres: termina numa frase inteira quando dá; senão, corta na palavra
+      let desc = `${m.name}, ${m.full}: ${m.desc}`;
+      if (desc.length > 160) {
+        const dot = desc.lastIndexOf(". ", 159);
+        desc = dot >= 120 ? desc.slice(0, dot + 1) : desc.slice(0, desc.lastIndexOf(" ", 157)).replace(/[,;:.]$/, "") + "…";
+      }
+      const head = document.head;
+      const meta = (attr, key, val) => {
+        let el = head.querySelector(`meta[${attr}="${key}"]`);
+        if (!el) { el = document.createElement("meta"); el.setAttribute(attr, key); head.appendChild(el); }
+        el.setAttribute("content", val);
+      };
+      meta("name", "description", desc);
+      meta("property", "og:title", document.title);
+      meta("property", "og:description", desc);
+      meta("property", "og:url", url);
+      meta("property", "og:image", img);
+      meta("property", "og:image:alt", `Grânulos e peça de ${m.name}`);
+      meta("name", "twitter:title", document.title);
+      meta("name", "twitter:description", desc);
+      meta("name", "twitter:image", img);
+      let can = head.querySelector('link[rel="canonical"]');
+      if (!can) { can = document.createElement("link"); can.rel = "canonical"; head.appendChild(can); }
+      can.href = url;
+      const ld = document.createElement("script");
+      ld.type = "application/ld+json";
+      ld.textContent = JSON.stringify({
+        "@context": "https://schema.org",
+        "@graph": [
+          { "@type": "Product", "@id": `${url}#produto`, "name": m.name, "alternateName": m.full, "description": m.desc, "url": url,
+            "image": [img, `${SITE}assets/img/pd-${m.id}-a1.webp`, `${SITE}assets/img/pd-${m.id}-a2.webp`],
+            "brand": { "@type": "Brand", "name": "Remo Polímeros" },
+            "manufacturer": { "@id": `${SITE}#organization` },
+            "category": "Resinas e compostos de engenharia" },
+          { "@type": "BreadcrumbList", "@id": `${url}#breadcrumb`, "itemListElement": [
+            { "@type": "ListItem", "position": 1, "name": "Início", "item": SITE },
+            { "@type": "ListItem", "position": 2, "name": "Produtos", "item": `${SITE}produtos.html` },
+            { "@type": "ListItem", "position": 3, "name": m.name, "item": url }] },
+          { "@type": "WebPage", "@id": `${url}#webpage`, "url": url, "name": document.title, "description": desc, "inLanguage": "pt-BR",
+            "isPartOf": { "@id": `${SITE}#website` }, "about": { "@id": `${url}#produto` }, "breadcrumb": { "@id": `${url}#breadcrumb` } }
+        ]
+      });
+      head.appendChild(ld);
+    })();
     // Nome sempre em uma linha: a fonte diminui até caber e a altura do título não muda entre as linhas
     const nameEl = $(".p-hero .big");
     const fitName = () => {
@@ -1955,7 +1779,7 @@
   // Usa as propriedades CSS `translate` e `opacity` por classe, que não brigam com o `transform` do GSAP; quem já é
   // animado pelo GSAP (estilo em linha), está em bloco travado ou dentro de um elemento já revelado fica de fora.
   if (motion && window.IntersectionObserver) {
-    const SKIP = "[data-reveal],[data-lines],.mat-body,.manifesto,#mf2,.hscroll,.rail,.vr-card,.vr-sw,.env3-card,.env3-bg,.day2,.rs-grid,.rsm-body,.hx-track,.lgc-mosaic,.lgc-bridge,.hub-grid,.seg-grid,.env-grid,.seal,.site-header,canvas,.rv";
+    const SKIP = "[data-reveal],[data-lines],.mat-body,.manifesto,#mf2,.hscroll,.rail,.vr-card,.vr-sw,.env3-card,.env3-bg,.day2,.rs-grid,.hx-track,.hub-grid,.seg-grid,.env-grid,.seal,.site-header,canvas,.rv";
     const io = new IntersectionObserver(es => es.forEach(e => {
       if (!e.isIntersecting) return;
       io.unobserve(e.target);

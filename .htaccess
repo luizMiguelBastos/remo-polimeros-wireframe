@@ -1,0 +1,256 @@
+# =====================================================================
+# Remo Polímeros · configuração do Apache (hospedagem Locaweb)
+# Site estático (HTML, CSS e JS) na pasta public_html.
+# Domínio canônico: https://www.remopolimeros.com.br
+# Cada bloco fica dentro de <IfModule>: se um módulo não existir no
+# servidor, o bloco é ignorado e o site continua no ar.
+# =====================================================================
+
+
+# ---------------------------------------------------------------------
+# 1. Página inicial, codificação e página de erro
+# ---------------------------------------------------------------------
+# A pasta raiz abre o index.html (o WordPress usava o index.php).
+<IfModule mod_dir.c>
+  DirectoryIndex index.html
+</IfModule>
+
+# Todo texto sai em UTF-8 (acentos corretos em HTML, TXT e XML).
+<IfModule mod_mime.c>
+  AddDefaultCharset utf-8
+  AddCharset utf-8 .html .css .js .txt .xml .svg .webmanifest
+  AddType image/webp .webp
+  AddType image/avif .avif
+  AddType image/svg+xml .svg
+  AddType video/mp4 .mp4
+  AddType video/webm .webm
+  AddType font/woff2 .woff2
+  AddType font/woff .woff
+  AddType application/manifest+json .webmanifest
+</IfModule>
+
+# Endereço inexistente mostra a página 404 no visual do site.
+ErrorDocument 404 /404.html
+
+# Sem listagem de pastas (quem abrir /assets/img/ não vê os arquivos).
+<IfModule mod_autoindex.c>
+  Options -Indexes
+</IfModule>
+
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+
+  # -------------------------------------------------------------------
+  # 2. Bloqueio de arquivos ocultos (.git, .claude, .env etc.)
+  # -------------------------------------------------------------------
+  # Qualquer caminho com pasta ou arquivo começando por ponto devolve 403.
+  # Exceção: /.well-known/ (usada na validação do certificado SSL).
+  RewriteRule (^|/)\.(?!well-known/) - [F,L]
+
+  # -------------------------------------------------------------------
+  # 3. Domínio canônico: sempre https://www.remopolimeros.com.br
+  # -------------------------------------------------------------------
+  # 3a. Sem www -> com www (já em HTTPS, num redirecionamento só).
+  RewriteCond %{HTTP_HOST} ^remopolimeros\.com\.br$ [NC]
+  RewriteRule ^(.*)$ https://www.remopolimeros.com.br/$1 [R=301,L]
+
+  # 3b. HTTP -> HTTPS.
+  # Na Locaweb um nginx fica na frente do Apache. Por isso a regra só
+  # redireciona quando nem o Apache (HTTPS) nem o proxy
+  # (X-Forwarded-Proto) indicam conexão segura; assim não há laço.
+  # Se, depois de publicar, o navegador acusar "redirecionamentos em
+  # excesso", comente as 4 linhas abaixo e ative o "Forçar HTTPS" no
+  # painel da Locaweb.
+  RewriteCond %{HTTP_HOST} ^www\.remopolimeros\.com\.br$ [NC]
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !https [NC]
+  RewriteRule ^(.*)$ https://www.remopolimeros.com.br/$1 [R=301,L]
+
+  # -------------------------------------------------------------------
+  # 4. PDFs do site antigo: NUNCA redirecionar
+  # -------------------------------------------------------------------
+  # As fichas técnicas continuam em /wp-content/uploads/ e o site novo
+  # aponta para elas. Esta regra encerra o processamento para essa pasta.
+  RewriteRule ^wp-content/uploads/ - [L]
+
+  # -------------------------------------------------------------------
+  # 5. Endereços do WordPress antigo -> páginas novas (301 permanente)
+  # -------------------------------------------------------------------
+  # Lista tirada do sitemap do site atual (sitemap_index.xml e
+  # sub-sitemaps) e do menu da home, em 02/12/2026.
+  # A barra final é opcional e maiúsculas/minúsculas não importam.
+  # O "?" no fim do destino descarta parâmetros antigos da URL.
+
+  # 5a. Links antigos por ID do WordPress (?p=, ?page_id=, ?cat= ...) -> início
+  RewriteCond %{QUERY_STRING} (^|&)(p|page_id|cat|tag|author|attachment_id|s|feed)= [NC]
+  RewriteRule ^(index\.php)?$ /? [R=301,L]
+
+  # 5b. Fale conosco e suporte técnico -> Contato
+  RewriteRule ^fale-conosco/?$ /contato.html? [R=301,L,NC]
+  RewriteRule ^suporte-tecnico/?$ /contato.html? [R=301,L,NC]
+
+  # 5c. Institucional e mídia -> Sobre
+  RewriteRule ^institucional/?$ /sobre.html? [R=301,L,NC]
+  RewriteRule ^midia/?$ /sobre.html? [R=301,L,NC]
+
+  # 5d. Tecnologia LG -> Sobre (a parceria com a LG Chem está no Sobre)
+  RewriteRule ^tecnologia-lg/?$ /sobre.html? [R=301,L,NC]
+
+  # 5e. Tecnologia Remo -> Tecnologias (subpáginas vão à seção equivalente)
+  RewriteRule ^tecnologia-remo/desenvolvimento-de-cores/?$ /tecnologias.html#laboratorio [R=301,L,NC,NE]
+  RewriteRule ^tecnologia-remo/desenvolvimento-produtos/?$ /tecnologias.html#sob-medida [R=301,L,NC,NE]
+  RewriteRule ^tecnologia-remo(/.*)?$ /tecnologias.html? [R=301,L,NC]
+
+  # 5f. Páginas de produto do WordPress -> ficha da linha no site novo
+  # (os ids são os de assets/data.js)
+  RewriteRule ^produtos/abs/?$ /produto.html?linha=abs [R=301,L,NC]
+  RewriteRule ^produtos/abs-pc/?$ /produto.html?linha=abs-pc [R=301,L,NC]
+  RewriteRule ^produtos/asa/?$ /produto.html?linha=asa [R=301,L,NC]
+  RewriteRule ^produtos/pbt-e-compostos/?$ /produto.html?linha=pbt [R=301,L,NC]
+  RewriteRule ^produtos/pc/?$ /produto.html?linha=pc [R=301,L,NC]
+  RewriteRule ^produtos/pc-e-compostos/?$ /produto.html?linha=pc-compostos [R=301,L,NC]
+  RewriteRule ^produtos/pmma/?$ /produto.html?linha=pmma [R=301,L,NC]
+  RewriteRule ^produtos/pom/?$ /produto.html?linha=pom [R=301,L,NC]
+  RewriteRule ^produtos/san/?$ /produto.html?linha=san [R=301,L,NC]
+
+  # 5g. Listas de produtos (e qualquer outro produto antigo) -> Produtos
+  RewriteRule ^produtos-page/?$ /produtos.html? [R=301,L,NC]
+  RewriteRule ^produtos(/.*)?$ /produtos.html? [R=301,L,NC]
+
+  # 5h. Mapa do site, posts, categorias, tags, autor, banners e feeds -> início
+  RewriteRule ^mapa-do-site/?$ /? [R=301,L,NC]
+  RewriteRule ^feiplastic-2019-2/?$ /? [R=301,L,NC]
+  RewriteRule ^(category|tag|author|banner-item)(/.*)?$ /? [R=301,L,NC]
+  RewriteRule ^(.*/)?feed/?$ /? [R=301,L,NC]
+
+  # 5i. Sitemaps do WordPress/Yoast -> sitemap novo
+  RewriteRule ^(wp-sitemap|sitemap_index|post-sitemap|page-sitemap|banner-items-sitemap|produtos-items-sitemap|category-sitemap|post_tag-sitemap|author-sitemap)\.xml$ /sitemap.xml [R=301,L,NC]
+
+  # -------------------------------------------------------------------
+  # 6. Páginas antigas do próprio wireframe -> páginas atuais
+  # -------------------------------------------------------------------
+  RewriteRule ^historia\.html$ /sobre.html [R=301,L,NC]
+  RewriteRule ^institucional\.html$ /sobre.html [R=301,L,NC]
+  RewriteRule ^como-trabalhamos\.html$ /tecnologias.html#solucoes [R=301,L,NC,NE]
+  RewriteRule ^laboratorio\.html$ /tecnologias.html#laboratorio [R=301,L,NC,NE]
+  RewriteRule ^qualidade\.html$ /valores.html#qualidade [R=301,L,NC,NE]
+  RewriteRule ^(guia|materiais)\.html$ /produtos.html [R=301,L,NC]
+</IfModule>
+
+
+# ---------------------------------------------------------------------
+# 7. Arquivos internos e de configuração: acesso negado
+# ---------------------------------------------------------------------
+# Ocultos (.htaccess, .env, .gitignore ...) e arquivos de trabalho que não
+# fazem parte do site (Markdown, scripts, logs, backups, configs).
+# O llms.txt e o robots.txt continuam públicos (são .txt).
+<FilesMatch "(^\.|\.(md|py|pyc|sh|bat|ps1|log|ini|conf|cfg|bak|old|orig|swp|tmp|sql|env|lock|yml|yaml|dist)$)">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+  </IfModule>
+</FilesMatch>
+
+
+# ---------------------------------------------------------------------
+# 8. Compressão (gzip) de tudo que é texto
+# ---------------------------------------------------------------------
+<IfModule mod_deflate.c>
+  <IfModule mod_filter.c>
+    AddOutputFilterByType DEFLATE text/html text/plain text/css text/xml text/markdown
+    AddOutputFilterByType DEFLATE text/javascript application/javascript application/x-javascript
+    AddOutputFilterByType DEFLATE application/json application/ld+json application/manifest+json
+    AddOutputFilterByType DEFLATE application/xml application/rss+xml image/svg+xml
+    AddOutputFilterByType DEFLATE font/ttf font/otf application/vnd.ms-fontobject image/x-icon
+  </IfModule>
+</IfModule>
+
+
+# ---------------------------------------------------------------------
+# 9. Cache no navegador
+# ---------------------------------------------------------------------
+# HTML: curto (5 minutos), para uma versão nova aparecer logo.
+# CSS, JS, imagens, vídeos e fontes: 1 ano. CSS e JS já mudam de
+# endereço a cada versão (?v=6.xx). Ao trocar uma imagem ou vídeo,
+# use um nome de arquivo novo ou acrescente ?v= no endereço.
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresDefault "access plus 1 week"
+
+  ExpiresByType text/html "access plus 5 minutes"
+  ExpiresByType text/plain "access plus 1 day"
+  ExpiresByType text/markdown "access plus 1 day"
+  ExpiresByType application/xml "access plus 1 day"
+  ExpiresByType text/xml "access plus 1 day"
+  ExpiresByType application/manifest+json "access plus 1 week"
+
+  ExpiresByType text/css "access plus 1 year"
+  ExpiresByType text/javascript "access plus 1 year"
+  ExpiresByType application/javascript "access plus 1 year"
+  ExpiresByType application/x-javascript "access plus 1 year"
+
+  ExpiresByType image/jpeg "access plus 1 year"
+  ExpiresByType image/png "access plus 1 year"
+  ExpiresByType image/gif "access plus 1 year"
+  ExpiresByType image/webp "access plus 1 year"
+  ExpiresByType image/avif "access plus 1 year"
+  ExpiresByType image/svg+xml "access plus 1 year"
+  ExpiresByType image/x-icon "access plus 1 year"
+  ExpiresByType image/vnd.microsoft.icon "access plus 1 year"
+
+  ExpiresByType video/mp4 "access plus 1 year"
+  ExpiresByType video/webm "access plus 1 year"
+
+  ExpiresByType font/woff2 "access plus 1 year"
+  ExpiresByType font/woff "access plus 1 year"
+  ExpiresByType font/ttf "access plus 1 year"
+  ExpiresByType font/otf "access plus 1 year"
+
+  ExpiresByType application/pdf "access plus 1 month"
+</IfModule>
+
+<IfModule mod_headers.c>
+  # Cache-Control explícito (complementa o mod_expires acima).
+  <FilesMatch "\.html$">
+    Header set Cache-Control "public, max-age=300, must-revalidate"
+  </FilesMatch>
+  <FilesMatch "\.(css|js)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+  <FilesMatch "\.(jpe?g|png|gif|webp|avif|svg|ico|mp4|webm|woff2?|ttf|otf)$">
+    Header set Cache-Control "public, max-age=31536000"
+  </FilesMatch>
+  <FilesMatch "\.(txt|xml)$">
+    Header set Cache-Control "public, max-age=86400"
+  </FilesMatch>
+
+  # Fontes podem ser lidas de outra origem (evita bloqueio de CORS).
+  <FilesMatch "\.(woff2?|ttf|otf)$">
+    Header set Access-Control-Allow-Origin "*"
+  </FilesMatch>
+
+
+# ---------------------------------------------------------------------
+# 10. Cabeçalhos de segurança
+# ---------------------------------------------------------------------
+  # O navegador respeita o tipo declarado do arquivo.
+  Header always set X-Content-Type-Options "nosniff"
+  # Outros sites recebem só o domínio de origem, nunca a URL completa.
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  # O site só pode ser exibido em moldura (iframe) dentro dele mesmo.
+  Header always set X-Frame-Options "SAMEORIGIN"
+  # Recursos do aparelho que o site não usa ficam desligados.
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=(), magnetometer=(), gyroscope=(), accelerometer=()"
+  # Não expõe a versão do PHP do servidor.
+  Header unset X-Powered-By
+  Header always unset X-Powered-By
+
+  # HSTS (obriga HTTPS por 1 ano). Ative só depois de confirmar que
+  # https://www.remopolimeros.com.br funciona sem erros de certificado:
+  # Header always set Strict-Transport-Security "max-age=31536000"
+</IfModule>
