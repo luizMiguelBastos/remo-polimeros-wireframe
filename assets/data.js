@@ -1,5 +1,5 @@
 // Conteúdo extraído do site atual (remopolimeros.com.br): linhas de produto. Grades e textos conferidos com o site oficial em 27/11/2026.
-// Cada grade: [nome, descrição curta, arquivo da ficha técnica no site oficial]. O ABS RM 121 V0 ficou de fora a pedido do marketing da Remo.
+// Cada grade: [nome, descrição curta, arquivo da ficha técnica em assets/fichas/]. O ABS RM 121 V0 ficou de fora a pedido do marketing da Remo.
 // "props" alimenta os filtros do guia de seleção.
 window.REMO_MATERIALS = [
   {
@@ -143,5 +143,5 @@ window.REMO_MATERIALS = [
 ];
 
 // Fichas técnicas: por enquanto, os PDFs publicados no site oficial. A contagem de fichas é o número de grades da linha.
-window.REMO_TDS = "https://www.remopolimeros.com.br/wp-content/uploads/2018/04/";
+window.REMO_TDS = "assets/fichas/"; // fichas técnicas hospedadas no próprio site (copiadas do site antigo em 2026-12-03)
 window.REMO_MATERIALS.forEach(m => { m.sheets = m.grades.length; });

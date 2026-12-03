@@ -69,10 +69,14 @@ ErrorDocument 404 /404.html
   RewriteRule ^(.*)$ https://www.remopolimeros.com.br/$1 [R=301,L]
 
   # -------------------------------------------------------------------
-  # 4. PDFs do site antigo: NUNCA redirecionar
+  # 4. PDFs do site antigo: vão para /assets/fichas/ (pasta uploads nunca vai para as páginas)
   # -------------------------------------------------------------------
-  # As fichas técnicas continuam em /wp-content/uploads/ e o site novo
-  # aponta para elas. Esta regra encerra o processamento para essa pasta.
+  # Desde a v6.15 as fichas técnicas ficam em /assets/fichas/. Links antigos
+  # para os PDFs do WordPress (Google, e-mails, clientes) vão para a cópia nova
+  # quando o arquivo antigo não existir mais no servidor. Se a pasta antiga
+  # ainda existir, ela é servida como está.
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteRule ^wp-content/uploads/2018/04/([^/]+\.pdf)$ /assets/fichas/$1 [R=301,L,NC]
   RewriteRule ^wp-content/uploads/ - [L]
 
   # -------------------------------------------------------------------

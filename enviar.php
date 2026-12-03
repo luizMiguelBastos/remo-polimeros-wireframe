@@ -49,6 +49,12 @@ define('REMO_TEMPO_MINIMO_MS', 3000);
 // Tamanho máximo do corpo da requisição (bytes)
 define('REMO_MAX_CORPO', 65536);
 
+// Cópia de segurança de cada mensagem, fora da pasta pública (um arquivo por mês).
+// Serve para nada se perder se o e-mail falhar ou cair no spam. Arquivos com mais
+// de REMO_COPIA_MESES meses são apagados automaticamente.
+define('REMO_COPIA_PASTA', 'mensagens-site');
+define('REMO_COPIA_MESES', 12);
+
 if (function_exists('mb_internal_encoding')) {
     mb_internal_encoding('UTF-8');
 }
@@ -130,6 +136,43 @@ function remo_cabecalho_utf8($texto)
         return mb_encode_mimeheader($texto, 'UTF-8', 'B', "\r\n");
     }
     return '=?UTF-8?B?' . base64_encode($texto) . '?=';
+}
+
+// ---------------------------------------------------------------------------
+// Cópia de segurança das mensagens (JSON Lines, fora do público)
+// ---------------------------------------------------------------------------
+
+function remo_guardar_copia($assunto, $corpo, $enviado)
+{
+    $base = dirname(__DIR__);
+    if (!is_dir($base) || !is_writable($base)) {
+        error_log('enviar.php: sem pasta fora do público para a cópia das mensagens');
+        return;
+    }
+    $pasta = $base . '/' . REMO_COPIA_PASTA;
+    if (!is_dir($pasta) && !@mkdir($pasta, 0700)) {
+        error_log('enviar.php: não foi possível criar ' . $pasta);
+        return;
+    }
+    $quando = new DateTime('now', new DateTimeZone('America/Sao_Paulo'));
+    $linha = json_encode(array(
+        'data' => $quando->format('c'),
+        'enviado_por_email' => (bool) $enviado,
+        'assunto' => $assunto,
+        'mensagem' => $corpo,
+    ), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+    if ($linha === false) {
+        return;
+    }
+    @file_put_contents($pasta . '/' . $quando->format('Y-m') . '.jsonl', $linha . "\n", FILE_APPEND | LOCK_EX);
+    // Apaga cópias mais antigas que o prazo
+    $limite = $quando->modify('-' . REMO_COPIA_MESES . ' months')->format('Y-m');
+    $arquivos = glob($pasta . '/*.jsonl');
+    foreach (($arquivos ? $arquivos : array()) as $arq) {
+        if (basename($arq, '.jsonl') < $limite) {
+            @unlink($arq);
+        }
+    }
 }
 
 // ---------------------------------------------------------------------------
@@ -453,6 +496,8 @@ $cabecalhos = array(
 );
 
 $enviado = @mail($destinatario, $assunto, $corpo_codificado, implode("\r\n", $cabecalhos), '-f' . $remetente);
+
+remo_guardar_copia($assunto, $corpo, $enviado);
 
 if (!$enviado) {
     error_log('enviar.php: mail() retornou false');
