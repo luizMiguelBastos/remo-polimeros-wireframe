@@ -1537,7 +1537,7 @@
     // Envio pelo e-mail da própria pessoa (v6.16): o site monta a mensagem e abre o e-mail dela já preenchido
     // (Gmail, Outlook ou o programa de e-mail do computador). Nada passa pelo servidor do site.
     const ok = $("#form-ok"), btn = $('button[type="submit"]', form);
-    const MAIL = "extern.miguelbastos@remopolimeros.com.br"; // TESTE (v6.17): voltar para "remo@remopolimeros.com.br" antes de subir na Locaweb
+    const MAIL = "remo@remopolimeros.com.br";
     // Validação própria: campo só com espaços não vale; e-mail precisa de domínio com ponto (nome@empresa.com.br)
     const EMAIL = /^[^\s@]+@[^\s@.]+(\.[^\s@.]+)+$/;
     const box = el => el.type === "checkbox" ? el.parentElement : el.closest(".field");
@@ -1561,10 +1561,10 @@
     pane.setAttribute("role", "region"); pane.setAttribute("aria-label", "Enviar pelo seu e-mail");
     pane.innerHTML = `<p class="fm-t">Sua mensagem está pronta. Escolha onde você usa e-mail para enviar à Remo:</p>
       <div class="fm-btns">
-        <a class="btn sm" data-via="gmail" target="_blank" rel="noopener">Gmail <span class="arr">↗</span></a>
-        <a class="btn sm" data-via="outlook" target="_blank" rel="noopener">Outlook <span class="arr">↗</span></a>
-        <a class="btn ghost sm" data-via="app">Programa de e-mail</a>
-        <button class="btn ghost sm" type="button" data-via="copy">Copiar mensagem</button>
+        <a class="btn ghost sm fm-b" data-via="gmail" target="_blank" rel="noopener"><svg class="fm-ic" viewBox="52 42 88 66" aria-hidden="true"><path fill="#4285f4" d="M58 108h14V74L52 59v43c0 3.32 2.69 6 6 6"/><path fill="#34a853" d="M120 108h14c3.32 0 6-2.69 6-6V59l-20 15"/><path fill="#fbbc04" d="M120 48v26l20-15v-8c0-7.42-8.47-11.65-14.4-7.2"/><path fill="#ea4335" d="M72 74V48l24 18 24-18v26L96 92"/><path fill="#c5221f" d="M52 51v8l20 15V48l-5.6-4.2c-5.94-4.45-14.4-.22-14.4 7.2"/></svg><span>Gmail</span></a>
+        <a class="btn ghost sm fm-b" data-via="outlook" target="_blank" rel="noopener"><svg class="fm-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="4" width="13" height="16" rx="2" fill="#28a8ea"/><path d="M9 6a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v5H9z" fill="#0078d4"/><path d="M9 14l6.5 4L22 14v4a2 2 0 0 1-2 2h-9a2 2 0 0 1-2-2z" fill="#14447d" opacity=".55"/><rect x="2" y="6" width="12" height="12" rx="2" fill="#0364b8"/><ellipse cx="8" cy="12" rx="2.9" ry="3.3" fill="none" stroke="#fff" stroke-width="1.8"/></svg><span>Outlook</span></a>
+        <a class="btn ghost sm fm-b" data-via="app">Outro</a>
+        <button class="btn ghost sm fm-b" type="button" data-via="copy">Copiar mensagem</button>
       </div>
       <p class="fm-note">Confira e clique em <b>Enviar</b> no seu e-mail. Se preferir, escreva para <a href="mailto:${MAIL}">${MAIL}</a>.</p>`;
     (ok || btn).insertAdjacentElement("afterend", pane);

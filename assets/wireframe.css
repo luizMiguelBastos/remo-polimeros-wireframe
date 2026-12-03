@@ -2739,3 +2739,7 @@ html.lzb .contact-band:not(.lz-in) *, html.lzb .contact-band:not(.lz-in) *::befo
 .form-mail .fm-note a { color: inherit; text-decoration: underline; text-underline-offset: 2px; overflow-wrap: anywhere; }
 .cb-panel .form-mail { border-color: var(--night); background: rgba(255, 255, 255, .6); color: var(--ink); }
 @media (max-width: 600px) { .form-mail .fm-btns .btn { flex: 1 1 calc(50% - 5px); justify-content: center; } }
+
+/* ---------- v6.18: botões de envio com os ícones do Gmail e do Outlook ---------- */
+.form-mail .fm-b { display: inline-flex; align-items: center; justify-content: center; gap: 10px; }
+.form-mail .fm-ic { flex: none; width: 20px; height: 20px; display: block; }
