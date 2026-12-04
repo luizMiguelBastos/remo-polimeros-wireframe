@@ -1732,7 +1732,10 @@
       "pc": ["Caixa de energia", "Registro com tampa transparente"],
       "pc-compostos": ["Saída de ar-condicionado de automóvel", "Eletroeletrônicos"],
       "pmma": ["Lanterna automotiva", "Janela de inspeção"],
+      "poe": ["Feixe de fios e cabos", "Rolo de filme para embalagens"],
       "pom": ["Engrenagens", "Peças de máquina de lavar"],
+      "pp": ["Quadro de distribuição elétrica", "Peças automotivas de polipropileno com fibra de vidro"],
+      "tpu": ["Tênis com solado de TPU", "Tubos e mangueiras flexíveis"],
       "san": ["Prateleiras de geladeira", "Potes e embalagens"]
     };
     const setImg = (el, src, alt) => { el.textContent = ""; el.classList.add("has-img"); el.setAttribute("role", "img"); el.setAttribute("aria-label", alt); el.style.backgroundImage = `url(${src})`; };
@@ -1745,7 +1748,7 @@
     // v5.98: "Onde é usado" com foto em camada interna (paralaxe), legenda técnica e cantoneira; altura fixa pela proporção
     const paPhotos = noPh ? [] : $$(".pa-photos .ph");
     // Qual item da lista cada foto mostra (posição em m.apps): a legenda usa o mesmo número e o mesmo nome da lista
-    const PD_APP = { "abs": [0, 1], "abs-pc": [0, 1], "asa": [0, 2], "pbt": [0, 2], "pc": [3, 2], "pc-compostos": [2, 1], "pmma": [0, 3], "pom": [0, 3], "san": [0, 2] };
+    const PD_APP = { "abs": [0, 1], "abs-pc": [0, 1], "asa": [0, 2], "pbt": [0, 2], "pc": [3, 2], "pc-compostos": [2, 1], "pmma": [0, 3], "poe": [1, 2], "pom": [0, 3], "pp": [0, 1], "tpu": [0, 3], "san": [0, 2] };
     const paItems = $$(".pa-item");
     paPhotos.forEach((ph, i) => {
       const ai = (PD_APP[m.id] || [0, 1])[i], alt = (PD_ALT[m.id] || [])[i] || m.apps[ai] || m.name;

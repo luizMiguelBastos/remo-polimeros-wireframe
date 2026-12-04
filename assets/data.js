@@ -118,14 +118,14 @@ window.REMO_MATERIALS = [
     ]
   },
   {
-    // Linha nova (marketing, 04/12/2026). Fichas da LG Chem, em inglês. Sem fotos próprias ainda (photos: false).
+    // Linha nova (marketing, 04/12/2026). Fichas da LG Chem, em inglês. Fotos do Flow desde a v6.22.
     id: "poe", name: "POE", full: "Elastômero de Poliolefina",
     desc: "Largamente utilizado em compostos pela combinação de flexibilidade, resistência ao impacto, boa processabilidade e durabilidade.",
     apps: ["Solados de calçados", "Fios e cabos", "Filmes para embalagens", "Filmes de laminação", "Interior e exterior automotivo"],
     traits: ["Flexibilidade", "Resistência ao impacto", "Boa processabilidade", "Durabilidade"],
     segments: ["automotivo", "embalagens"],
     props: ["impacto"],
-    photos: false, chips: false,
+    chips: false,
     grades: [
       ["POE LC100", "Copolímero de etileno e 1-octeno (plastômero de poliolefina), em conformidade com a norma FDA 21 CFR 177.1520. Solados, fios e cabos, filmes para embalagens.", "POE-LC100.pdf"],
       ["POE LC180", "Copolímero de etileno e 1-octeno, excelente modificador de impacto. Solados, fios e cabos, filmes para embalagens.", "POE-LC180.pdf"],
@@ -146,14 +146,14 @@ window.REMO_MATERIALS = [
     ]
   },
   {
-    // Linha nova (marketing, 04/12/2026). As três fichas são "Informações Preliminares". Sem fotos próprias ainda.
+    // Linha nova (marketing, 04/12/2026). As três fichas são "Informações Preliminares". Fotos do Flow desde a v6.22.
     id: "pp", name: "PP Composto", full: "Compostos de Polipropileno",
     desc: "Compostos diversos para atendimento aos segmentos da construção civil, eletroeletrônico, automotivo e outros.",
     apps: ["Peças elétricas", "Peças automotivas", "Construção civil", "Eletrodomésticos"],
     traits: ["Retardante de chama", "Reforço com fibra de vidro", "Conformidade com a Diretiva RoHS"],
     segments: ["construcao", "eletro", "automotivo", "linha-branca"],
     props: ["chama", "rigidez"],
-    photos: false, chips: false,
+    chips: false,
     grades: [
       ["PP RM C1094FR", "Polipropileno com retardante de chama (UL 94 V0), em conformidade com a Diretiva RoHS. Peças elétricas, automotivo.", "PP-RM-C1094FR.pdf"],
       ["PP RM C1097FR", "Polipropileno anti-chama (UL 94 V0), Glow Wire 850 °C. Peças elétricas, construção civil, diversos.", "PP-RM-C1097FR.pdf"],
@@ -161,14 +161,14 @@ window.REMO_MATERIALS = [
     ]
   },
   {
-    // Linha nova (marketing, 04/12/2026): TPU da marca REMOTHANE. Sem fotos próprias ainda.
+    // Linha nova (marketing, 04/12/2026): TPU da marca REMOTHANE. Fotos do Flow desde a v6.22.
     id: "tpu", name: "REMOTHANE", full: "Poliuretano Termoplástico (TPU)",
     desc: "Para a indústria calçadista, automotiva, de eletrônicos e outras aplicações diversas que tenham requisito de flexibilidade e resistência à abrasão, entre outros.",
     apps: ["Calçados e solados", "Selos", "Fios e cabos", "Tubos", "Brinco bovino"],
     traits: ["Flexibilidade", "Resistência à abrasão", "Excelente elasticidade", "Resistência a óleo", "Boa resistência a baixa temperatura"],
     segments: ["automotivo", "eletro"],
     props: ["uv"],
-    photos: false, chips: false,
+    chips: false,
     grades: [
       ["REMOTHANE S 155", "Rápida cristalização, boa transparência e boa resistência à abrasão. Dureza 57 Shore D. Calçados, selos e outros.", "REMOTHANE-S-155.pdf"],
       ["REMOTHANE S 160L", "Boa resistência a baixa temperatura e a óleo, excelente elasticidade e resistência à abrasão. Dureza 98 Shore A. Calçados, selos e outros.", "REMOTHANE-S-160L.pdf"],
