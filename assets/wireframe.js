@@ -33,7 +33,8 @@
   const LOOK = {
     "abs": "rgba(232,228,216,1)", "abs-pc": "rgba(58,63,74,1)", "asa": "rgba(214,209,196,1)",
     "pbt": "rgba(30,30,32,1)", "pc": "rgba(200,225,255,.32)", "pc-compostos": "rgba(91,98,112,1)",
-    "pmma": "rgba(255,255,255,.22)", "pom": "rgba(242,242,242,1)", "san": "rgba(190,230,255,.3)"
+    "pmma": "rgba(255,255,255,.22)", "poe": "rgba(244,244,238,.6)", "pom": "rgba(242,242,242,1)", "pp": "rgba(236,234,226,1)",
+    "tpu": "rgba(232,238,244,.45)", "san": "rgba(190,230,255,.3)"
   };
 
   // ---------- Menu mobile ----------
@@ -1016,7 +1017,7 @@
       <li class="mat-row" data-id="${m.id}">
         <div class="mat-top">
           <button class="mat-head" type="button" aria-expanded="false">
-            <span class="no"><i class="no-mol" aria-hidden="true"><b></b></i>0${i + 1}</span><span class="nm">${m.name}</span><span class="fl">${m.full}</span>
+            <span class="no"><i class="no-mol" aria-hidden="true"><b></b></i>${String(i + 1).padStart(2, "0")}</span><span class="nm">${m.name}</span><span class="fl">${m.full}</span>
             <span class="gc">${m.sheets} fichas</span><span class="pl">+</span>
           </button>
           <button class="mat-cmp" type="button" aria-pressed="false" data-cmp="${m.id}"><i aria-hidden="true"></i><span>Comparar</span></button>
@@ -1635,7 +1636,7 @@
     document.title = `${m.name} | Remo Polímeros`;
     // SEO da linha aberta: descrição, endereço canônico, Open Graph e dados estruturados (Product, BreadcrumbList e WebPage)
     (() => {
-      const SITE = "https://www.remopolimeros.com.br/", url = `${SITE}produto.html?linha=${m.id}`, img = `${SITE}assets/img/pd-${m.id}.webp`;
+      const SITE = "https://www.remopolimeros.com.br/", url = `${SITE}produto.html?linha=${m.id}`, hasPh = m.photos !== false, img = hasPh ? `${SITE}assets/img/pd-${m.id}.webp` : ((document.querySelector('meta[property="og:image"]') || {}).content || `${SITE}assets/logo/remo-logo-512.png`);
       // Descrição de até 160 caracteres: termina numa frase inteira quando dá; senão, corta na palavra
       let desc = `${m.name}, ${m.full}: ${m.desc}`;
       if (desc.length > 160) {
@@ -1653,7 +1654,7 @@
       meta("property", "og:description", desc);
       meta("property", "og:url", url);
       meta("property", "og:image", img);
-      meta("property", "og:image:alt", `Grânulos e peça de ${m.name}`);
+      meta("property", "og:image:alt", hasPh ? `Grânulos e peça de ${m.name}` : "Remo Polímeros");
       meta("name", "twitter:title", document.title);
       meta("name", "twitter:description", desc);
       meta("name", "twitter:image", img);
@@ -1666,7 +1667,7 @@
         "@context": "https://schema.org",
         "@graph": [
           { "@type": "Product", "@id": `${url}#produto`, "name": m.name, "alternateName": m.full, "description": m.desc, "url": url,
-            "image": [img, `${SITE}assets/img/pd-${m.id}-a1.webp`, `${SITE}assets/img/pd-${m.id}-a2.webp`],
+            "image": hasPh ? [img, `${SITE}assets/img/pd-${m.id}-a1.webp`, `${SITE}assets/img/pd-${m.id}-a2.webp`] : [img],
             "brand": { "@type": "Brand", "name": "Remo Polímeros" },
             "manufacturer": { "@id": `${SITE}#organization` },
             "category": "Resinas e compostos de engenharia" },
@@ -1735,10 +1736,14 @@
       "san": ["Prateleiras de geladeira", "Potes e embalagens"]
     };
     const setImg = (el, src, alt) => { el.textContent = ""; el.classList.add("has-img"); el.setAttribute("role", "img"); el.setAttribute("aria-label", alt); el.style.backgroundImage = `url(${src})`; };
+    // v6.21: linha ainda sem fotos (photos: false) abre sem os quadros de imagem; chips: false esconde as etiquetas genéricas dos grades
+    const noPh = m.photos === false;
+    document.getElementById("product-page").classList.toggle("no-photos", noPh);
+    if (m.chips === false) { const ch = $(".p-grades .chip"); if (ch) ch.parentElement.style.display = "none"; }
     const pMedia = $(".p-media");
-    if (pMedia) setImg(pMedia, `assets/img/pd-${m.id}.webp`, `Grânulos e peça de ${m.name}`);
+    if (pMedia && !noPh) setImg(pMedia, `assets/img/pd-${m.id}.webp`, `Grânulos e peça de ${m.name}`);
     // v5.98: "Onde é usado" com foto em camada interna (paralaxe), legenda técnica e cantoneira; altura fixa pela proporção
-    const paPhotos = $$(".pa-photos .ph");
+    const paPhotos = noPh ? [] : $$(".pa-photos .ph");
     // Qual item da lista cada foto mostra (posição em m.apps): a legenda usa o mesmo número e o mesmo nome da lista
     const PD_APP = { "abs": [0, 1], "abs-pc": [0, 1], "asa": [0, 2], "pbt": [0, 2], "pc": [3, 2], "pc-compostos": [2, 1], "pmma": [0, 3], "pom": [0, 3], "san": [0, 2] };
     const paItems = $$(".pa-item");
@@ -1759,7 +1764,7 @@
     if (paMeta) paMeta.textContent = `${m.name} · ${String(m.apps.length).padStart(2, "0")} aplicações`;
     if (motion) {
       $$(".pa-photos .pa-img").forEach((im, i) => gsap.fromTo(im, { yPercent: -6 }, { yPercent: 6, ease: "none", scrollTrigger: { trigger: ".pa-photos", start: "top bottom", end: "bottom top", scrub: true } }));
-      gsap.from(".pa-cap", { y: 16, opacity: 0, duration: .9, ease: "expo.out", stagger: .12, delay: .6, scrollTrigger: { trigger: ".pa-photos", start: "top 85%" } });
+      if (!noPh) gsap.from(".pa-cap", { y: 16, opacity: 0, duration: .9, ease: "expo.out", stagger: .12, delay: .6, scrollTrigger: { trigger: ".pa-photos", start: "top 85%" } });
       gsap.from(".pa-meta", { x: 24, opacity: 0, duration: 1, ease: "expo.out", scrollTrigger: { trigger: ".pa-head", start: "top 85%" } });
       gsap.from(".pa-head h2", { "--pa-rule": 0, duration: 1.2, ease: "expo.inOut", scrollTrigger: { trigger: ".pa-head", start: "top 85%" } });
       gsap.from("#grades .grade", { y: 20, opacity: 0, duration: 0.7, ease: "expo.out", stagger: 0.06, scrollTrigger: { trigger: "#grades", start: "top 85%" } });

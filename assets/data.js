@@ -39,6 +39,7 @@ window.REMO_MATERIALS = [
       ["ABS-PC RMT50", "Composto de ABS e PC para injeção. Peças internas e externas de automóveis, elétricos e eletrônicos.", "ABS-PC-RMT50.pdf"],
       ["ABS-PC RMT70", "Composto de ABS e PC para injeção. Peças internas e externas de automóveis, elétricos e eletrônicos.", "ABS-PC-RMT70.pdf"],
       ["ABS-PC RM 5007A", "Composto de PC e ABS para injeção. Peças internas e externas de automóveis.", "ABS-PC-RM-5007A.pdf"],
+      ["ABS-PC RM 5007 HT", "Composto de PC e ABS para injeção. Peças internas e externas de automóveis, aplicações elétricas e eletrônicas.", "ABS-PC-RM-5007-HT.pdf"],
       ["ABS-PC RM5007 FR", "Composto de PC e ABS para injeção, retardante de chama, livre de halogênio. Elétricos e eletrônicos, peças técnicas.", "ABS-PC-RM5007-FR-1.pdf"],
       ["ABS-PC RMT45", "Composto de ABS e PC para injeção. Peças internas e externas de automóveis, elétricos e eletrônicos.", "ABS-PC-RMT45.pdf"],
       ["ABS-PC RMT65", "Composto de ABS e PC para injeção. Peças internas e externas de automóveis, elétricos e eletrônicos.", "ABS-PC-RMT65.pdf"]
@@ -117,6 +118,22 @@ window.REMO_MATERIALS = [
     ]
   },
   {
+    // Linha nova (marketing, 04/12/2026). Fichas da LG Chem, em inglês. Sem fotos próprias ainda (photos: false).
+    id: "poe", name: "POE", full: "Elastômero de Poliolefina",
+    desc: "Largamente utilizado em compostos pela combinação de flexibilidade, resistência ao impacto, boa processabilidade e durabilidade.",
+    apps: ["Solados de calçados", "Fios e cabos", "Filmes para embalagens", "Filmes de laminação", "Interior e exterior automotivo"],
+    traits: ["Flexibilidade", "Resistência ao impacto", "Boa processabilidade", "Durabilidade"],
+    segments: ["automotivo", "embalagens"],
+    props: ["impacto"],
+    photos: false, chips: false,
+    grades: [
+      ["POE LC100", "Copolímero de etileno e 1-octeno (plastômero de poliolefina), em conformidade com a norma FDA 21 CFR 177.1520. Solados, fios e cabos, filmes para embalagens.", "POE-LC100.pdf"],
+      ["POE LC180", "Copolímero de etileno e 1-octeno, excelente modificador de impacto. Solados, fios e cabos, filmes para embalagens.", "POE-LC180.pdf"],
+      ["POE LC670", "Copolímero de etileno e 1-octeno, excelente modificador de impacto para compostos automotivos, com reforço da resistência ao impacto em baixa temperatura. Interior e exterior automotivo.", "POE-LC670.pdf"],
+      ["POE LF600S", "Copolímero de etileno e 1-octeno para filmes, com antioxidante e agente deslizante. Filmes de laminação e de embalagem.", "POE-LF600S.pdf"]
+    ]
+  },
+  {
     id: "pom", name: "POM", full: "Polioximetileno (acetal)",
     desc: "Elevada rigidez, tenacidade, estabilidade dimensional, resistência à fadiga e ao creep, e excelente resistência à abrasão.",
     apps: ["Engrenagens", "Válvulas", "Interruptores", "Peças de máquinas de lavar"],
@@ -126,6 +143,42 @@ window.REMO_MATERIALS = [
     grades: [
       ["POM RM 102", "Resistência química, propósitos gerais. Elétricos e eletrônicos, automotivo.", "POM-RM-102.pdf"],
       ["POM RM 109 LD", "Resistência química, propósitos gerais. Elétricos e eletrônicos, automotivo.", "POM-RM-109-LD.pdf"]
+    ]
+  },
+  {
+    // Linha nova (marketing, 04/12/2026). As três fichas são "Informações Preliminares". Sem fotos próprias ainda.
+    id: "pp", name: "PP Composto", full: "Compostos de Polipropileno",
+    desc: "Compostos diversos para atendimento aos segmentos da construção civil, eletroeletrônico, automotivo e outros.",
+    apps: ["Peças elétricas", "Peças automotivas", "Construção civil", "Eletrodomésticos"],
+    traits: ["Retardante de chama", "Reforço com fibra de vidro", "Conformidade com a Diretiva RoHS"],
+    segments: ["construcao", "eletro", "automotivo", "linha-branca"],
+    props: ["chama", "rigidez"],
+    photos: false, chips: false,
+    grades: [
+      ["PP RM C1094FR", "Polipropileno com retardante de chama (UL 94 V0), em conformidade com a Diretiva RoHS. Peças elétricas, automotivo.", "PP-RM-C1094FR.pdf"],
+      ["PP RM C1097FR", "Polipropileno anti-chama (UL 94 V0), Glow Wire 850 °C. Peças elétricas, construção civil, diversos.", "PP-RM-C1097FR.pdf"],
+      ["PP RM HI 1100 FV30", "Polipropileno com 30% de fibra de vidro. Peças diversas, automotivo, eletrodomésticos.", "PP-RM-HI-1100-FV30.pdf"]
+    ]
+  },
+  {
+    // Linha nova (marketing, 04/12/2026): TPU da marca REMOTHANE. Sem fotos próprias ainda.
+    id: "tpu", name: "REMOTHANE", full: "Poliuretano Termoplástico (TPU)",
+    desc: "Para a indústria calçadista, automotiva, de eletrônicos e outras aplicações diversas que tenham requisito de flexibilidade e resistência à abrasão, entre outros.",
+    apps: ["Calçados e solados", "Selos", "Fios e cabos", "Tubos", "Brinco bovino"],
+    traits: ["Flexibilidade", "Resistência à abrasão", "Excelente elasticidade", "Resistência a óleo", "Boa resistência a baixa temperatura"],
+    segments: ["automotivo", "eletro"],
+    props: ["uv"],
+    photos: false, chips: false,
+    grades: [
+      ["REMOTHANE S 155", "Rápida cristalização, boa transparência e boa resistência à abrasão. Dureza 57 Shore D. Calçados, selos e outros.", "REMOTHANE-S-155.pdf"],
+      ["REMOTHANE S 160L", "Boa resistência a baixa temperatura e a óleo, excelente elasticidade e resistência à abrasão. Dureza 98 Shore A. Calçados, selos e outros.", "REMOTHANE-S-160L.pdf"],
+      ["REMOTHANE S 170L UV", "Boa resistência a baixa temperatura e a óleo, excelente elasticidade e resistência à abrasão, aditivado para resistência a intempéries. Dureza 70 Shore A. Calçados, selos e outros.", "REMOTHANE-S-170L-UV.pdf"],
+      ["REMOTHANE S 180L", "Boa resistência a baixa temperatura e a óleo, excelente elasticidade e resistência à abrasão. Dureza 82 Shore A. Calçados, selos e outros.", "REMOTHANE-S-180L.pdf"],
+      ["REMOTHANE S 190", "Boa resistência a baixa temperatura e a óleo, excelente elasticidade e resistência à abrasão. Dureza 92 Shore A. Calçados, selos e outros.", "REMOTHANE-S-190.pdf"],
+      ["REMOTHANE S 190L", "Boa resistência a baixa temperatura e a óleo, excelente elasticidade e resistência à abrasão. Dureza 92 Shore A. Calçados, selos e outros.", "REMOTHANE-S-190L.pdf"],
+      ["REMOTHANE S 265", "Boa flexibilidade a baixa temperatura. Dureza 68 Shore A. Calçados, compostos e outros.", "REMOTHANE-S-265.pdf"],
+      ["REMOTHANE S 895L", "Boa resistência a baixa temperatura e excelentes propriedades mecânicas. Dureza 95 Shore A. Brinco bovino, fios e cabos, tubos e injeção de itens diversos.", "REMOTHANE-S-895L.pdf"],
+      ["REMOTHANE EX711L", "TPU expandido de baixa densidade, com resistência à abrasão, resistência química e excelente propriedade mecânica. Calçados (solas) e outros.", "REMOTHANE-EX711L.pdf"]
     ]
   },
   {
@@ -142,6 +195,6 @@ window.REMO_MATERIALS = [
   }
 ];
 
-// Fichas técnicas: por enquanto, os PDFs publicados no site oficial. A contagem de fichas é o número de grades da linha.
+// Fichas técnicas: PDFs do site oficial, mais as 17 enviadas pelo marketing em 04/12/2026 (ABS-PC RM 5007 HT, REMOTHANE, POE e PP). A contagem de fichas é o número de grades da linha.
 window.REMO_TDS = "assets/fichas/"; // fichas técnicas hospedadas no próprio site (copiadas do site antigo em 2026-12-03)
 window.REMO_MATERIALS.forEach(m => { m.sheets = m.grades.length; });

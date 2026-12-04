@@ -3276,3 +3276,29 @@ html.lzb .contact-band:not(.lz-in) *, html.lzb .contact-band:not(.lz-in) *::befo
 
 /* v6.19: link "Solicitar documentação" com área de toque de 44 px no celular */
 @media (max-width: 760px) { .env2-req { display: inline-flex; align-items: center; min-height: 44px; } }
+
+/* ---------- v6.21: produtos novos (REMOTHANE, POE, PP Composto) ---------- */
+/* Aviso do marketing: nem todo grade está na lista, muitos são feitos sob pedido */
+.sales-note { display: flex; align-items: center; justify-content: space-between; gap: 16px 32px; flex-wrap: wrap; margin-top: 32px; padding: 22px 24px; border: 1px solid var(--line-l); border-left: 3px solid var(--yellow); border-radius: 6px; background: var(--white); }
+.sales-note p { margin: 0; max-width: 64ch; font-size: 16px; line-height: 1.5; color: var(--ink); }
+.sales-note p b { display: block; margin-bottom: 4px; font-size: 18px; }
+.p-grades .sales-note { border-color: var(--line-d); border-left-color: var(--yellow); background: rgba(244, 245, 247, .04); }
+.p-grades .sales-note p { color: rgba(244, 245, 247, .82); }
+.p-grades .sales-note p b { color: var(--white); }
+#materiais .sales-note + .lg-note { margin-top: 16px; }
+/* Linha ainda sem fotos: some o quadro vazio e o texto ocupa a largura */
+#product-page.no-photos .p-media, #product-page.no-photos .pa-photos { display: none; }
+#product-page.no-photos .p-top { grid-template-columns: minmax(0, 1fr); }
+#product-page.no-photos .p-info { max-width: 880px; }
+#product-page.no-photos .pa-grid { grid-template-columns: minmax(0, 1fr); }
+#product-page.no-photos .pa-col { max-width: 880px; }
+@media (max-width: 760px) { .sales-note { padding: 18px 16px; } .sales-note .btn { width: 100%; justify-content: center; } }
+
+/* v6.21: painel de envio no celular: aplicativo de e-mail em cima, Gmail e Outlook lado a lado, copiar embaixo */
+@media (max-width: 760px) {
+  .form-mail .fm-btns .fm-b[data-via="app"], .form-mail .fm-btns .fm-b[data-via="copy"] { grid-column: 1 / -1; }
+}
+
+/* v6.21: em telas largas e não muito altas o texto do cartão passava da altura e subia por baixo da logo da LG.
+   A altura vira mínima: o cartão cresce quando o texto não cabe (e os vizinhos acompanham); quando cabe, fica igual. */
+@media (min-width: 901px) { .hx-rs { height: auto; min-height: clamp(340px, 54vh, 540px); } }
