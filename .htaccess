@@ -92,36 +92,36 @@ ErrorDocument 404 /404.html
   RewriteRule ^(index\.php)?$ /? [R=301,L]
 
   # 5b. Fale conosco e suporte técnico -> Contato
-  RewriteRule ^fale-conosco/?$ /contato.html? [R=301,L,NC]
-  RewriteRule ^suporte-tecnico/?$ /contato.html? [R=301,L,NC]
+  RewriteRule ^fale-conosco/?$ /contato? [R=301,L,NC]
+  RewriteRule ^suporte-tecnico/?$ /contato? [R=301,L,NC]
 
   # 5c. Institucional e mídia -> Sobre
-  RewriteRule ^institucional/?$ /sobre.html? [R=301,L,NC]
-  RewriteRule ^midia/?$ /sobre.html? [R=301,L,NC]
+  RewriteRule ^institucional/?$ /sobre? [R=301,L,NC]
+  RewriteRule ^midia/?$ /sobre? [R=301,L,NC]
 
   # 5d. Tecnologia LG -> Sobre (a parceria com a LG Chem está no Sobre)
-  RewriteRule ^tecnologia-lg/?$ /sobre.html? [R=301,L,NC]
+  RewriteRule ^tecnologia-lg/?$ /sobre? [R=301,L,NC]
 
   # 5e. Tecnologia Remo -> Tecnologias (subpáginas vão à seção equivalente)
-  RewriteRule ^tecnologia-remo/desenvolvimento-de-cores/?$ /tecnologias.html#laboratorio [R=301,L,NC,NE]
-  RewriteRule ^tecnologia-remo/desenvolvimento-produtos/?$ /tecnologias.html#sob-medida [R=301,L,NC,NE]
-  RewriteRule ^tecnologia-remo(/.*)?$ /tecnologias.html? [R=301,L,NC]
+  RewriteRule ^tecnologia-remo/desenvolvimento-de-cores/?$ /tecnologias#laboratorio [R=301,L,NC,NE]
+  RewriteRule ^tecnologia-remo/desenvolvimento-produtos/?$ /tecnologias#sob-medida [R=301,L,NC,NE]
+  RewriteRule ^tecnologia-remo(/.*)?$ /tecnologias? [R=301,L,NC]
 
   # 5f. Páginas de produto do WordPress -> ficha da linha no site novo
   # (os ids são os de assets/data.js)
-  RewriteRule ^produtos/abs/?$ /produto.html?linha=abs [R=301,L,NC]
-  RewriteRule ^produtos/abs-pc/?$ /produto.html?linha=abs-pc [R=301,L,NC]
-  RewriteRule ^produtos/asa/?$ /produto.html?linha=asa [R=301,L,NC]
-  RewriteRule ^produtos/pbt-e-compostos/?$ /produto.html?linha=pbt [R=301,L,NC]
-  RewriteRule ^produtos/pc/?$ /produto.html?linha=pc [R=301,L,NC]
-  RewriteRule ^produtos/pc-e-compostos/?$ /produto.html?linha=pc-compostos [R=301,L,NC]
-  RewriteRule ^produtos/pmma/?$ /produto.html?linha=pmma [R=301,L,NC]
-  RewriteRule ^produtos/pom/?$ /produto.html?linha=pom [R=301,L,NC]
-  RewriteRule ^produtos/san/?$ /produto.html?linha=san [R=301,L,NC]
+  RewriteRule ^produtos/abs/?$ /produto?linha=abs [R=301,L,NC]
+  RewriteRule ^produtos/abs-pc/?$ /produto?linha=abs-pc [R=301,L,NC]
+  RewriteRule ^produtos/asa/?$ /produto?linha=asa [R=301,L,NC]
+  RewriteRule ^produtos/pbt-e-compostos/?$ /produto?linha=pbt [R=301,L,NC]
+  RewriteRule ^produtos/pc/?$ /produto?linha=pc [R=301,L,NC]
+  RewriteRule ^produtos/pc-e-compostos/?$ /produto?linha=pc-compostos [R=301,L,NC]
+  RewriteRule ^produtos/pmma/?$ /produto?linha=pmma [R=301,L,NC]
+  RewriteRule ^produtos/pom/?$ /produto?linha=pom [R=301,L,NC]
+  RewriteRule ^produtos/san/?$ /produto?linha=san [R=301,L,NC]
 
   # 5g. Listas de produtos (e qualquer outro produto antigo) -> Produtos
-  RewriteRule ^produtos-page/?$ /produtos.html? [R=301,L,NC]
-  RewriteRule ^produtos(/.*)?$ /produtos.html? [R=301,L,NC]
+  RewriteRule ^produtos-page/?$ /produtos? [R=301,L,NC]
+  RewriteRule ^produtos/.+$ /produtos? [R=301,L,NC]
 
   # 5h. Mapa do site, posts, categorias, tags, autor, banners e feeds -> início
   RewriteRule ^mapa-do-site/?$ /? [R=301,L,NC]
@@ -135,12 +135,30 @@ ErrorDocument 404 /404.html
   # -------------------------------------------------------------------
   # 6. Páginas antigas do próprio wireframe -> páginas atuais
   # -------------------------------------------------------------------
-  RewriteRule ^historia\.html$ /sobre.html [R=301,L,NC]
-  RewriteRule ^institucional\.html$ /sobre.html [R=301,L,NC]
-  RewriteRule ^como-trabalhamos\.html$ /tecnologias.html#solucoes [R=301,L,NC,NE]
-  RewriteRule ^laboratorio\.html$ /tecnologias.html#laboratorio [R=301,L,NC,NE]
-  RewriteRule ^qualidade\.html$ /valores.html#qualidade [R=301,L,NC,NE]
-  RewriteRule ^(guia|materiais)\.html$ /produtos.html [R=301,L,NC]
+  RewriteRule ^historia\.html$ /sobre [R=301,L,NC]
+  RewriteRule ^institucional\.html$ /sobre [R=301,L,NC]
+  RewriteRule ^como-trabalhamos\.html$ /tecnologias#solucoes [R=301,L,NC,NE]
+  RewriteRule ^laboratorio\.html$ /tecnologias#laboratorio [R=301,L,NC,NE]
+  RewriteRule ^qualidade\.html$ /valores#qualidade [R=301,L,NC,NE]
+  RewriteRule ^(guia|materiais)\.html$ /produtos [R=301,L,NC]
+  # -------------------------------------------------------------------
+  # 7. Endereços limpos (v6.23): /produtos, /sobre ... sem o .html
+  # -------------------------------------------------------------------
+  # A home é a raiz do domínio: /index.html e /home vão para /.
+  RewriteRule ^(index\.html|home/?)$ / [R=301,L,NC]
+  # Quem chegar com .html (links antigos, Google) vai para o endereço limpo.
+  # Só quando o pedido original veio com .html, para não entrar em laço.
+  RewriteCond %{THE_REQUEST} \s/+[a-z-]+\.html[\s?] [NC]
+  RewriteRule ^([a-z-]+)\.html$ /$1 [R=301,L,NC]
+  # Barra no fim (/produtos/) -> sem barra.
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^([a-z-]+)/$ /$1 [R=301,L,NC]
+  # O endereço limpo serve o arquivo .html correspondente.
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteCond %{DOCUMENT_ROOT}/$1.html -f
+  RewriteCond $1 !^404$
+  RewriteRule ^([a-z-]+)$ $1.html [L]
 </IfModule>
 
 

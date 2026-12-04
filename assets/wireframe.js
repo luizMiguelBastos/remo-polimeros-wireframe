@@ -81,7 +81,7 @@
     // Links para outras páginas do site passam pela transição com a logo
     const url = new URL(a.href, location.href);
     // Link para a própria página (com ou sem âncora) só rola: não há recarga, a folha ficaria presa
-    const path = p => p.replace(/index\.html$/, "");
+    const path = p => p.replace(/(index)?\.html$/, "").replace(/\/home\/?$/, "/");
     if (url.origin === location.origin && path(url.pathname) === path(location.pathname) && url.search === location.search && url.href !== location.href) {
       const el = url.hash.length > 1 && document.getElementById(decodeURIComponent(url.hash.slice(1)));
       if (url.hash && !el) return;
@@ -91,7 +91,8 @@
       else window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
       return;
     }
-    if (pageTx && url.origin === location.origin && /\.html$/.test(url.pathname) && url.href !== location.href) {
+    // v6.23: páginas sem .html (/produtos); arquivos (PDF, imagem) não passam pela transição
+    if (pageTx && url.origin === location.origin && (/\.html$/.test(url.pathname) || !/\.[a-z0-9]{2,5}$/i.test(url.pathname)) && url.href !== location.href) {
       e.preventDefault();
       pageTx.leave(url.href);
     }
@@ -204,7 +205,7 @@
     // Nome da página de destino e moléculas animadas na folha
     const PAGE = { "index.html": "Início", "": "Início", "produtos.html": "Produtos", "produto.html": "Produtos", "sobre.html": "Sobre", "historia.html": "Sobre", "valores.html": "Valores", "tecnologias.html": "Tecnologias", "onde-atuamos.html": "Onde atuamos", "contato.html": "Contato" };
     const dest = $("#sheet-dest"), meta = $(".sheet-meta", sheet), molC = $("#sheet-mol", sheet);
-    const pageName = href => PAGE[new URL(href, location.href).pathname.split("/").pop()] || "Remo";
+    const pageName = href => { const n = new URL(href, location.href).pathname.split("/").pop().replace(/\.html$/, ""); return PAGE[n === "home" ? "" : n] || PAGE[n + ".html"] || "Remo"; };
     if (molC) { const m = molSheet(molC); sheet.startMol = m.start; sheet.stopMol = m.stop; }
     const leave = url => {
       if (busy) return;
@@ -1029,13 +1030,13 @@
             <ul>${m.apps.map(a => `<li>${a}</li>`).join("")}</ul>
             <div>${m.traits.map(t => `<span class="chip">${t}</span>`).join("")}</div>
             <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:24px">
-              <a class="btn" href="produto.html?linha=${m.id}" data-cursor="Ver">Ver linha ${m.name} <span class="arr">→</span></a>
-              <a class="btn ghost" href="contato.html?tipo=amostra">Solicitar amostra</a>
+              <a class="btn" href="produto?linha=${m.id}" data-cursor="Ver">Ver linha ${m.name} <span class="arr">→</span></a>
+              <a class="btn ghost" href="contato?tipo=amostra">Solicitar amostra</a>
             </div>
           </div>
           <div>
             <div class="mono" style="color:var(--slate);margin-bottom:8px">GRADES EM DESTAQUE</div>
-            <div class="grade-list">${m.grades.slice(0, 5).map(g => `<div class="grade"><div><b>${g[0]}</b><small>${g[1]}</small></div><a href="${(window.REMO_TDS || "") + g[2]}" target="_blank" rel="noopener">Ficha PDF ↓</a></div>`).join("")}</div>${m.grades.length > 5 ? `<a class="grade-more mono" href="produto.html?linha=${m.id}#grades-t">+ ${m.grades.length - 5} grades na página da linha →</a>` : ""}
+            <div class="grade-list">${m.grades.slice(0, 5).map(g => `<div class="grade"><div><b>${g[0]}</b><small>${g[1]}</small></div><a href="${(window.REMO_TDS || "") + g[2]}" target="_blank" rel="noopener">Ficha PDF ↓</a></div>`).join("")}</div>${m.grades.length > 5 ? `<a class="grade-more mono" href="produto?linha=${m.id}#grades-t">+ ${m.grades.length - 5} grades na página da linha →</a>` : ""}
           </div>
         </div></div>
       </li>`).join("");
@@ -1336,7 +1337,7 @@
           ${PROPS.map(([k, label]) => row(label, m => m.props.includes(k) ? '<span class="ok" aria-label="Atende">✓</span>' : '<span class="no" aria-label="Não indicado">–</span>')).join("")}
           ${row("Segmentos", m => m.segments.map(x => SEGN[x]).join(", "))}
           ${row("Grades e fichas", m => `${m.grades.length} grades · ${m.sheets} fichas`)}
-          ${row("", m => `<a class="cd-link" href="produto.html?linha=${m.id}">Ver ${m.name} →</a>`)}
+          ${row("", m => `<a class="cd-link" href="produto?linha=${m.id}">Ver ${m.name} →</a>`)}
         </tbody></table>`;
       lastFocus = document.activeElement;
       drawer.hidden = false;
@@ -1581,7 +1582,7 @@
       ["tel", "cidade", "uf"].forEach(n => { const el = form.elements[n]; if (el && el.value.trim()) linhas.push(`${label(el)}: ${el.value.trim()}`); });
       const m = form.elements.msg.value.trim();
       if (m) linhas.push(``, `Mensagem:`, m);
-      linhas.push(``, `Enviado a partir do formulário do site www.remopolimeros.com.br (${location.pathname.split("/").pop() || "início"}).`);
+      linhas.push(``, `Enviado a partir do formulário do site www.remopolimeros.com.br (${location.pathname.split("/").pop().replace(/\.html$/, "") || "início"}).`);
       return { su: `[Site] ${assunto} · ${empresa || nome}`, body: linhas.join("\r\n") };
     };
     const enc = encodeURIComponent;
@@ -1636,7 +1637,7 @@
     document.title = `${m.name} | Remo Polímeros`;
     // SEO da linha aberta: descrição, endereço canônico, Open Graph e dados estruturados (Product, BreadcrumbList e WebPage)
     (() => {
-      const SITE = "https://www.remopolimeros.com.br/", url = `${SITE}produto.html?linha=${m.id}`, hasPh = m.photos !== false, img = hasPh ? `${SITE}assets/img/pd-${m.id}.webp` : ((document.querySelector('meta[property="og:image"]') || {}).content || `${SITE}assets/logo/remo-logo-512.png`);
+      const SITE = "https://www.remopolimeros.com.br/", url = `${SITE}produto?linha=${m.id}`, hasPh = m.photos !== false, img = hasPh ? `${SITE}assets/img/pd-${m.id}.webp` : ((document.querySelector('meta[property="og:image"]') || {}).content || `${SITE}assets/logo/remo-logo-512.png`);
       // Descrição de até 160 caracteres: termina numa frase inteira quando dá; senão, corta na palavra
       let desc = `${m.name}, ${m.full}: ${m.desc}`;
       if (desc.length > 160) {
@@ -1673,7 +1674,7 @@
             "category": "Resinas e compostos de engenharia" },
           { "@type": "BreadcrumbList", "@id": `${url}#breadcrumb`, "itemListElement": [
             { "@type": "ListItem", "position": 1, "name": "Início", "item": SITE },
-            { "@type": "ListItem", "position": 2, "name": "Produtos", "item": `${SITE}produtos.html` },
+            { "@type": "ListItem", "position": 2, "name": "Produtos", "item": `${SITE}produtos` },
             { "@type": "ListItem", "position": 3, "name": m.name, "item": url }] },
           { "@type": "WebPage", "@id": `${url}#webpage`, "url": url, "name": document.title, "description": desc, "inLanguage": "pt-BR",
             "isPartOf": { "@id": `${SITE}#website` }, "about": { "@id": `${url}#produto` }, "breadcrumb": { "@id": `${url}#breadcrumb` } }
@@ -1716,12 +1717,12 @@
       else el.textContent = m[k];
     });
     $("#grades").innerHTML = m.grades.map(g =>
-      `<div class="grade"><div><b>${g[0]}</b><small>${g[1]}</small></div><div style="display:flex;gap:16px"><a href="${(window.REMO_TDS || "") + g[2]}" target="_blank" rel="noopener">Ficha técnica PDF ↓</a><a href="contato.html?tipo=amostra">Pedir amostra</a></div></div>`).join("");
+      `<div class="grade"><div><b>${g[0]}</b><small>${g[1]}</small></div><div style="display:flex;gap:16px"><a href="${(window.REMO_TDS || "") + g[2]}" target="_blank" rel="noopener">Ficha técnica PDF ↓</a><a href="contato?tipo=amostra">Pedir amostra</a></div></div>`).join("");
     // Base do topo: volta para o índice e próxima resina
     const at = M.indexOf(m), prev = M[(at - 1 + M.length) % M.length], next = M[(at + 1) % M.length];
-    $("#p-prev").href = `produto.html?linha=${prev.id}`;
+    $("#p-prev").href = `produto?linha=${prev.id}`;
     $("#p-prev b").textContent = prev.name;
-    $("#p-next").href = `produto.html?linha=${next.id}`;
+    $("#p-next").href = `produto?linha=${next.id}`;
     $("#p-next b").textContent = next.name;
     // v5.97: fotos da linha (Flow). Topo: grânulos e uma peça (pd-<id>); "Onde é usado": duas aplicações (pd-<id>-a1 e -a2)
     const PD_ALT = {
@@ -1862,7 +1863,7 @@
   if (nav && !$(".nav-foot", nav)) {
     var foot = document.createElement("div");
     foot.className = "nav-foot"; foot.style.display = "none";
-    foot.innerHTML = '<a class="btn" href="contato.html">Fale com um especialista <span class="arr">→</span></a>' +
+    foot.innerHTML = '<a class="btn" href="contato">Fale com um especialista <span class="arr">→</span></a>' +
       (tel ? '<a class="nav-tel" href="' + tel.getAttribute("href") + '">' + tel.textContent + "</a>" : "");
     nav.appendChild(foot);
     $$("a", foot).forEach(function (a) {
