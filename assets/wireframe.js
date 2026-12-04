@@ -1568,6 +1568,8 @@
       </div>
       <p class="fm-note">Confira e clique em <b>Enviar</b> no seu e-mail. Se preferir, escreva para <a href="mailto:${MAIL}">${MAIL}</a>.</p>`;
     (ok || btn).insertAdjacentElement("afterend", pane);
+    // v6.19: no celular, o aplicativo de e-mail do aparelho vem primeiro (Gmail e Outlook abrem a versão web)
+    if (matchMedia("(max-width: 760px)").matches) { const app = $('[data-via="app"]', pane); app.textContent = "Aplicativo de e-mail"; app.parentElement.prepend(app); }
     const label = el => { const l = el.id && form.querySelector(`label[for="${el.id}"]`); return l ? l.textContent.replace(/\s*\*$/, "").trim() : el.name; };
     const value = el => el.tagName === "SELECT" ? el.selectedOptions[0].textContent.trim() : el.value.trim();
     const compose = () => {
@@ -1587,9 +1589,11 @@
       outlook: `https://outlook.office.com/mail/deeplink/compose?to=${enc(MAIL)}&subject=${enc(c.su)}&body=${enc(c.body)}`,
       app: `mailto:${MAIL}?subject=${enc(c.su)}&body=${enc(c.body)}`
     });
-    const done = () => {
+    const done = copied => {
       if (ok) {
-        ok.textContent = "Mensagem aberta no seu e-mail. Confira e clique em Enviar; nossa equipe técnica responde em até 1 dia útil.";
+        ok.textContent = copied
+          ? `Mensagem copiada. Cole no seu e-mail e envie para ${MAIL}; nossa equipe técnica responde em até 1 dia útil.`
+          : "Mensagem aberta no seu e-mail. Confira e clique em Enviar; nossa equipe técnica responde em até 1 dia útil.";
         ok.classList.add("show");
       }
     };
@@ -1599,9 +1603,9 @@
       if (!a || !last) return;
       if (a.dataset.via === "copy") {
         const txt = `Para: ${MAIL}\r\nAssunto: ${last.su}\r\n\r\n${last.body}`;
-        const fim = () => { a.textContent = "Mensagem copiada"; setTimeout(() => { a.textContent = "Copiar mensagem"; }, 2600); done(); };
-        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(fim, () => { window.prompt("Copie a mensagem:", txt); done(); });
-        else { window.prompt("Copie a mensagem:", txt); done(); }
+        const fim = () => { a.textContent = "Mensagem copiada"; setTimeout(() => { a.textContent = "Copiar mensagem"; }, 2600); done(true); };
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(fim, () => { window.prompt("Copie a mensagem:", txt); done(true); });
+        else { window.prompt("Copie a mensagem:", txt); done(true); }
         return;
       }
       done();
@@ -1831,4 +1835,178 @@
   let shT; addEventListener("resize", () => { clearTimeout(shT); shT = setTimeout(shade, 200); });
 
   if (hasGsap) { ScrollTrigger.sort(); ScrollTrigger.refresh(); }
+})();
+
+// ---------- v6.19: apoio do celular (time de agentes, conjuntos A e B) ----------
+/* Remo Polímeros · celular · conjunto A aprovado pelo juiz · JS mínimo, trecho independente.
+   Colar no fim de assets/wireframe.js (ou carregar depois dele).
+   Nada aqui muda o desenho do PC: o que é criado fica oculto fora do celular
+   e os links de telefone e e-mail herdam a cor e o estilo do texto. */
+(function () {
+  if (window.__propA) return; window.__propA = true;
+  var mq = matchMedia("(max-width: 760px)");
+  var reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var $ = function (s, c) { return (c || document).querySelector(s); };
+  var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
+
+  /* A05 · rodapé do menu: CTA e telefone (os mesmos do rodapé do site). Oculto fora do celular. */
+  var nav = $("#nav"), tel = $('.footer a[href^="tel:"]');
+  if (nav && !$(".nav-foot", nav)) {
+    var foot = document.createElement("div");
+    foot.className = "nav-foot"; foot.style.display = "none";
+    foot.innerHTML = '<a class="btn" href="contato.html">Fale com um especialista <span class="arr">→</span></a>' +
+      (tel ? '<a class="nav-tel" href="' + tel.getAttribute("href") + '">' + tel.textContent + "</a>" : "");
+    nav.appendChild(foot);
+    $$("a", foot).forEach(function (a) {
+      a.addEventListener("click", function () {
+        nav.classList.remove("open");
+        var mt = $(".menu-toggle"); if (mt) mt.setAttribute("aria-expanded", "false");
+      });
+    });
+  }
+
+  /* A09 · telefone e e-mail do bloco de contato viram links (ligar e escrever) */
+  $$(".contact-list li").forEach(function (li) {
+    var lab = ($("span", li) || {}).textContent || "", box = $("div", li);
+    if (!box || $("a", box)) return;
+    var txt = box.textContent.trim(), a = document.createElement("a");
+    if (/telefone/i.test(lab)) a.href = "tel:+" + txt.replace(/\D/g, "");
+    else if (/e-?mail/i.test(lab)) a.href = "mailto:" + txt;
+    else return;
+    a.textContent = txt; a.style.color = "inherit"; a.style.textDecoration = "none";
+    box.textContent = ""; box.appendChild(a);
+  });
+
+  /* A12 · ao trocar de linha no índice, a linha tocada fica parada na tela
+     (a que fecha acima encolhe e, sem isso, empurra a página para fora da vista) */
+  document.addEventListener("click", function (e) {
+    var head = e.target.closest && e.target.closest("#materiais .mat-head");
+    if (!head || !mq.matches) return;
+    var y0 = head.getBoundingClientRect().top, t0 = performance.now(), stop = false;
+    /* juiz: se a pessoa tocar ou rolar de novo, o ajuste para na hora (não disputa a rolagem com o dedo) */
+    var halt = function () { stop = true; };
+    ["touchstart", "wheel", "keydown"].forEach(function (ev) { addEventListener(ev, halt, { once: true, passive: true }); });
+    (function keep(now) {
+      if (stop) return;
+      var d = head.getBoundingClientRect().top - y0;
+      if (Math.abs(d) > 0.5) window.scrollBy(0, d);
+      if (now - t0 < 1000) requestAnimationFrame(keep);
+    })(t0);
+  }, true);
+
+  /* A06 · no toque não há hover: o cartão que passa pelo meio da tela ganha o estado "ativo" */
+  if ("IntersectionObserver" in window && !reduced) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (en) { en.target.classList.toggle("is-mid", mq.matches && en.isIntersecting); });
+    }, { rootMargin: "-46% 0px -46% 0px" });
+    $$(".hub-grid .hub-card").forEach(function (c) { io.observe(c); });
+  }
+
+  /* A12 · rótulo acessível do botão de comparar */
+  $$(".mat-cmp[data-cmp]").forEach(function (b) {
+    var nm = $(".mat-head .nm", b.closest(".mat-top"));
+    if (nm && !b.getAttribute("aria-label")) b.setAttribute("aria-label", "Comparar " + nm.textContent.trim());
+  });
+})();
+/* APROVADO B (juiz) · apoio do celular (trecho independente; colar no fim do assets/wireframe.js).
+   So age em telas de ate 760 px. Nao muda nada no PC. */
+(() => {
+  const mq = matchMedia("(max-width: 760px)");
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const pad = n => String(n).padStart(2, "0");
+  // posicao (0 a n-1) e avanco (0 a 1) de uma esteira horizontal
+  const pos = (box, items) => {
+    const max = box.scrollWidth - box.clientWidth, x = box.scrollLeft;
+    const step = items[1] ? items[1].offsetLeft - items[0].offsetLeft : 1;
+    let i = Math.max(0, Math.min(items.length - 1, Math.round(x / step)));
+    if (max > 0 && x >= max - 2) i = items.length - 1;
+    return { i, k: max > 0 ? Math.min(1, Math.max(0, x / max)) : 0 };
+  };
+
+  // B03 · Sobre: contador e barra de "A Remo em resumo" acompanham o arraste
+  $$(".hx").forEach(sec => {
+    const view = $(".hx-view", sec), cards = $$(".hx-card", sec), count = $(".hx-count", sec), bar = $(".hx-bar i", sec);
+    if (!view || !cards.length) return;
+    const upd = () => {
+      if (!mq.matches) return;
+      const p = pos(view, cards);
+      if (count) count.textContent = pad(p.i + 1) + " / " + pad(cards.length);
+      if (bar) bar.style.setProperty("--hx-k", (.08 + .92 * p.k).toFixed(3));
+    };
+    view.addEventListener("scroll", upd, { passive: true }); upd();
+  });
+
+  // B08 e B10 · Tecnologias: contador + barra na faixa do laboratorio e na esteira dos ensaios
+  [[".icr-track", ".ic"], ["#tb-grid", ".tb-card"]].forEach(([sel, it]) => {
+    const box = $(sel); if (!box) return;
+    const items = $$(it, box), m = document.createElement("div");
+    m.className = "mb-meter"; m.setAttribute("aria-hidden", "true");
+    m.innerHTML = `<span><b>01</b> / ${pad(items.length)}</span><span class="mb-bar"><i></i></span>`;
+    box.after(m);
+    const b = $("b", m), bar = $("i", m);
+    const upd = () => { const p = pos(box, items); b.textContent = pad(p.i + 1); bar.style.setProperty("--mb-k", (.08 + .92 * p.k).toFixed(3)); };
+    const sync = () => { m.hidden = !mq.matches; if (mq.matches) upd(); };
+    box.addEventListener("scroll", () => { if (mq.matches) upd(); }, { passive: true });
+    mq.addEventListener("change", sync); sync();
+  });
+
+  // B04 · Valores: a tabela periodica vira indice da esteira (toque leva ao cartao; a celula ativa segue o arraste)
+  const vr = $("#vr");
+  if (vr) {
+    const items = $$(".vr-item", vr), track = $(".vr-sw-track", vr);
+    const cards = () => $$(".vr-sc", track);
+    let cur = -1;
+    const mark = () => {
+      if (!mq.matches) return;
+      const c = cards(); if (!c.length) return;
+      const i = pos(track, c).i; if (i === cur) return; cur = i;
+      items.forEach((b, k) => { b.classList.toggle("on", k === i); b.setAttribute("aria-pressed", String(k === i)); });
+    };
+    if (track) {
+      track.addEventListener("scroll", mark, { passive: true });
+      items.forEach((b, n) => b.addEventListener("click", () => {
+        if (!mq.matches) return;
+        const c = cards(); if (!c[n]) return;
+        track.scrollTo({ left: c[n].offsetLeft - c[0].offsetLeft, behavior: reduced ? "auto" : "smooth" });
+        cur = -1; setTimeout(mark, 60);
+      }));
+    }
+  }
+
+  // B06 · Valores: no toque, a troca automatica das abas ambientais para de vez depois que a pessoa escolhe uma aba
+  // (no PC o mouse em cima segura a troca; no toque nao havia equivalente).
+  // Forma mais limpa, se preferirem mexer no bloco do env3: um "hold = true" fixo no primeiro toque em .env3-tabs ou .env3-card.
+  const env3 = $("#env3");
+  if (env3 && window.gsap && matchMedia("(pointer: coarse)").matches) {
+    const bars = $$(".env3-tab i", env3);
+    let held = false;
+    const stop = () => { if (!held) return; gsap.killTweensOf(bars); gsap.set(bars, { scaleX: 0 }); };
+    // ajuste do juiz: so no celular (ate 760 px), para tablets e telas maiores ficarem como estao
+    const hold = () => { if (!mq.matches) return; held = true; requestAnimationFrame(stop); };
+    $$(".env3-tabs, .env3-card", env3).forEach(el => { el.addEventListener("click", hold); el.addEventListener("touchstart", hold, { passive: true }); });
+    if (window.IntersectionObserver) new IntersectionObserver(() => requestAnimationFrame(stop), { threshold: [0, .35, .5] }).observe(env3);
+    document.addEventListener("visibilitychange", () => requestAnimationFrame(stop));
+  }
+
+  // B19 · Politica: o botao da secao que esta na tela fica marcado e vem para a vista na faixa do indice
+  const toc = $(".pp-toc");
+  if (toc) {
+    const links = $$("a[href^='#']", toc), ol = $("ol", toc);
+    const secs = links.map(a => document.getElementById(a.getAttribute("href").slice(1)));
+    let on = -1;
+    const set = i => {
+      if (i === on) return; on = i;
+      links.forEach((a, k) => { a.classList.toggle("on", k === i); if (k === i) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); });
+      if (i >= 0 && ol.scrollWidth > ol.clientWidth) ol.scrollTo({ left: links[i].getBoundingClientRect().left - ol.getBoundingClientRect().left + ol.scrollLeft - 12, behavior: reduced ? "auto" : "smooth" });
+    };
+    const pick = () => {
+      if (!mq.matches) { if (on !== -1) set(-1); return; }
+      let i = -1; secs.forEach((s, k) => { if (s && s.getBoundingClientRect().top < 190) i = k; });
+      set(i);
+    };
+    let tick = false;
+    addEventListener("scroll", () => { if (tick) return; tick = true; requestAnimationFrame(() => { tick = false; pick(); }); }, { passive: true });
+    pick();
+  }
 })();

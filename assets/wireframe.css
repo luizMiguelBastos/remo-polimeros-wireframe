@@ -2743,3 +2743,536 @@ html.lzb .contact-band:not(.lz-in) *, html.lzb .contact-band:not(.lz-in) *::befo
 /* ---------- v6.18: botões de envio com os ícones do Gmail e do Outlook ---------- */
 .form-mail .fm-b { display: inline-flex; align-items: center; justify-content: center; gap: 10px; }
 .form-mail .fm-ic { flex: none; width: 20px; height: 20px; display: block; }
+
+/* ---------- v6.19: paridade do celular com o PC (time de agentes) ---------- */
+/* ==========================================================================
+   Remo Polímeros · celular · conjunto A aprovado pelo juiz (com ajustes)
+   Componentes globais + index.html, produtos.html e produto.html
+   Tudo dentro de @media (max-width: 760px): o PC aprovado não muda.
+   Colar no FIM de assets/wireframe.css.
+   ========================================================================== */
+
+@media (max-width: 760px) {
+
+  /* ---------- A01 · Título do hero estável (palavra que troca) ----------
+     Reserva 2 linhas para a frase e faz a que entra quebrar igual à que sai,
+     sem vazar da tela e sem empurrar o texto e os botões. */
+  .hero .ph-home h1 .swap, .page-hero .ph-home h1 .swap {
+    display: block; width: 100% !important; min-height: calc(2em + .18em); line-height: 1;
+  }
+  .hero .ph-home h1 .swap .sw-word, .page-hero .ph-home h1 .swap .sw-word {
+    white-space: normal !important; max-width: 100%;
+  }
+  .hero .ph-home h1 .swap .sw-word[style*="absolute"], .page-hero .ph-home h1 .swap .sw-word[style*="absolute"] {
+    width: 100%; right: 0;
+  }
+
+  /* ---------- A02 · Degraus de título no celular ----------
+     h1 do hero > h2 de seção > h2 do contato, como no PC. */
+  .page-hero .ph-home h1 { font-size: min(42px, 10.6vw); }
+  .page-hero .ph-home h1 .h-small { font-size: clamp(22px, 6.6vw, 26px); line-height: 1.1; }
+  .hero .ph-home h1 .h-big, .page-hero .ph-home h1 .h-big { font-size: min(42px, 10.6vw); line-height: 1; }
+  .hero .ph-home h1 .h-small { font-size: clamp(22px, 6.6vw, 26px); line-height: 1.1; }
+  h2 { font-size: clamp(27px, 7.8vw, 30px); line-height: 1.04; }
+  .rail-head h2 { font-size: clamp(27px, 7.8vw, 30px); line-height: 1.04; }
+  .contact-band .cb-title { font-size: clamp(25px, 7.2vw, 28px); line-height: 1.06; max-width: 100%; text-wrap: balance; }
+  h2, h3 { text-wrap: balance; }
+
+  /* ---------- A03 · Hero legível sobre a foto (home e páginas internas) ---------- */
+  .hero .veil {
+    background: linear-gradient(0deg, rgba(0,0,0,.94) 0%, rgba(0,0,0,.8) 26%, rgba(0,0,0,.66) 52%, rgba(0,0,0,.5) 72%, rgba(0,0,0,.34) 88%, rgba(0,0,0,.3) 100%);
+  }
+  .page-hero.photo .ph-veil {
+    background: linear-gradient(0deg, rgba(0,0,0,.9) 0%, rgba(0,0,0,.74) 30%, rgba(0,0,0,.58) 58%, rgba(0,0,0,.42) 82%, rgba(0,0,0,.36) 100%);
+  }
+  /* recorte de cada foto da home no formato em pé: mostra o assunto, não a janela */
+  .hero-slides .slide:nth-child(1) { background-position: 68% 50%; }
+  .hero-slides .slide:nth-child(3) { background-position: 28% 50%; }
+  .hero-slides .slide:nth-child(4) { background-position: 62% 50%; }
+  .hero-slides .slide:nth-child(5) { background-position: 84% 50%; }
+
+  /* ---------- A04 · Hero da home: selo ISO, setor da foto e botões ---------- */
+  .hero .hero-inner { padding-top: 136px; padding-bottom: 84px; }
+  .hero-iso { left: 16px; top: 88px; font-size: 11px; line-height: 1.5; letter-spacing: .08em; padding: 6px 18px 6px 15px; }
+  .hero-iso .hi-in { line-height: 1.5; }
+  .hero-sector {
+    display: grid; grid-template-columns: auto 1fr; gap: 8px 10px; align-items: baseline;
+    top: auto; bottom: 26px; left: 16px; right: 16px; min-width: 0; text-align: left; font-size: 11px; letter-spacing: .1em;
+  }
+  .hero-sector .hs-label { justify-self: start; }
+  .hero-sector .hs-no, .hero-sector .hs-label { padding: 0; margin: 0; background: none; text-shadow: none; }
+  .hero-sector .hs-bar { box-shadow: none; height: 2px; background: rgba(244,245,247,.22); }
+  .hero .hero-ctas { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: 100%; }
+  .hero .hero-ctas .btn { min-width: 0; width: 100%; padding: 15px 10px; min-height: 50px; }
+
+  /* ---------- A05 · Menu do celular em tela cheia ---------- */
+  html:has(#nav.open), html:has(#nav.open) body { overflow: hidden; }
+  .site-header:has(#nav.open), .site-header.scrolled:has(#nav.open), .site-header.on-dark:has(#nav.open) {
+    background: var(--night) !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; border-bottom-color: var(--line-d);
+  }
+  .site-header .menu-toggle { min-height: 44px; min-width: 76px; justify-content: center; }
+  .site-header .menu-toggle[aria-expanded="true"] { font-size: 0; gap: 0; background: var(--white); border-color: var(--white); color: var(--ink); }
+  .site-header .menu-toggle[aria-expanded="true"]::after { content: "Fechar"; font-size: 13px; }
+  .site-header .nav.open {
+    top: 72px; height: calc(100vh - 72px); height: calc(100dvh - 72px);
+    padding: 12px 16px calc(20px + env(safe-area-inset-bottom)); gap: 0;
+    background: var(--night); -webkit-backdrop-filter: none; backdrop-filter: none; border-bottom: 0;
+    overflow-y: auto; overscroll-behavior: contain; counter-reset: nv; justify-content: flex-start;
+  }
+  .site-header .nav.open > a {
+    display: flex; align-items: baseline; gap: 14px; min-height: 62px; padding: 17px 0 15px;
+    border-bottom: 1px solid var(--line-d); counter-increment: nv;
+    font: 600 clamp(24px, 7.2vw, 28px)/1.05 var(--f-sans); font-stretch: 125%; letter-spacing: -.02em; color: var(--white);
+  }
+  .site-header .nav.open > a::before {
+    content: counter(nv, decimal-leading-zero); flex: none; width: 26px;
+    font: 12px var(--f-mono); letter-spacing: .08em; color: var(--steel);
+  }
+  .site-header .nav.open > a::after {
+    position: static; flex: none; align-self: center; margin-left: auto; width: 10px; height: 10px; border-radius: 2px;
+    background: transparent; transform: none; transition: none;
+  }
+  .site-header .nav.open > a[aria-current]::after { background: var(--yellow); }
+  .site-header .nav.open > a:active { color: var(--yellow); }
+  /* rodapé do painel: criado pela proposta-A.js (CTA + telefone que já existem no site) */
+  .site-header .nav.open .nav-foot { display: grid !important; gap: 14px; margin-top: auto; padding-top: 28px; }
+  .site-header .nav.open .nav-foot .btn { display: flex; width: 100%; min-height: 52px; justify-content: center; background: var(--white); border-color: var(--white); color: var(--ink); font-size: 15px; }
+  .site-header .nav.open .nav-foot .nav-tel { display: flex; align-items: center; justify-content: center; min-height: 44px; font: 13px var(--f-mono); letter-spacing: .04em; color: var(--steel); text-decoration: none; }
+  .site-header .nav.open .nav-foot a::after { display: none; }
+
+  /* ---------- A06 · Resposta ao toque (o que o hover faz no PC) ---------- */
+  a, button, .btn, .hub-card, .mat-head, .pj { -webkit-tap-highlight-color: transparent; }
+  .btn:active { transform: scale(.975); }
+  .btn:not(.ghost):active { color: var(--ink); border-color: var(--yellow); }
+  .btn.ghost:not(.menu-toggle):active { color: var(--ink); border-color: var(--white); }
+  .light .btn.ghost:not(.menu-toggle):active { color: var(--white); border-color: var(--night); }
+  .btn:active::before { transform: translateX(0); transition-duration: .18s; }
+  /* juiz: o botão Menu/Fechar só encolhe no toque, sem preenchimento (o texto dele não troca de cor) */
+  .site-header .menu-toggle:active::before { transform: translateX(-101%); }
+  .hub-card { transition: transform .35s var(--ease), box-shadow .35s var(--ease); }
+  .hub-card:active { transform: scale(.985); }
+  .hub-card:active .hc-go, .hub-card.is-mid .hc-go { background: var(--yellow); border-color: var(--yellow); color: var(--ink); transform: rotate(-45deg); }
+  .hub-card:active .hc-img i, .hub-card.is-mid .hc-img i { transform: scale(1.12); }
+  .hub-card:active .hc-title::after, .hub-card.is-mid .hc-title::after { width: 64px; }
+  .mat-top:active { background: rgba(11,18,32,.05); }
+  .grade a:active, .p-nav-link:active, .f-links a:active { opacity: .6; }
+}
+
+@media (max-width: 760px) and (prefers-reduced-motion: no-preference) {
+  .site-header .nav.open > a, .site-header .nav.open .nav-foot { animation: propA-nav-in .55s var(--ease) both; }
+  .site-header .nav.open > a:nth-child(2) { animation-delay: .04s; }
+  .site-header .nav.open > a:nth-child(3) { animation-delay: .08s; }
+  .site-header .nav.open > a:nth-child(4) { animation-delay: .12s; }
+  .site-header .nav.open > a:nth-child(5) { animation-delay: .16s; }
+  .site-header .nav.open > a:nth-child(6) { animation-delay: .2s; }
+  .site-header .nav.open .nav-foot { animation-delay: .28s; }
+}
+@keyframes propA-nav-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+
+/* hover que fica "grudado" depois do toque: só em tela de toque e até 760 px */
+@media (max-width: 760px) and (hover: none) {
+  .hub-card:hover:not(:active):not(.is-mid) .hc-go { background: rgba(15,22,38,.55); border-color: rgba(244,245,247,.35); color: var(--white); transform: none; }
+  .hub-card:hover:not(:active):not(.is-mid) .hc-img i { transform: scale(1.04); }
+  .hub-card:hover:not(:active):not(.is-mid) .hc-title::after { width: 28px; }
+  .mat-row:not(.open) .mat-head:hover .pl { border-color: var(--line-l); }
+  .mat-top:hover .mat-cmp, .mat-top:hover .mat-cmp.on { background: none; }
+  /* juiz: a regra geral .btn:hover::before saiu daqui; ela apagava o fundo mas não a cor do texto,
+     e o botão vazado ficava com texto escuro sobre fundo escuro depois do toque.
+     Fica só para o botão Menu, cujo texto não muda de cor (sem isso ele fica amarelo com texto branco depois do toque). */
+  .site-header .menu-toggle:hover::before { transform: translateX(-101%); }
+}
+
+@media (max-width: 760px) {
+
+  /* ---------- A07 · Home: "Escolha por onde começar" com ritmo ----------
+     1 cartão grande, 4 em duas colunas desniveladas (como no PC) e 1 largo no fim. */
+  .hub { padding-top: 64px; padding-bottom: 72px; }
+  .hub .hub-head { margin-bottom: 32px; gap: 16px; }
+  .hub .hub-grid { grid-template-columns: 1fr 1fr; gap: 12px; align-items: start; }
+  .hub .hub-grid > .hub-card:nth-child(1), .hub .hub-grid > .hub-card:nth-child(6) { grid-column: 1 / -1; }
+  .hub .hub-grid > .hub-card:nth-child(1) .hc-img { aspect-ratio: 16 / 9; }
+  .hub .hub-grid > .hub-card:nth-child(n+2):nth-child(-n+5) { padding: 0 14px 16px; gap: 8px; height: 100%; }
+  .hub .hub-grid > .hub-card:nth-child(n+2):nth-child(-n+5) .hc-img { margin: 0 -14px 2px; aspect-ratio: 4 / 3; }
+  .hub .hub-grid > .hub-card:nth-child(n+2):nth-child(-n+5) .hc-title { font-size: 19px; line-height: 1.08; }
+  .hub .hub-grid > .hub-card:nth-child(n+2):nth-child(-n+5) .hc-title::after { margin-top: 10px; }
+  .hub .hub-grid > .hub-card:nth-child(n+2):nth-child(-n+5) .hc-desc { font-size: 13.5px; line-height: 1.45; max-width: none; }
+  .hub .hub-grid > .hub-card:nth-child(n+2):nth-child(-n+5) .hc-go { top: 10px; right: 10px; width: 32px; height: 32px; font-size: 14px; }
+  .hub .hub-grid > .hub-card:nth-child(3), .hub .hub-grid > .hub-card:nth-child(5) { margin-top: 28px; margin-bottom: -28px; }
+  .hub .hub-grid > .hub-card:nth-child(6) { margin-top: 28px; grid-template-columns: 42% 1fr; grid-template-rows: auto auto 1fr; column-gap: 18px; padding: 0 18px 0 0; align-items: start; }
+  .hub .hub-grid > .hub-card:nth-child(6) .hc-img { grid-row: 1 / -1; grid-column: 1; margin: 0; aspect-ratio: auto; height: 100%; min-height: 156px; }
+  .hub .hub-grid > .hub-card:nth-child(6) .hc-img::after { background: linear-gradient(270deg, var(--night) 0%, rgba(15,22,38,0) 55%); }
+  .hub .hub-grid > .hub-card:nth-child(6) .hc-no { grid-column: 2; padding-top: 20px; }
+  .hub .hub-grid > .hub-card:nth-child(6) .hc-title { grid-column: 2; align-self: start; font-size: 22px; }
+  .hub .hub-grid > .hub-card:nth-child(6) .hc-desc { grid-column: 2; font-size: 13.5px; line-height: 1.45; padding-bottom: 18px; }
+  .hub .hub-grid > .hub-card:nth-child(6) .hc-go { left: 10px; right: auto; top: 10px; width: 32px; height: 32px; font-size: 14px; }
+
+  /* ---------- A08 · Carrossel "Para onde agora?" ---------- */
+  .rail .rail-pin { padding: 64px 0 60px; }
+  .rail .rail-head { margin-bottom: 28px; }
+  .rail:not(.rail-free) .rail-track {
+    padding: 0 16px 4px; gap: 12px; overflow-x: auto; overflow-y: hidden;
+    scroll-padding-inline: 16px; scrollbar-width: none; align-items: stretch;
+  }
+  .rail:not(.rail-free) .rail-track::-webkit-scrollbar { display: none; }
+  .rail:not(.rail-free) .rail-card { width: min(68vw, 280px); transform: none !important; }
+  .rail:not(.rail-free) .rail-card .hc-img { aspect-ratio: 4 / 3; }
+
+  /* ---------- A09 · Bloco de contato e rodapé mais curtos ---------- */
+  .contact-band { padding-top: 60px; padding-bottom: 64px; }
+  .contact-band .contact { gap: 32px; }
+  .contact-band .contact-list li { padding: 12px 0; gap: 2px; }
+  .contact-band .contact-list li > div { font-size: 16px; }
+  .contact-band .contact-list li > div a { display: inline-flex; align-items: center; min-height: 44px; margin: -11px 0; color: inherit; text-decoration: underline !important; text-decoration-color: rgba(244,245,247,.35) !important; text-underline-offset: 4px; }
+  .footer { padding-top: 52px; }
+  .footer .f-top { padding-bottom: 32px; gap: 16px; }
+  .footer .f-grid { grid-template-columns: 1fr 1fr; gap: 28px 16px; padding: 30px 0 28px; }
+  .footer .f-grid > .f-col { grid-column: 1 / -1; }
+  .footer .f-col h4 { margin-bottom: 8px; }
+  .footer .f-grid > .f-col:nth-child(1) { order: 4; }
+  .footer .f-links.f-links-2 { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 12px; }
+  .footer .f-links a, .footer .f-col ul a { display: inline-flex; align-items: center; min-height: 44px; padding: 0; }
+  .footer .f-grid > .f-col:nth-child(3) ul { display: flex; flex-wrap: wrap; gap: 0 16px; }
+  .footer .f-grid > .f-col:nth-child(3) ul a { text-decoration: underline; text-decoration-color: var(--line-l); text-underline-offset: 4px; }
+  .footer .f-grid > .f-col:nth-child(4) { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; }
+  .footer .f-grid > .f-col:nth-child(4) h4 { grid-column: 1 / -1; }
+  .footer .f-grid > .f-col:nth-child(4) p { margin: 0; font-size: 13px; line-height: 1.6; }
+  .footer .bottom { gap: 2px; padding-top: 16px; }
+  .footer .bottom > span:first-child { margin-bottom: 6px; }
+  .footer .bottom a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 2px; }
+  .footer .bottom > span a + a { margin-left: 6px; }
+
+  /* ---------- A10 · Formulário ---------- */
+  #contact-form .row, .contact-band #contact-form .row { grid-template-columns: 1fr; gap: 0; }
+  #contact-form .row:has(#uf), .contact-band #contact-form .row:has(#uf) { grid-template-columns: minmax(0, 1fr) 84px; gap: 0 16px; }
+  .contact-band .field label, #contact-form .field label { font-size: 12px; letter-spacing: .08em; }
+  .contact-band .contact-list li span { font-size: 12px; letter-spacing: .08em; }
+  #contact-form input:not([type="checkbox"]), #contact-form select { min-height: 48px; }
+  #contact-form input, #contact-form select, #contact-form textarea, #contact-form .consent { scroll-margin-top: 120px; }
+  #contact-form .consent { padding: 10px 0 10px 38px; min-height: 44px; font-size: 15px; line-height: 1.6; }
+  #contact-form .consent input { width: 24px; height: 24px; top: 10px; }
+  #contact-form .consent a { padding: 12px 0; }
+  #contact-form > .btn[type="submit"] { align-self: stretch; width: 100%; min-height: 52px; }
+  .form-mail .fm-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .form-mail .fm-btns .fm-b { min-height: 46px; min-width: 0; padding-left: 10px; padding-right: 10px; }
+  /* juiz: ordem original mantida (Gmail, Outlook, Outro, Copiar); pôr "Outro" em primeiro só faz sentido se o texto do botão mudar */
+
+  /* ---------- A11 · Heros internos: atalhos iguais e menos espaço vazio ---------- */
+  .page-hero.photo { padding-top: 132px; }
+  .page-hero .ph-jump { gap: 6px; margin-top: 4px; }
+  .page-hero .ph-jump .pj, .page-hero .ph-jump .pj.on {
+    min-height: 46px; padding: 0 14px; background: rgba(15,22,38,.38); border-color: rgba(244,245,247,.34);
+    color: var(--white); text-shadow: none; box-shadow: none;
+  }
+  .page-hero .ph-jump .pj .arr { opacity: 1; translate: 0 0; color: var(--yellow); }
+  .page-hero .ph-jump .pj:active { background: var(--white); border-color: var(--white); color: var(--ink); }
+  /* juiz: no toque o fundo fica branco, então a seta deixa de ser amarela (amarelo não vai sobre fundo claro) */
+  .page-hero .ph-jump .pj:active .arr { color: var(--ink); }
+
+  /* ---------- A12 · Produtos: linha do índice completa (nome, fichas, comparar) ---------- */
+  #materiais .mat-top { grid-template-columns: 1fr; }
+  #materiais .mat-head { grid-template-columns: 34px minmax(0, 1fr) 44px; grid-template-rows: auto auto auto; column-gap: 10px; row-gap: 0; padding: 20px 0 14px; align-items: center; }
+  #materiais .mat-head .no { grid-column: 1; grid-row: 1; }
+  #materiais .mat-head .nm { grid-column: 2; grid-row: 1; font-size: clamp(26px, 7.6vw, 30px); }
+  #materiais .mat-head .pl { grid-column: 3; grid-row: 1; width: 44px; height: 44px; justify-self: end; }
+  #materiais .mat-head .fl { display: block; grid-column: 2 / -1; grid-row: 2; text-align: left; margin-top: 8px; font-size: 12px; line-height: 1.4; }
+  #materiais .mat-head .gc { display: inline-block; grid-column: 2; grid-row: 3; justify-self: start; margin-top: 12px; margin-bottom: 4px; }
+  #materiais .mat-cmp { position: absolute; right: 0; bottom: 6px; z-index: 2; min-height: 44px; padding: 0 0 0 14px; gap: 9px; font-size: 12px; }
+  #materiais .mat-cmp span { display: inline; }
+  #materiais .mat-cmp i { width: 20px; height: 20px; border-radius: 4px; }
+  #materiais .mat-cmp.on i::after { width: 10px; height: 5px; }
+  #materiais .mat-row { scroll-margin-top: 84px; }
+  /* linha aberta */
+  #materiais .mat-inner { padding-bottom: 32px; gap: 20px; }
+  #materiais .mat-inner p { font-size: 16px; line-height: 1.55; }
+  #materiais .mat-inner .btn { flex: 1 1 100%; min-height: 50px; }
+  #materiais .grade-list .grade { align-items: center; gap: 12px; padding: 12px 0; }
+  #materiais .grade-list .grade > a {
+    flex: none; display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 12px;
+    border: 1px solid var(--line-l); border-radius: var(--radius); text-decoration: none; white-space: nowrap;
+  }
+  #materiais .grade-more { display: flex; align-items: center; min-height: 44px; margin-top: 6px; }
+
+  /* ---------- A13 · Produtos: barra e gaveta de comparação ---------- */
+  html:has(#cmp-drawer.open), html:has(#cmp-drawer.open) body { overflow: hidden; }
+  #cmp-bar.cmp-bar-fix { gap: 8px 10px; padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); align-items: center; }
+  #cmp-bar .cb-chips { flex: 1 1 100%; gap: 6px; }
+  #cmp-bar .cb-chip { min-height: 40px; padding: 0 12px; }
+  #cmp-bar .cb-msg { flex: 1 1 100%; white-space: normal; font-size: 12px; }
+  #cmp-bar .cb-clear { min-height: 44px; padding: 0 12px 0 4px; font-size: 13px; text-decoration: underline; text-underline-offset: 4px; }
+  #cmp-bar .cb-go { margin-left: auto; min-height: 44px; }
+  #cmp-drawer .cd-body { overscroll-behavior: contain; }
+  /* tabela vira blocos: o nome da característica em cima e os valores lado a lado, sem rolar para o lado */
+  #cmp-drawer .cd-table, #cmp-drawer .cd-table thead, #cmp-drawer .cd-table tbody { display: block; width: 100%; }
+  #cmp-drawer .cd-table tr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 10px; }
+  #cmp-drawer .cd-table:has(thead th:nth-child(4)) tr { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  #cmp-drawer .cd-table thead { position: sticky; top: -8px; z-index: 1; background: var(--white); border-bottom: 1px solid var(--line-l); }
+  #cmp-drawer .cd-table thead td { display: none; }
+  #cmp-drawer .cd-table thead th { padding: 12px 0 10px; border-bottom: 0; }
+  #cmp-drawer .cd-table thead b { font-size: 16px; line-height: 1.1; overflow-wrap: break-word; }
+  #cmp-drawer .cd-table:has(thead th:nth-child(4)) thead b { font-size: clamp(12px, 3.6vw, 15px); }
+  #cmp-drawer .cd-table thead small { font-size: 11px; }
+  #cmp-drawer .cd-table:has(thead th:nth-child(4)) thead small { display: none; }
+  #cmp-drawer .cd-table tbody th { grid-column: 1 / -1; width: auto; padding: 12px 0 2px; border-bottom: 0; font-size: 12px; }
+  #cmp-drawer .cd-table tbody td { padding: 2px 0 12px; font-size: 13px; line-height: 1.4; overflow-wrap: break-word; }
+  #cmp-drawer .cd-table tbody a { display: inline-flex; align-items: center; min-height: 44px; }
+
+  /* ---------- A14 · Produto: foto do material na primeira tela ----------
+     (sem display: contents em .p-info: o script mede a largura dela para ajustar a sigla) */
+  #product-page > .crumbs { padding-top: 14px; }
+  #product-page > .crumbs a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 2px; text-decoration: underline; text-decoration-color: rgba(163,171,188,.45); text-underline-offset: 4px; }
+  #product-page .p-hero { padding-top: 20px; padding-bottom: 56px !important; }
+  #product-page .p-top { display: flex; flex-direction: column; gap: 24px; margin-top: 0; }
+  #product-page .p-top > .p-media { order: -1; width: 100%; min-height: 0; height: auto; aspect-ratio: 16 / 9; }
+  #product-page .p-info > h1.big { margin-bottom: 16px; }
+  #product-page .p-info > .p-btns { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 24px; }
+  #product-page .p-info > .p-btns .btn { width: 100%; min-height: 50px; }
+  #product-page .p-info > .p-iso { margin-top: 22px; }
+  /* anterior / próxima lado a lado */
+  #product-page .p-nav { margin-top: 32px; padding-top: 12px; gap: 6px; }
+  #product-page .p-nav > .p-nav-link { min-height: 44px; }
+  #product-page .p-nav-pn { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: 100%; }
+  #product-page .p-nav-pn .p-nav-link { flex-wrap: wrap; align-content: center; gap: 4px 8px; min-height: 68px; padding: 12px 14px; min-width: 0; }
+  #product-page .p-nav-pn .p-nav-link b { flex: 1 1 100%; font-size: 17px; line-height: 1.1; overflow-wrap: anywhere; }
+  #product-page .p-nav-pn #p-prev { justify-content: flex-start; }
+  #product-page .p-nav-pn #p-next { justify-content: flex-end; text-align: right; }
+  #product-page .p-nav-pn #p-next .arr-r { order: 1; }
+  #product-page .p-nav-pn #p-next b { order: 2; }
+
+  /* ---------- A15 · Produto: "Onde é usado" (fotos junto do título, legenda inteira) ---------- */
+  .p-apps .pa-head { margin-bottom: 24px; }
+  .p-apps .pa-grid { gap: 20px; }
+  .p-apps .pa-photos { order: -1; gap: 12px; }
+  .p-apps .pa-photos .ph:nth-child(2) { margin-top: 24px; }
+  .p-apps .pa-cap { left: 12px; right: 12px; bottom: 12px; flex-direction: column; align-items: flex-start; gap: 7px; letter-spacing: .04em; overflow-wrap: anywhere; min-width: 0; text-align: left; }
+  .p-apps .pa-cap b { flex: none; }
+  .p-apps .pa-item.has-ph::before { display: none; }
+  .p-apps .pa-item { padding: 16px 0; gap: 14px; }
+
+  /* ---------- A16 · Produto: grades com botões de toque ---------- */
+  .p-grades .chip { border-color: transparent; background: rgba(244,245,247,.07); border-radius: 3px; padding: 5px 9px; }
+  #grades .grade { gap: 12px; padding: 18px 0; }
+  #grades .grade > div:last-child { display: grid !important; grid-template-columns: 1fr 1fr; gap: 8px !important; width: 100%; }
+  #grades .grade > div:last-child a {
+    display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 8px;
+    border: 1px solid rgba(244,245,247,.26); border-radius: var(--radius); text-decoration: none; font-size: 12px; white-space: nowrap;
+  }
+  #grades .grade > div:last-child a:first-child { background: rgba(244,245,247,.08); border-color: rgba(244,245,247,.4); color: var(--white); }
+
+  /* ---------- A17 · Rótulos pequenos: piso de 12 px ---------- */
+  .eyebrow, .hero-inner .eyebrow, .page-hero .eyebrow, .p-hero .eyebrow { font-size: 12px; letter-spacing: .1em; }
+  .p-nav-pn .p-nav-link { font-size: 12px; letter-spacing: .06em; }
+  .pa-cap { font-size: 12px; }
+}
+
+/* ---------- A18 · REPROVADA como CSS isolado ----------
+   A troca para a foto 2k no celular só pode entrar junto com a troca do <link rel="preload"> de cada página
+   (hoje o HTML pré-carrega a foto de 1376 px em telas até 900 px; só com o CSS o celular baixaria as duas). */
+
+/* =====================================================================
+   APROVADO B (juiz) · celular (sobre, valores, tecnologias, onde-atuamos, contato, politica)
+   Tudo dentro de @media (max-width: 760px): o PC aprovado nao muda.
+   Colar no FIM do assets/wireframe.css. O JS de apoio esta em aprovado-B.js.
+   ===================================================================== */
+@media (max-width: 760px) {
+
+  /* ---------- Medidor comum das esteiras (criado pelo proposta-B.js): "01 / 06" + barra amarela ---------- */
+  .mb-meter { display: flex; align-items: center; gap: 14px; margin-top: 16px; font: 12px/1 var(--f-mono); letter-spacing: .08em; color: var(--steel); }
+  .mb-meter[hidden] { display: none; }
+  .mb-meter b { font-weight: 500; color: var(--white); }
+  .mb-meter .mb-bar { position: relative; flex: 1; height: 1px; background: rgba(244, 245, 247, .2); }
+  .mb-meter .mb-bar i { position: absolute; left: 0; top: -1px; width: 100%; height: 3px; border-radius: 2px; background: var(--yellow); transform: scaleX(var(--mb-k, 0)); transform-origin: left; transition: transform .25s linear; }
+  .light .mb-meter { color: var(--slate); }
+  .light .mb-meter b { color: var(--navy); }
+  .light .mb-meter .mb-bar { background: var(--line-l); }
+
+  /* ================= SOBRE ================= */
+
+  /* B01 · "Nosso compromisso e ..." : a frase que entra quebra em 2 linhas em vez de ser cortada na borda */
+  .vis .swap .sw-word { white-space: normal !important; max-width: 100%; }
+
+  /* B02 · Foto de "Quem faz a Remo": some a emenda reta no topo (a foto se dissolve no fundo) e a etiqueta ganha contraste */
+  .vis-media { -webkit-mask-image: linear-gradient(180deg, transparent 9%, #000 30%, #000 100%); mask-image: linear-gradient(180deg, transparent 9%, #000 30%, #000 100%); }
+  .vis .eyebrow { color: rgba(244, 245, 247, .9); text-shadow: 0 1px 10px rgba(8, 12, 22, .6); }
+
+  /* B03 · "A Remo em resumo": contador 01 / 06 e barra de progresso de volta, cartoes alinhados a margem de 16 px e o proximo cartao a mostra */
+  .hx-head { margin-bottom: 20px; }
+  .hx-meter { display: flex; width: 100%; padding-bottom: 0; }
+  .hx-meter .hx-bar { flex: 1; width: auto; }
+  .hx-meter .hx-bar i, .hx-a .hx-meter .hx-bar i { transform-origin: left; transition: transform .25s linear; }
+  .hx-view { scroll-padding: 0 16px; overscroll-behavior-x: contain; }
+  .hx-track { padding: 0 16px; gap: 12px; }
+  .hx-card { scroll-snap-align: start; }
+  .hx-rs { width: 80vw; }
+
+  /* ================= VALORES ================= */
+
+  /* B04 · A tabela periodica dos valores volta como indice 5 x 2 acima da esteira (tocar na celula leva ao cartao) */
+  .vr-grid { display: block; }
+  .vr-grid .vr-list { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; border: 0; }
+  .vr-grid .vr-list li:not(.vr-ind) { display: block; border: 0; }
+  .vr-grid .vr-item, .vr-grid .vr-item.on { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 0; width: 100%; aspect-ratio: 1 / 1; padding: 7px 8px 8px; border: 1px solid var(--line-l); border-radius: 6px; background: rgba(255, 255, 255, .7); color: var(--ink); cursor: pointer; transition: background .35s var(--ease), color .35s var(--ease), border-color .35s var(--ease); }
+  .vr-grid .vr-item .vr-no { font: 500 10px/1 var(--f-mono); color: var(--slate); }
+  .vr-grid .vr-item .vr-sym { display: block; margin-top: auto; font: 600 22px/1 var(--f-sans); font-stretch: 112%; letter-spacing: -.02em; }
+  .vr-grid .vr-item .vr-sh, .vr-grid .vr-item .vr-pm { display: none; }
+  /* o nome completo continua lido pelo leitor de tela, mas nao aparece na celula */
+  .vr-grid .vr-item .vr-nm { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .vr-grid .vr-item.on { background: var(--night); border-color: var(--night); color: var(--white); }
+  .vr-grid .vr-item.on .vr-no { color: var(--yellow); }
+  .vr-grid .vr-item.on::after { content: ""; position: absolute; left: 8px; right: 8px; bottom: 0; height: 3px; background: var(--yellow); }
+  .vr-sw { margin-top: 14px; }
+
+  /* B05 · Linha "Valor 01 / 10 · Integridade" sem reticencias: regua menor e quebra de linha permitida */
+  .vr-sc .vr-cota { gap: 10px; letter-spacing: .02em; align-items: flex-start; }
+  .vr-sc .vr-cota i { width: 22px; margin-top: 7px; }
+  .vr-sc .vr-cota span { white-space: normal; overflow: visible; text-overflow: clip; line-height: 1.4; }
+
+  /* B06 · Compromisso ambiental: as 5 abas ficam todas a vista (quebram em linhas), com 44 px de altura; veu mais forte atras do texto */
+  .env3-tabs { flex-wrap: wrap; gap: 8px; overflow: visible; margin: 0; padding: 0; }
+  .env3-tab { min-height: 44px; padding: 10px 11px; }
+  .env3-veil { background: linear-gradient(180deg, rgba(15, 22, 38, .92) 0%, rgba(15, 22, 38, .8) 26%, rgba(15, 22, 38, .3) 46%, rgba(15, 22, 38, .3) 60%, rgba(15, 22, 38, .7) 100%); }
+  .env3-in { gap: 132px; }
+  .env3-card { background: rgba(244, 245, 247, .93); }
+  .env3 .env2-tag { color: var(--ink) !important; }
+
+  /* ================= TECNOLOGIAS ================= */
+
+  /* B07 · Efeitos especiais: as miniaturas sobem para logo abaixo da foto grande (o toque troca a foto que esta na tela) e ganham espaco entre si */
+  .fxs { display: flex; flex-direction: column; }
+  .fxs-stage { display: contents; }
+  .fxs-media { order: 1; }
+  .fxs-thumbs { order: 2; gap: 12px; margin: 14px -16px 0; padding: 0 16px 2px; scroll-padding: 0 16px; overscroll-behavior-x: contain; }
+  .fxs-info { order: 3; margin-top: 24px; }
+  .fxs-t { width: auto; min-width: 124px; }
+
+  /* B08 · Faixa do laboratorio: primeiro cartao na margem de 16 px, filtros com 44 px, setas e contador de volta */
+  .icr { position: relative; padding-bottom: 60px; }
+  .icr-tabs { gap: 8px; }
+  .icr-tab { display: inline-flex; align-items: center; min-height: 44px; padding: 0 13px; }
+  .icr-track { scroll-padding-left: 16px; overscroll-behavior-x: contain; }
+  .icr-nav { display: flex; position: absolute; right: 0; bottom: 0; gap: 8px; }
+  .icr-nav button { width: 44px; height: 44px; }
+  .icr > .mb-meter { position: absolute; left: 0; right: 116px; bottom: 0; height: 44px; margin: 0; }
+
+  /* B10 · Ensaios do laboratorio: os 6 cartoes viram esteira de arrastar, com contador e barra (antes: 3,6 telas de rolagem) */
+  .tb-grid { display: flex; gap: 12px; margin: 28px -16px 0; padding: 0 16px 4px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 16px; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+  .tb-grid::-webkit-scrollbar { display: none; }
+  .tb-card { flex: 0 0 84%; scroll-snap-align: start; }
+  .tb-card:hover { translate: none; }
+  .lt-more { margin-top: 22px; }
+
+  /* B11 · "Como trabalhamos": linha do tempo compacta (numero ao lado do titulo, foto em faixa, trilho a esquerda com o ponto da etapa atual) */
+  #solucoes .hscroll-inner { min-height: 0; padding: 64px 0 72px; }
+  #solucoes .hscroll-head { margin-bottom: 28px; }
+  #solucoes .hscroll-head .count { display: none; }
+  #solucoes .steps { position: relative; gap: 12px; padding-left: 40px; align-items: stretch; }
+  #solucoes .steps::before { content: ""; position: absolute; left: 23px; top: 10px; bottom: 10px; width: 1px; background: rgba(244, 245, 247, .24); }
+  #solucoes .step, #solucoes .step:hover { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 14px; align-items: center; padding: 18px 18px 20px; opacity: 1; transform: none; cursor: default; box-shadow: none; }
+  #solucoes .step::before { content: ""; position: absolute; left: -22px; top: 36px; width: 9px; height: 9px; border-radius: 50%; background: var(--night); border: 1px solid rgba(244, 245, 247, .55); transition: background .4s var(--ease), border-color .4s var(--ease), box-shadow .4s var(--ease); }
+  #solucoes .step.active::before { background: var(--yellow); border-color: var(--yellow); box-shadow: 0 0 0 5px rgba(255, 209, 0, .18); }
+  #solucoes .step .num { grid-column: 1; grid-row: 1; font-size: 44px; }
+  #solucoes .step h3 { grid-column: 2; grid-row: 1; margin: 0; font-size: 20px; line-height: 1.15; }
+  #solucoes .step .ph { grid-column: 1 / -1; grid-row: 2; flex: none; height: 148px; min-height: 0; margin: 16px 0 14px; }
+  #solucoes .step .ph.st-art { height: 112px; }
+  #solucoes .step .ph.st-art svg { width: auto; max-height: 92px; }
+  #solucoes .step p { grid-column: 1 / -1; grid-row: 3; }
+  #solucoes .step > div:not(.num):not(.ph):not(.bar) { grid-column: 1 / -1; grid-row: 4; }
+  #solucoes .step .bar { grid-column: 1 / -1; grid-row: 5; margin-top: 18px; }
+
+  /* ================= ONDE ATUAMOS ================= */
+
+  /* B12 · Cenas do dia: cada cena enquadra o objeto da legenda (antes o recorte vertical mostrava so o meio do quadro).
+     A foto de espera e o video tem enquadramentos diferentes, por isso cada um recebe a sua posicao. */
+  .d2-scene[data-time="07:00"] .d2-media { background-position: 71% 50%; }
+  .d2-scene[data-time="07:00"] .d2-media video { object-position: 66% 50%; }
+  .d2-scene[data-time="09:00"] .d2-media { background-position: 100% 50%; }
+  .d2-scene[data-time="09:00"] .d2-media video { object-position: 67% 50%; }
+  .d2-scene[data-time="12:30"] .d2-media { background-position: 70% 50%; }
+  .d2-scene[data-time="12:30"] .d2-media video { object-position: 58% 50%; }
+  .d2-scene[data-time="19:00"] .d2-media { background-position: 59% 50%; }
+  .d2-scene[data-time="19:00"] .d2-media video { object-position: 61% 50%; }
+  .d2-scene[data-time="22:00"] .d2-media { background-position: 61% 50%; }
+
+  /* B13 · Cenas do dia: veu escuro no topo (relogio e horarios legiveis), horarios com 12 px e 44 px de toque */
+  .d2-scene::after { background: linear-gradient(0deg, rgba(8, 12, 22, .88) 0%, rgba(8, 12, 22, .56) 26%, rgba(8, 12, 22, .12) 48%, rgba(8, 12, 22, 0) 62%), linear-gradient(180deg, rgba(8, 12, 22, .82) 0%, rgba(8, 12, 22, .62) 22%, rgba(8, 12, 22, .2) 36%, rgba(8, 12, 22, 0) 46%); }
+  .d2-rail { margin-top: 6px; }
+  .d2-rail button { min-height: 44px; padding: 10px 0; font-size: 12px; letter-spacing: 0; color: rgba(244, 245, 247, .82); }
+  .d2-rail button.done { color: rgba(244, 245, 247, .9); }
+  .d2-rail button.on { color: var(--white); font-weight: 500; }
+  .d2-rail button i { width: 12px; }
+  .d2-rail button.on i { width: 26px; }
+  .d2-seg { color: rgba(244, 245, 247, .88); text-shadow: 0 1px 8px rgba(8, 12, 22, .7); }
+
+  /* B14 · "Role para comecar": a seta aponta para baixo (o gesto e rolar a pagina, nao arrastar as miniaturas) */
+  .dp-call .arr { rotate: 90deg; animation-name: mb-nudge-down; }
+
+  /* B15 · Segmentos: sai a seta do canto da foto (o cartao nao e link) e as resinas viram botoes de 40 px com seta */
+  .seg-card .seg-img::before { display: none; }
+  .seg-card .seg-img { aspect-ratio: 16 / 8; margin-bottom: 16px; }
+  .seg-card:hover { transform: none; }
+  .seg-res { gap: 10px; }
+  .seg-res a { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px; font-size: 13px; border-color: rgba(244, 245, 247, .3); }
+  .seg-res a::after { content: "→"; color: var(--yellow); font-size: 12px; }
+
+  /* ================= CONTATO ================= */
+
+  /* B16 · Perguntas frequentes: a faixa inteira da pergunta abre a resposta (antes so a linha do texto, 25 px) */
+  .faq-dark details { padding: 0; }
+  .faq-dark summary { align-items: center; min-height: 64px; padding: 18px 0; font-size: 18px; }
+  .faq-dark details p { margin: 0 0 22px; }
+
+  /* B17 · Menos vazio entre o cartao do formulario e as perguntas */
+  .contact-band.cb-photo:has(+ .faq-dark) { padding-bottom: 44px; }
+  .contact-band + .faq-dark { padding-top: 56px; }
+
+  /* B18 · Formulario: cartao na margem de 16 px, como o resto do site.
+     Ajuste do juiz: a folga de rolagem dos campos e a altura dos botoes do painel de envio sairam daqui, porque o grupo A ja trata as duas coisas no formulario */
+  .contact-band.cb-photo .wrap { padding-left: 16px; padding-right: 16px; }
+
+  /* ================= POLITICA DE PRIVACIDADE ================= */
+
+  /* B19 · Indice "Nesta pagina" vira uma faixa fixa sob o cabecalho, com as secoes em botoes que rolam de lado */
+  .pp-grid { gap: 28px; }
+  .pp-toc { position: sticky; top: 73px; z-index: 6; display: flex; align-items: center; margin: 0 -16px; padding: 10px 0; background: rgba(244, 245, 247, .94); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line-l); }
+  .pp-toc-t { flex: none; margin: 0; padding: 0 10px 0 16px; font-size: 10px; line-height: 1.3; max-width: 62px; }
+  .pp-toc ol { display: flex; gap: 8px; min-width: 0; columns: auto; border-top: 0; padding: 0 16px 0 2px; overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; scrollbar-width: none; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 10px, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(90deg, transparent 0, #000 10px, #000 calc(100% - 28px), transparent); }
+  .pp-toc ol::-webkit-scrollbar { display: none; }
+  /* ajuste do juiz: os itens fora da tela ficavam invisiveis e 34 px mais baixos (efeito de entrada do site), o que deixava botoes apagados e a faixa rolando na vertical */
+  .pp-toc li, .pp-toc li.rv { flex: none; border-bottom: 0; opacity: 1; translate: none; }
+  .pp-toc a, .pp-toc a:hover { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px; border: 1px solid var(--line-l); border-radius: 99px; background: #fff; font-size: 13px; white-space: nowrap; }
+  .pp-toc a::before { line-height: 1; }
+  /* ajuste do juiz: com o dedo ou o mouse em cima, o texto do botao marcado ficava escuro sobre fundo escuro (regra .light a:hover do site, mais forte; por isso o !important) */
+  .pp-toc a.on, .pp-toc a.on:hover { background: var(--night); border-color: var(--night); color: var(--white) !important; }
+  .pp-toc a.on::before { color: var(--yellow); }
+  /* o atalho do site para a secao 72 px abaixo do topo: o espaco acima do titulo passa para dentro da secao, e o titulo aparece logo abaixo da faixa */
+  .pp-sec { padding-top: 62px; }
+  .pp-doc .pp-sec > h2 { margin-top: 0; }
+
+  /* B20 · Politica: hierarquia de texto mais clara (titulo de secao maior, corpo em 16 px) */
+  .pp-doc { font-size: 16px; line-height: 1.65; }
+  .pp-intro { font-size: 18px; }
+  .pp-doc h2 { font-size: 25px; }
+  .pp-doc h3 { font-size: 17px; margin-top: 26px; }
+}
+
+/* B09 fica em 700 px (ajuste do juiz): entre 701 e 760 px os 3 cartoes ainda estao lado a lado e a foto de 108 px espremia o texto */
+@media (max-width: 700px) {
+  /* B09 · "O que ajustamos" (Blendas, Cargas, Aditivos): cartoes em linha (foto a esquerda, texto a direita) para ler os 3 de relance */
+  .sm-cards { gap: 10px; }
+  .sm-card { display: grid; grid-template-columns: 108px minmax(0, 1fr); column-gap: 16px; align-content: center; padding: 0 16px 0 0; }
+  .sm-card:hover { translate: none; }
+  .sm-fig.sm-ph { grid-column: 1; grid-row: 1 / span 3; align-self: stretch; height: auto; min-height: 128px; margin: 0; border-bottom: 0; border-right: 1px solid var(--line-d); }
+  .sm-card .sm-no { grid-column: 2; align-self: end; margin-top: 16px; }
+  .sm-card h3 { grid-column: 2; margin: 4px 0 6px; font-size: 19px; }
+  .sm-card p { grid-column: 2; margin: 0 0 16px; }
+}
+
+/* B14 · movimento da seta para baixo (nome novo, so e usado dentro do @media acima) */
+@keyframes mb-nudge-down { 0%, 100% { translate: 0 0; } 50% { translate: 0 6px; } }
+
+@media (max-width: 760px) and (prefers-reduced-motion: reduce) {
+  .dp-call .arr { animation: none; }
+  .mb-meter .mb-bar i, .hx-meter .hx-bar i { transition: none; }
+}
+
+/* v6.19: link "Solicitar documentação" com área de toque de 44 px no celular */
+@media (max-width: 760px) { .env2-req { display: inline-flex; align-items: center; min-height: 44px; } }
