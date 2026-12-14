@@ -3310,3 +3310,26 @@ html.lzb .contact-band:not(.lz-in) *, html.lzb .contact-band:not(.lz-in) *::befo
   .footer .bottom > span:nth-child(2) a { font-size: 12px; }
   .footer .bottom > span:nth-child(2) a + a { margin-left: 0; }
 }
+
+/* v6.26: Trabalhe conosco. Card claro logo abaixo do painel de contato (mesmo painel .cb-panel) e link destacado no rodapé. */
+.work-card { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: clamp(32px, 5vw, 72px); align-items: end; margin-top: clamp(20px, 2.4vw, 32px); border-top: 4px solid var(--yellow); }
+.work-card .eyebrow { margin-bottom: 24px; }
+.work-card .work-title { font-size: clamp(30px, 3.2vw, 48px); max-width: 12ch; }
+.work-card .lead { margin: 16px 0 0; max-width: 48ch; }
+.work-steps { list-style: none; margin: 0 0 28px; padding: 0; }
+.work-steps li { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 16px; align-items: baseline; padding: 16px 0; border-top: 1px solid var(--line-l); font-size: 15px; line-height: 1.5; color: var(--ink); }
+.work-steps li:last-child { border-bottom: 1px solid var(--line-l); }
+.work-steps li span { font: 11px/1.4 var(--f-mono); letter-spacing: .1em; color: var(--slate); }
+.footer .f-links .f-work { grid-column: 1 / -1; margin-top: 10px; }
+.footer .f-links .f-work a { color: var(--ink); font-weight: 600; text-decoration: underline; text-decoration-color: var(--yellow); text-decoration-thickness: 2px; text-underline-offset: 6px; }
+.footer .f-links .f-work a span { display: inline-block; margin-left: 4px; transition: transform .3s var(--ease); }
+.footer .f-links .f-work a:hover span { transform: translateX(4px); }
+@media (max-width: 900px) {
+  .work-card { grid-template-columns: 1fr; gap: 28px; align-items: start; }
+  .work-card .work-title { max-width: none; }
+}
+@media (max-width: 760px) {
+  .work-steps li { grid-template-columns: 36px minmax(0, 1fr); gap: 8px; padding: 12px 0; }
+  .work-card .btn { width: 100%; justify-content: center; }
+  .footer .f-links .f-work { margin-top: 0; }
+}
