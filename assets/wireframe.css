@@ -3311,25 +3311,23 @@ html.lzb .contact-band:not(.lz-in) *, html.lzb .contact-band:not(.lz-in) *::befo
   .footer .bottom > span:nth-child(2) a + a { margin-left: 0; }
 }
 
-/* v6.26: Trabalhe conosco. Card claro logo abaixo do painel de contato (mesmo painel .cb-panel) e link destacado no rodapé. */
-.work-card { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: clamp(32px, 5vw, 72px); align-items: end; margin-top: clamp(20px, 2.4vw, 32px); border-top: 4px solid var(--yellow); }
-.work-card .eyebrow { margin-bottom: 24px; }
-.work-card .work-title { font-size: clamp(30px, 3.2vw, 48px); max-width: 12ch; }
-.work-card .lead { margin: 16px 0 0; max-width: 48ch; }
-.work-steps { list-style: none; margin: 0 0 28px; padding: 0; }
-.work-steps li { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 16px; align-items: baseline; padding: 16px 0; border-top: 1px solid var(--line-l); font-size: 15px; line-height: 1.5; color: var(--ink); }
-.work-steps li:last-child { border-bottom: 1px solid var(--line-l); }
-.work-steps li span { font: 11px/1.4 var(--f-mono); letter-spacing: .1em; color: var(--slate); }
+/* v6.27: Trabalhe conosco. Card fino de vidro sobre a foto, logo abaixo do painel de contato, e link destacado no rodapé. */
+.work-card { position: relative; display: flex; align-items: center; gap: 20px 40px; margin-top: clamp(16px, 2vw, 24px); padding: 22px clamp(22px, 3vw, 40px); border-radius: 16px; background: rgba(15, 22, 38, .46); border: 1px solid rgba(244, 245, 247, .18); box-shadow: 0 30px 80px -50px rgba(8, 12, 22, .7); -webkit-backdrop-filter: blur(16px) saturate(1.4); backdrop-filter: blur(16px) saturate(1.4); color: var(--white); }
+.work-card .eyebrow { margin-bottom: 8px; }
+.work-card .work-title { margin: 0; font-size: clamp(22px, 2.1vw, 30px); line-height: 1.1; color: var(--white); }
+.work-card .work-text { margin: 0 0 0 auto; font-size: 16px; line-height: 1.5; color: rgba(244, 245, 247, .82); }
+.work-card .btn { flex: none; }
 .footer .f-links .f-work { grid-column: 1 / -1; margin-top: 10px; }
 .footer .f-links .f-work a { color: var(--ink); font-weight: 600; text-decoration: underline; text-decoration-color: var(--yellow); text-decoration-thickness: 2px; text-underline-offset: 6px; }
 .footer .f-links .f-work a span { display: inline-block; margin-left: 4px; transition: transform .3s var(--ease); }
 .footer .f-links .f-work a:hover span { transform: translateX(4px); }
 @media (max-width: 900px) {
-  .work-card { grid-template-columns: 1fr; gap: 28px; align-items: start; }
-  .work-card .work-title { max-width: none; }
+  .work-card { flex-wrap: wrap; }
+  .work-card .work-main { flex: 1 1 100%; }
+  .work-card .work-text { margin-left: 0; margin-right: auto; }
 }
 @media (max-width: 760px) {
-  .work-steps li { grid-template-columns: 36px minmax(0, 1fr); gap: 8px; padding: 12px 0; }
+  .work-card { padding: 20px 18px; border-radius: 12px; }
   .work-card .btn { width: 100%; justify-content: center; }
   .footer .f-links .f-work { margin-top: 0; }
 }
