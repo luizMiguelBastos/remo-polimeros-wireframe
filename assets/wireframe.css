@@ -3302,3 +3302,11 @@ html.lzb .contact-band:not(.lz-in) *, html.lzb .contact-band:not(.lz-in) *::befo
 /* v6.21: em telas largas e não muito altas o texto do cartão passava da altura e subia por baixo da logo da LG.
    A altura vira mínima: o cartão cresce quando o texto não cabe (e os vizinhos acompanham); quando cabe, fica igual. */
 @media (min-width: 901px) { .hx-rs { height: auto; min-height: clamp(340px, 54vh, 540px); } }
+
+/* v6.25: link da Política de Conformidade Social no rodapé. No celular os três links quebravam um por linha,
+   com recuo; em flex eles ficam alinhados à esquerda, sem recuo e sem o ponto separador solto no fim da linha (em 360 a 375 px, um por linha, cada um com 44 px de toque). */
+@media (max-width: 760px) {
+  .footer .bottom > span:nth-child(2) { display: flex; flex-wrap: wrap; align-items: center; column-gap: 18px; font-size: 0; }
+  .footer .bottom > span:nth-child(2) a { font-size: 12px; }
+  .footer .bottom > span:nth-child(2) a + a { margin-left: 0; }
+}

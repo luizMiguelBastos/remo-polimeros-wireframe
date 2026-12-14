@@ -59,4 +59,5 @@ Razão social: Remo Indústria e Comércio de Plásticos Ltda. CNPJ 61.892.030/0
 ## Optional
 
 - [Política de Privacidade](https://www.remopolimeros.com.br/politica-de-privacidade): como a Remo trata os dados enviados pelo site (LGPD).
+- [Política de Conformidade Social (PDF)](https://www.remopolimeros.com.br/assets/docs/politica-de-conformidade-social.pdf): princípios de ética e combate à corrupção, direitos humanos, condições de trabalho, saúde e segurança, fornecedores e meio ambiente, alinhados às boas práticas SA8000, SMETA e EcoVadis (revisão 02, aprovada em 01/10/2026).
 - [Sitemap](https://www.remopolimeros.com.br/sitemap.xml): lista completa de URLs do site.
